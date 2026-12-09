@@ -6,7 +6,7 @@
 <title>Exam #2 Prep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -136,6 +136,62 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
 .ledger td,.ledger th{padding:5px 8px}
 .ok{color:var(--pos);font-weight:800}.no{color:var(--neg);font-weight:800}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+:root:not(#zz){
+  --paper:oklch(0.99128 0.00285 84.559); --card:#ffffff; --ink:oklch(0.24337 0.05773 285.679); --muted:oklch(0.47551 0.04965 288.792);
+  --line:oklch(0.92 0.02 285); --grid:oklch(0.95 0.015 285);
+  --force:oklch(0.55195 0.24685 266.158); --disp:oklch(0.74813 0.1758 55.368); --pos:oklch(0.5816 0.10701 175.737); --neg:oklch(0.6968 0.19784 12.932); --zero:oklch(0.6 0.03 285);
+  --ke:oklch(0.74813 0.1758 55.368); --pe:oklch(0.5816 0.10701 175.737); --th:oklch(0.6968 0.19784 12.932); --soft:oklch(0.94961 0.02379 270.343);
+  --mint:oklch(0.95257 0.03256 179.966); --peri:oklch(0.94961 0.02379 270.343); --peach:oklch(0.95058 0.03531 68.747); --lav:oklch(0.94058 0.03292 299.076);
+  --gold:oklch(0.86079 0.16341 87.127); --teal:oklch(0.74492 0.13748 175.387); --coral-t:oklch(0.94031 0.03168 3.136); --purple:oklch(0.60563 0.21892 292.717);
+  color-scheme: light;
+}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.qtext,.labtitle,.qnum,.wt,.wp,.score{font-family:"Nunito","Plus Jakarta Sans",system-ui,sans-serif}
+.head{position:relative;overflow:hidden;background:var(--peri);border-radius:30px;padding:34px 38px 26px;margin-top:22px}
+.head::before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:var(--gold);right:-60px;top:-80px;opacity:.55}
+.head::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--teal);right:130px;bottom:-90px;opacity:.45}
+.head>*{position:relative;z-index:1;max-width:720px}
+.head h1{font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.head p{color:#4f5170}
+.head a{color:var(--force);font-weight:700}
+.chip{border:none!important;border-radius:999px!important;font-weight:700;padding:6px 14px!important;color:var(--ink)!important}
+.sc .chip:nth-child(4n+1){background:var(--mint)!important}.sc .chip:nth-child(4n+2){background:#fff!important}
+.sc .chip:nth-child(4n+3){background:var(--peach)!important}.sc .chip:nth-child(4n+4){background:var(--lav)!important}
+.card{border:none!important;border-radius:28px!important;box-shadow:0 2px 6px rgba(30,36,64,.05),0 18px 40px -18px rgba(47,91,234,.18)}
+.dots .dot,.dots button{border-radius:12px!important;border:none!important;background:var(--soft)!important;color:var(--ink)!important;font-weight:800;transition:transform .15s ease-out}
+.dots .dot:hover,.dots button:hover{transform:translateY(-2px)}
+.dots .ok{background:var(--mint)!important;color:#0f7a5a!important}
+.dots .bad{background:#FFD9D2!important;color:#b5402e!important}
+.dots .cur{background:var(--force)!important;color:#fff!important;box-shadow:0 4px 12px -4px rgba(47,91,234,.6)}
+.qnum{color:var(--force)!important;font-size:13px!important;font-weight:900}
+.qtag{background:var(--peach)!important;border-radius:999px!important;padding:2px 10px!important;color:#4f5170!important}
+.qtext{font-size:19px!important;font-weight:800;line-height:1.45;margin:12px 0 10px!important}
+.kid{background:var(--peach)!important;border:none!important;border-radius:20px!important;color:#5a3b12!important;padding:14px 18px!important}
+.kid b{color:#c06a12}
+.watch{background:var(--mint)!important;border:none!important;border-radius:20px!important;padding:14px 18px!important}
+.watch .wt{color:#0f7a5a!important}.watch .wa{color:#0f7a5a!important}
+.watch .ws b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:#fff;color:#0f7a5a;margin-right:6px;font-size:13px}
+.hint{background:var(--lav)!important;border:none!important;border-radius:20px!important;padding:14px 18px!important}
+.exp{background:var(--peri)!important;border:none!important;border-radius:20px!important;padding:14px 18px!important}
+.opt{border:1.5px solid var(--line)!important;background:#fff!important;border-radius:18px!important;color:var(--ink)!important;font-weight:700;transition:transform .15s ease-out,box-shadow .15s ease-out,border-color .15s ease-out}
+.opt:hover{transform:translateY(-2px);border-color:var(--force)!important;box-shadow:0 10px 22px -14px rgba(47,91,234,.55)}
+.opt:active{transform:scale(.98)}
+.opt.right{background:var(--mint)!important;border-color:#55c9a3!important}
+.opt.wrong{background:#FFE1DA!important;border-color:#f09c8b!important}
+.btn{border-radius:999px!important;border:1.5px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;font-weight:700;transition:transform .15s ease-out,background .15s ease-out}
+.btn:hover{transform:translateY(-1px);background:var(--peri)!important}
+.watch .btn{background:var(--force)!important;color:#fff!important;border-color:var(--force)!important}
+.lab{background:linear-gradient(180deg,var(--lav) 0,#fff 120px)!important;border:none!important;border-radius:26px!important;padding:18px!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+.labtitle{font-weight:900;font-size:18px}
+.formula{background:#fff!important;border-radius:16px!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+input[type=range]{accent-color:var(--force)}
+.ctrl output{font-weight:800;color:var(--force)}
+@media (prefers-reduced-motion: reduce){.opt,.btn,.dots button{transition:none}}
+.head h1::before{content:"AP PHYSICS 1 PRACTICE";display:block;width:max-content;background:var(--force);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.07em;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.dots .bad{background:var(--coral-t)!important}.opt.wrong{background:var(--coral-t)!important}
+.dots button{min-width:34px;min-height:34px}
+
 </style>
 </head>
 <body>
@@ -292,7 +348,41 @@ elevUp(box,arg,P={}){const M=P.m??500;head(box,'Lab: elevator going UP but slowi
 function draw(){s.innerHTML='';S('rect',{x:150,y:5,width:120,height:220,fill:'none',stroke:css('--line'),'stroke-width':2},s);const y=170-150*(1-Math.pow(1-ph,2));S('line',{x1:210,x2:210,y1:5,y2:y,stroke:css('--ink'),'stroke-width':2},s);S('rect',{x:175,y,width:70,height:50,rx:4,fill:css('--disp')},s);const T=M*(10-a.get()),W=M*10;arrow(s,300,y+25,300,y+25-T/M*4,FO(),4);txt(s,310,y+15,'T = '+f0(T)+' N',{fill:FO(),'font-weight':700});arrow(s,120,y+25,120,y+25+W/M*4,css('--neg'),4);txt(s,10,y+20,'mg = '+f0(W)+' N',{fill:css('--neg'),'font-weight':700});arrow(s,400,130,400,80,css('--muted'),3);txt(s,410,110,'v up',{fill:css('--muted'),'font-weight':700});arrow(s,460,80,460,130,css('--neg'),3);txt(s,470,110,'a down',{fill:css('--neg'),'font-weight':700});const Pw=T*v.get();F(`a is DOWN: mg − T = ma, so T = m(g − a) = ${M}(10 − <span class="v">${f1(a.get())}</span>) = ${f0(T)} N<br>T up, v up (θ = 0°): P = +T v = ${f0(T)} × <span class="v">${f1(v.get())}</span> = <span class="r">+${f0(Pw)} W</span>, energy goes IN<br>Trap 1: T = m(g + a) gives ${f0(M*(10+a.get())*v.get())} W. Trap 2: T = mg gives ${f0(W*v.get())} W.`);ph=(ph+(reduce?0:.006))%1;if(!reduce)raf=requestAnimationFrame(draw);}draw();}
 ,
 elev(box,arg,P={}){const M=P.m??600,VD=P.vdir??-1,AD=P.adir??1;const vs=VD>0?'UP':'DOWN',as=P.a===0?'constant speed':(AD===VD?'speeding up':'slowing down');head(box,`Lab: elevator moving ${vs}, ${as}`,'Step 1: which way does a point? Step 2: T from Newton\'s 2nd law. Step 3: P = T v, with a minus sign if T and v point opposite ways.');const s=svg(box,520,230);const a=slider(box,{label:'size of a',min:0,max:5,step:.5,v:P.a??2,unit:' m/s²',dp:1},()=>{}),v=slider(box,{label:'speed',min:1,max:8,step:.5,v:P.v??4,unit:' m/s',dp:1},()=>{});const F=formula(box);let ph=0;
-function draw(){s.innerHTML='';S('rect',{x:150,y:5,width:120,height:220,fill:'none',stroke:css('--line'),'stroke-width':2},s);const q=(a.get()===0||AD!==VD)?1-Math.pow(1-ph,2):ph*ph;const y=VD<0?20+150*q:170-150*q;S('line',{x1:210,x2:210,y1:5,y2:y,stroke:css('--ink'),'stroke-width':2},s);S('rect',{x:175,y,width:70,height:50,rx:4,fill:css('--disp')},s);const T=M*(10+AD*a.get()),W=M*10;arrow(s,300,y+25,300,y+25-T/M*4,FO(),4);txt(s,310,y+15,'T = '+f0(T)+' N',{fill:FO(),'font-weight':700});arrow(s,120,y+25,120,y+25+W/M*4,css('--neg'),4);txt(s,10,y+20,'mg = '+f0(W)+' N',{fill:css('--neg'),'font-weight':700});if(VD<0)arrow(s,400,80,400,130,css('--muted'),3);else arrow(s,400,130,400,80,css('--muted'),3);txt(s,410,110,'v '+vs.toLowerCase(),{fill:css('--muted'),'font-weight':700});if(a.get()>0){if(AD>0)arrow(s,460,130,460,80,css('--pos'),3);else arrow(s,460,80,460,130,css('--pos'),3);txt(s,470,110,'a '+(AD>0?'up':'down'),{fill:css('--pos'),'font-weight':700});}const Pw=T*v.get()*VD;const law=a.get()===0?'a = 0, so T = mg':(AD>0?'a is UP: T − mg = ma, so T = m(g + a)':'a is DOWN: mg − T = ma, so T = m(g − a)');F(`${law} = ${M}(10 ${AD>0?'+':'−'} <span class="v">${f1(a.get())}</span>) = ${f0(T)} N<br>T is up, v is ${vs.toLowerCase()} (θ = ${VD>0?'0°':'180°'}): P = ${VD>0?'+':'−'}T v = ${VD>0?'':'−'}${f0(T)} × <span class="v">${f1(v.get())}</span> = <span class="${Pw>=0?'r':'n'}">${Pw>=0?'+':''}${f0(Pw)} W</span>, energy goes ${Pw>=0?'IN':'OUT'}<br>Rule: speeding up means a points the SAME way as v. Slowing down means a points OPPOSITE to v.`);ph=(ph+(reduce?0:.006))%1;if(!reduce)raf=requestAnimationFrame(draw);}draw();}};
+function draw(){s.innerHTML='';S('rect',{x:150,y:5,width:120,height:220,fill:'none',stroke:css('--line'),'stroke-width':2},s);const q=(a.get()===0||AD!==VD)?1-Math.pow(1-ph,2):ph*ph;const y=VD<0?20+150*q:170-150*q;S('line',{x1:210,x2:210,y1:5,y2:y,stroke:css('--ink'),'stroke-width':2},s);S('rect',{x:175,y,width:70,height:50,rx:4,fill:css('--disp')},s);const T=M*(10+AD*a.get()),W=M*10;arrow(s,300,y+25,300,y+25-T/M*4,FO(),4);txt(s,310,y+15,'T = '+f0(T)+' N',{fill:FO(),'font-weight':700});arrow(s,120,y+25,120,y+25+W/M*4,css('--neg'),4);txt(s,10,y+20,'mg = '+f0(W)+' N',{fill:css('--neg'),'font-weight':700});if(VD<0)arrow(s,400,80,400,130,css('--muted'),3);else arrow(s,400,130,400,80,css('--muted'),3);txt(s,410,110,'v '+vs.toLowerCase(),{fill:css('--muted'),'font-weight':700});if(a.get()>0){if(AD>0)arrow(s,460,130,460,80,css('--pos'),3);else arrow(s,460,80,460,130,css('--pos'),3);txt(s,470,110,'a '+(AD>0?'up':'down'),{fill:css('--pos'),'font-weight':700});}const Pw=T*v.get()*VD;const law=a.get()===0?'a = 0, so T = mg':(AD>0?'a is UP: T − mg = ma, so T = m(g + a)':'a is DOWN: mg − T = ma, so T = m(g − a)');F(`${law} = ${M}(10 ${AD>0?'+':'−'} <span class="v">${f1(a.get())}</span>) = ${f0(T)} N<br>T is up, v is ${vs.toLowerCase()} (θ = ${VD>0?'0°':'180°'}): P = ${VD>0?'+':'−'}T v = ${VD>0?'':'−'}${f0(T)} × <span class="v">${f1(v.get())}</span> = <span class="${Pw>=0?'r':'n'}">${Pw>=0?'+':''}${f0(Pw)} W</span>, energy goes ${Pw>=0?'IN':'OUT'}<br>Rule: speeding up means a points the SAME way as v. Slowing down means a points OPPOSITE to v.`);ph=(ph+(reduce?0:.006))%1;if(!reduce)raf=requestAnimationFrame(draw);}draw();},
+collide(box,arg,P={}){const pbars=(bx,mx,ng)=>{const f=bars(bx,mx,ng);const sv=[...bx.querySelectorAll('svg.barsv')].pop();div(bx,'labhint','Bar numbers are momentum in kg·m/s (right = +).');return it=>{f(it);sv.querySelectorAll('text').forEach(t=>{if(/ J$/.test(t.textContent))t.textContent=t.textContent.slice(0,-2);});};};head(box,'Lab: two carts crash on a track','Right = positive, left = negative. Press Play. Total momentum before = total momentum after, every time.');const s=svg(box,520,160);
+const m1=slider(box,{label:'mass A',min:.5,max:8,step:.5,v:P.m1??2,unit:' kg'},u),v1=slider(box,{label:'speed A',min:-8,max:8,step:1,v:P.v1??4,unit:' m/s',dp:0},u),m2=slider(box,{label:'mass B',min:.5,max:8,step:.5,v:P.m2??2,unit:' kg'},u),v2=slider(box,{label:'speed B',min:-8,max:8,step:1,v:P.v2??0,unit:' m/s',dp:0},u);
+const mode=seg(box,['Stick together','Bounce (elastic)'],P.mode==='elastic'?1:0,u);const play=button(box,'▶ Play the crash',()=>{stop();t=0;go();});const b=pbars(box,Math.max(20,(P.m1??2)*8*1.6),true),F=formula(box);let t=0;
+function fin(){const a=m1.get(),c=m2.get(),va=v1.get(),vb=v2.get();if(mode.get()===0){const vf=(a*va+c*vb)/(a+c);return[vf,vf];}return[((a-c)*va+2*c*vb)/(a+c),((c-a)*vb+2*a*va)/(a+c)];}
+function scene(xa,xb,va,vb){s.innerHTML='';S('line',{x1:0,x2:520,y1:130,y2:130,stroke:css('--line'),'stroke-width':3},s);const wa=34+m1.get()*6,wb=34+m2.get()*6;[[xa,wa,FO(),'A',va,0],[xb,wb,css('--disp'),'B',vb,1]].forEach(([x,w,c,n,v,k])=>{const yo=k?-20:0;S('rect',{x,y:92,width:w,height:30,rx:6,fill:c},s);txt(s,x+w/2-5,112,n,{fill:'#fff','font-weight':800});S('circle',{cx:x+9,cy:124,r:6,fill:css('--ink')},s);S('circle',{cx:x+w-9,cy:124,r:6,fill:css('--ink')},s);if(Math.abs(v)>.01)arrow(s,x+w/2,74+yo,x+w/2+v*9,74+yo,c,3);txt(s,x+w/2+(k?6:-80),62+yo,n+': v = '+f1(v)+' m/s',{fill:c,'font-weight':700,'font-size':12});});txt(s,8,18,'+ to the right →',{fill:css('--muted'),'font-size':12});}
+function go(){const wa=34+m1.get()*6,xa0=60,xb0=300;const va=v1.get(),vb=v2.get();const [fa,fb]=fin();const closing=va-vb;const tc=closing>0?(xb0-(xa0+wa))/(closing*9):1e9;const sp=1/60;t+=sp;let xa,xb,ca,cb;if(t<tc){xa=xa0+va*9*t;xb=xb0+vb*9*t;ca=va;cb=vb;}else{const d=t-tc;const xaC=xa0+va*9*tc,xbC=xb0+vb*9*tc;xa=xaC+fa*9*d;xb=xbC+fb*9*d;ca=fa;cb=fb;}scene(xa,xb,ca,cb);if(t<Math.min(tc+2.2,4)&&xa>-200&&xb<720)raf=requestAnimationFrame(go);}
+function u(){stop();t=0;const a=m1.get(),c=m2.get(),va=v1.get(),vb=v2.get(),[fa,fb]=fin();scene(60,300,va,vb);const pb=a*va+c*vb,pa=a*fa+c*fb,Kb=.5*a*va*va+.5*c*vb*vb,Ka=.5*a*fa*fa+.5*c*fb*fb;
+b([{name:'pA before',v:a*va,c:FO()},{name:'pB before',v:c*vb,c:css('--disp')},{name:'total before',v:pb,c:css('--ink')},{name:'pA after',v:a*fa,c:FO()},{name:'pB after',v:c*fb,c:css('--disp')},{name:'total after',v:pa,c:css('--ink')}]);
+F(`Before: p = m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub> = (${f1(a)})(${f1(va)}) + (${f1(c)})(${f1(vb)}) = <span class="r">${f1(pb)} kg·m/s</span><br>`+(mode.get()===0?`Stick: v<sub>f</sub> = total p ÷ total mass = ${f1(pb)} ÷ ${f1(a+c)} = <span class="r">${f2(fa)} m/s</span>`:`Bounce: v<sub>A</sub>' = <span class="r">${f2(fa)} m/s</span>, v<sub>B</sub>' = <span class="r">${f2(fb)} m/s</span>`)+`<br>After: p = <span class="r">${f1(pa)} kg·m/s</span> (same!)<br>Kinetic energy: before ${f1(Kb)} J, after ${f1(Ka)} J`+(Ka<Kb-1e-6?` → <b>${f1(Kb-Ka)} J lost</b> to heat and sound (inelastic).`:' → no energy lost (elastic).'));}
+u();},
+impulse(box,arg,P={}){head(box,'Lab: impulse = area under the F-t graph','The area of the shape is the impulse J. J = Δp, so it changes the momentum.');const s=svg(box,520,200);
+const Fm=slider(box,{label:'peak force',min:10,max:P.Fmax??400,step:10,v:P.F??200,unit:' N',dp:0},u),T=slider(box,{label:'time Δt',min:.1,max:P.tmax??2,step:.1,v:P.t??.5,unit:' s',dp:1},u),M=slider(box,{label:'mass m',min:.5,max:20,step:.5,v:P.m??2,unit:' kg'},u);
+const shp=seg(box,['Triangle','Rectangle','Trapezoid'],P.shape==='rect'?1:P.shape==='trap'?2:0,u);const F=formula(box);
+function u(){s.innerHTML='';const L=50,B=170,W=440,H=140,f=Fm.get(),t=T.get(),tm=P.tmax??2,Fmax=P.Fmax??400;const X=x=>L+x/tm*W,Y=y=>B-y/Fmax*H;S('line',{x1:L,y1:B,x2:L+W+10,y2:B,stroke:css('--muted'),'stroke-width':2},s);S('line',{x1:L,y1:B,x2:L,y2:20,stroke:css('--muted'),'stroke-width':2},s);txt(s,L+W-30,B+18,'t (s)',{fill:css('--muted')});txt(s,6,30,'F (N)',{fill:css('--muted')});
+let pts,area;if(shp.get()===0){pts=`${X(0)},${Y(0)} ${X(t/2)},${Y(f)} ${X(t)},${Y(0)}`;area=.5*f*t;}else if(shp.get()===1){pts=`${X(0)},${Y(0)} ${X(0)},${Y(f)} ${X(t)},${Y(f)} ${X(t)},${Y(0)}`;area=f*t;}else{pts=`${X(0)},${Y(0)} ${X(t/4)},${Y(f)} ${X(3*t/4)},${Y(f)} ${X(t)},${Y(0)}`;area=.75*f*t;}
+S('polygon',{points:pts,fill:css('--pos'),'fill-opacity':.3,stroke:css('--pos'),'stroke-width':3},s);txt(s,X(t/2)-20,Y(f/3),'J = '+f1(area)+' N·s',{fill:css('--pos'),'font-weight':800});txt(s,X(t)-8,B+16,f1(t),{fill:css('--ink'),'font-size':12});txt(s,L-38,Y(f)+4,String(f),{fill:css('--ink'),'font-size':12});
+const dv=area/M.get();F(`J = area = ${shp.get()===0?'½ × base × height = ½ × '+f1(t)+' × '+f:shp.get()===1?'base × height = '+f1(t)+' × '+f:'(¾) × base × height for this trapezoid'} = <span class="r">${f1(area)} N·s</span><br>J = Δp, so Δv = J ÷ m = ${f1(area)} ÷ ${f1(M.get())} = <span class="r">${f2(dv)} m/s</span><br>Trap: using F × Δt for a triangle gives ${f1(f*t)} N·s, twice too big.`);}
+u();},
+bounce(box,arg,P={}){const pbars=(bx,mx,ng)=>{const f=bars(bx,mx,ng);const sv=[...bx.querySelectorAll('svg.barsv')].pop();div(bx,'labhint','Bar numbers are momentum in kg·m/s (right = +).');return it=>{f(it);sv.querySelectorAll('text').forEach(t=>{if(/ J$/.test(t.textContent))t.textContent=t.textContent.slice(0,-2);});};};head(box,'Lab: ball hits a wall','Right = +. Bouncing back gives a BIGGER change in momentum than sticking, because the velocity flips sign.');const s=svg(box,520,140);
+const M=slider(box,{label:'mass m',min:.1,max:5,step:.1,v:P.m??.5,unit:' kg'},u),V=slider(box,{label:'speed in',min:1,max:20,step:1,v:P.v??10,unit:' m/s',dp:0},u),R=slider(box,{label:'speed out',min:0,max:20,step:1,v:P.vr??10,unit:' m/s',dp:0},u),DT=slider(box,{label:'contact time',min:.01,max:.5,step:.01,v:P.t??.1,unit:' s',dp:2},u);
+const b=pbars(box,Math.max(10,(P.m??.5)*(P.v??10)*2.2),true),F=formula(box);let x=40,dir=1;button(box,'▶ Throw the ball',()=>{stop();x=40;dir=1;go();});
+function draw(){s.innerHTML='';S('rect',{x:470,y:10,width:24,height:120,fill:css('--muted')},s);txt(s,430,135,'wall',{fill:css('--muted')});S('circle',{cx:x,cy:80,r:10+M.get()*3,fill:css('--disp')},s);const v=dir>0?V.get():-R.get();if(Math.abs(v)>0)arrow(s,x,50,x+v*5,50,css('--disp'),3);}
+function go(){x+=dir*(dir>0?V.get():R.get())*.6;if(dir>0&&x>460-10-M.get()*3){dir=-1;if(R.get()===0){draw();return;}}draw();if(x>0)raf=requestAnimationFrame(go);}
+function u(){stop();x=40;dir=1;draw();const m=M.get(),vi=V.get(),vf=-R.get(),dp=m*(vf-vi);b([{name:'p before',v:m*vi,c:FO()},{name:'p after',v:m*vf,c:css('--disp')},{name:'Δp',v:dp,c:css('--neg')}]);
+F(`Δp = m(v<sub>f</sub> − v<sub>i</sub>) = ${f1(m)} × (${f1(vf)} − ${f1(vi)}) = <span class="r">${f1(dp)} kg·m/s</span><br>Average force from the wall = Δp ÷ Δt = ${f1(dp)} ÷ ${f2(DT.get())} = <span class="r">${f0(dp/DT.get())} N</span> (minus = pushes left)<br>Trap: ${f1(m)} × (${f1(R.get())} − ${f1(vi)}) = ${f1(m*(R.get()-vi))} forgets that the ball turned around.`);}
+u();},
+recoil(box,arg,P={}){const pbars=(bx,mx,ng)=>{const f=bars(bx,mx,ng);const sv=[...bx.querySelectorAll('svg.barsv')].pop();div(bx,'labhint','Bar numbers are momentum in kg·m/s (right = +).');return it=>{f(it);sv.querySelectorAll('text').forEach(t=>{if(/ J$/.test(t.textContent))t.textContent=t.textContent.slice(0,-2);});};};head(box,'Lab: push apart from rest (explosion, recoil)','Total momentum starts at 0, so it stays 0: the two pieces get equal and opposite momentum.');const s=svg(box,520,130);
+const m1=slider(box,{label:'mass A (left)',min:.5,max:100,step:.5,v:P.m1??60,unit:' kg'},u),m2=slider(box,{label:'mass B (right)',min:.5,max:100,step:.5,v:P.m2??40,unit:' kg'},u),v2=slider(box,{label:'speed of B',min:.5,max:10,step:.5,v:P.v2??3,unit:' m/s'},u);
+const b=pbars(box,Math.max(50,(P.m2??40)*(P.v2??3)*1.6),true),F=formula(box);let t=0;button(box,'▶ Push apart',()=>{stop();t=0;go();});
+function draw(d){s.innerHTML='';S('line',{x1:0,x2:520,y1:110,y2:110,stroke:css('--line'),'stroke-width':3},s);const va=-m2.get()*v2.get()/m1.get();const xa=200+va*d*8,xb=300+v2.get()*d*8,wa=20+m1.get()*.4,wb=20+m2.get()*.4;S('rect',{x:xa-wa,y:110-wa,width:wa,height:wa,rx:5,fill:FO()},s);S('rect',{x:xb,y:110-wb,width:wb,height:wb,rx:5,fill:css('--disp')},s);txt(s,xa-wa/2-4,104,'A',{fill:'#fff','font-weight':800});txt(s,xb+wb/2-4,104,'B',{fill:'#fff','font-weight':800});arrow(s,xa-wa/2,30,xa-wa/2+va*9,30,FO(),3);arrow(s,xb+wb/2,30,xb+wb/2+v2.get()*9,30,css('--disp'),3);txt(s,xa-wa/2-50,22,f2(va)+' m/s',{fill:FO(),'font-weight':700});txt(s,xb+wb/2,22,'+'+f1(v2.get())+' m/s',{fill:css('--disp'),'font-weight':700});}
+function go(){t+=1/60;draw(t);if(t<1.6)raf=requestAnimationFrame(go);}
+function u(){stop();draw(0);const a=m1.get(),c=m2.get(),vb=v2.get(),va=-c*vb/a;b([{name:'p before',v:0,c:css('--ink')},{name:'pA after',v:a*va,c:FO()},{name:'pB after',v:c*vb,c:css('--disp')},{name:'total after',v:a*va+c*vb,c:css('--ink')}]);
+F(`0 = m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub>, so v<sub>A</sub> = −m<sub>B</sub>v<sub>B</sub> ÷ m<sub>A</sub> = −(${f1(c)} × ${f1(vb)}) ÷ ${f1(a)} = <span class="r">${f2(va)} m/s</span><br>Equal momentum: ${f1(c*vb)} and ${f1(a*va)}. The heavier one moves slower.`);}
+u();},};
 
 const Q=[
 {q:'A shopper pushes a 12-kg cart horizontally across a rough floor at a constant speed of 2.0 m/s to the east. Which correctly describes the work done on the cart?',o:['F(shopper on cart) does negative work; F(floor on cart, friction) does positive work.','F(shopper on cart) does positive work; F(floor on cart, friction) does negative work.','Both forces do positive work to keep the speed constant.','Both forces do zero work because the cart moves at constant speed.','Both forces do negative work.'],a:1,tag:'ENG.1 · sign of work',lab:['work',0],h:'Compare each force with the direction of motion. Same direction: cos 0° = +1. Opposite: cos 180° = −1.',e:'The push points the same way as the motion, so its work is positive. Friction points opposite to the motion, so its work is negative. Constant speed only means the two works cancel (net work = 0). It does NOT mean each one is zero.'},

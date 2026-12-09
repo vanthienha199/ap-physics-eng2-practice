@@ -6,7 +6,7 @@
 <title>Unit 3 Test Review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -136,6 +136,62 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
 .ledger td,.ledger th{padding:5px 8px}
 .ok{color:var(--pos);font-weight:800}.no{color:var(--neg);font-weight:800}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+:root:not(#zz){
+  --paper:oklch(0.99128 0.00285 84.559); --card:#ffffff; --ink:oklch(0.24337 0.05773 285.679); --muted:oklch(0.47551 0.04965 288.792);
+  --line:oklch(0.92 0.02 285); --grid:oklch(0.95 0.015 285);
+  --force:oklch(0.55195 0.24685 266.158); --disp:oklch(0.74813 0.1758 55.368); --pos:oklch(0.5816 0.10701 175.737); --neg:oklch(0.6968 0.19784 12.932); --zero:oklch(0.6 0.03 285);
+  --ke:oklch(0.74813 0.1758 55.368); --pe:oklch(0.5816 0.10701 175.737); --th:oklch(0.6968 0.19784 12.932); --soft:oklch(0.94961 0.02379 270.343);
+  --mint:oklch(0.95257 0.03256 179.966); --peri:oklch(0.94961 0.02379 270.343); --peach:oklch(0.95058 0.03531 68.747); --lav:oklch(0.94058 0.03292 299.076);
+  --gold:oklch(0.86079 0.16341 87.127); --teal:oklch(0.74492 0.13748 175.387); --coral-t:oklch(0.94031 0.03168 3.136); --purple:oklch(0.60563 0.21892 292.717);
+  color-scheme: light;
+}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.qtext,.labtitle,.qnum,.wt,.wp,.score{font-family:"Nunito","Plus Jakarta Sans",system-ui,sans-serif}
+.head{position:relative;overflow:hidden;background:var(--peri);border-radius:30px;padding:34px 38px 26px;margin-top:22px}
+.head::before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:var(--gold);right:-60px;top:-80px;opacity:.55}
+.head::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--teal);right:130px;bottom:-90px;opacity:.45}
+.head>*{position:relative;z-index:1;max-width:720px}
+.head h1{font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.head p{color:#4f5170}
+.head a{color:var(--force);font-weight:700}
+.chip{border:none!important;border-radius:999px!important;font-weight:700;padding:6px 14px!important;color:var(--ink)!important}
+.sc .chip:nth-child(4n+1){background:var(--mint)!important}.sc .chip:nth-child(4n+2){background:#fff!important}
+.sc .chip:nth-child(4n+3){background:var(--peach)!important}.sc .chip:nth-child(4n+4){background:var(--lav)!important}
+.card{border:none!important;border-radius:28px!important;box-shadow:0 2px 6px rgba(30,36,64,.05),0 18px 40px -18px rgba(47,91,234,.18)}
+.dots .dot,.dots button{border-radius:12px!important;border:none!important;background:var(--soft)!important;color:var(--ink)!important;font-weight:800;transition:transform .15s ease-out}
+.dots .dot:hover,.dots button:hover{transform:translateY(-2px)}
+.dots .ok{background:var(--mint)!important;color:#0f7a5a!important}
+.dots .bad{background:#FFD9D2!important;color:#b5402e!important}
+.dots .cur{background:var(--force)!important;color:#fff!important;box-shadow:0 4px 12px -4px rgba(47,91,234,.6)}
+.qnum{color:var(--force)!important;font-size:13px!important;font-weight:900}
+.qtag{background:var(--peach)!important;border-radius:999px!important;padding:2px 10px!important;color:#4f5170!important}
+.qtext{font-size:19px!important;font-weight:800;line-height:1.45;margin:12px 0 10px!important}
+.kid{background:var(--peach)!important;border:none!important;border-radius:20px!important;color:#5a3b12!important;padding:14px 18px!important}
+.kid b{color:#c06a12}
+.watch{background:var(--mint)!important;border:none!important;border-radius:20px!important;padding:14px 18px!important}
+.watch .wt{color:#0f7a5a!important}.watch .wa{color:#0f7a5a!important}
+.watch .ws b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:#fff;color:#0f7a5a;margin-right:6px;font-size:13px}
+.hint{background:var(--lav)!important;border:none!important;border-radius:20px!important;padding:14px 18px!important}
+.exp{background:var(--peri)!important;border:none!important;border-radius:20px!important;padding:14px 18px!important}
+.opt{border:1.5px solid var(--line)!important;background:#fff!important;border-radius:18px!important;color:var(--ink)!important;font-weight:700;transition:transform .15s ease-out,box-shadow .15s ease-out,border-color .15s ease-out}
+.opt:hover{transform:translateY(-2px);border-color:var(--force)!important;box-shadow:0 10px 22px -14px rgba(47,91,234,.55)}
+.opt:active{transform:scale(.98)}
+.opt.right{background:var(--mint)!important;border-color:#55c9a3!important}
+.opt.wrong{background:#FFE1DA!important;border-color:#f09c8b!important}
+.btn{border-radius:999px!important;border:1.5px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;font-weight:700;transition:transform .15s ease-out,background .15s ease-out}
+.btn:hover{transform:translateY(-1px);background:var(--peri)!important}
+.watch .btn{background:var(--force)!important;color:#fff!important;border-color:var(--force)!important}
+.lab{background:linear-gradient(180deg,var(--lav) 0,#fff 120px)!important;border:none!important;border-radius:26px!important;padding:18px!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+.labtitle{font-weight:900;font-size:18px}
+.formula{background:#fff!important;border-radius:16px!important;box-shadow:inset 0 0 0 1.5px var(--line)}
+input[type=range]{accent-color:var(--force)}
+.ctrl output{font-weight:800;color:var(--force)}
+@media (prefers-reduced-motion: reduce){.opt,.btn,.dots button{transition:none}}
+.head h1::before{content:"AP PHYSICS 1 PRACTICE";display:block;width:max-content;background:var(--force);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.07em;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.dots .bad{background:var(--coral-t)!important}.opt.wrong{background:var(--coral-t)!important}
+.dots button{min-width:34px;min-height:34px}
+
 </style>
 </head>
 <body>
