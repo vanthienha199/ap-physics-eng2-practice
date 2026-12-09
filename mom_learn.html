@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Momentum From Zero</title>
+<meta name="description" content="Multiple-choice practice for the trig identities test: simplify, verify, sum and difference, quadrant problems, double angle and solving trig equations, each with a worked Watch me example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+.head{padding:28px 0 4px}
+.head h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin:0 0 8px;max-width:78ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.dot.cur{border-color:var(--force);border-width:2.5px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.gap{width:8px}
+.score{font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:16px}
+.wm{background:color-mix(in oklab,var(--pos) 9%,var(--card));border:1.5px solid color-mix(in oklab,var(--pos) 35%,var(--card))}
+.yt{border:1.5px dashed var(--line);background:var(--card)}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.lbl.g{color:var(--pos)}.lbl.b{color:var(--force)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.qnum{font-weight:800;color:var(--force);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.prob{font-size:17.5px;font-weight:600;margin:8px 0 10px;line-height:1.55}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.8;font-size:15px;margin-bottom:10px}
+.key b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.easy{font-size:15px;margin:0 0 10px;line-height:1.6}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.word{border:1.5px dashed var(--force);background:var(--card);color:var(--force);border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:13.5px}
+.word.on{background:var(--force);color:#fff;border-style:solid}
+.wdef{display:none;background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.6;font-size:14.5px}
+.wdef.show{display:block}
+.wprob{font-weight:700;font-size:16.5px;margin:12px 0 6px;padding-top:10px;border-top:1px solid color-mix(in oklab,var(--pos) 30%,var(--card))}
+.step{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.step.hide{display:none}
+.sn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step>div{min-width:0;overflow-x:auto}
+.wans{font-weight:800;color:var(--pos);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14.5px;transition:border-color .15s ease-out,transform .15s ease-out}
+.btn:hover{border-color:var(--force)}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--force);color:#fff;border-color:var(--force)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:border-color .15s ease-out,background .15s ease-out}
+.opt:hover{border-color:var(--force)}
+.opt .lt{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt>span:last-child{min-width:0;overflow-x:auto}
+.opt.sel{border-color:var(--force);background:color-mix(in oklab,var(--force) 10%,var(--card))}
+.opt.sel .lt{background:var(--force);color:#fff;border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in oklab,var(--pos) 14%,var(--card))}
+.opt.right .lt{background:var(--pos);color:#fff;border-color:var(--pos)}
+.opt.wrong{border-color:var(--neg);background:color-mix(in oklab,var(--neg) 14%,var(--card))}
+.opt.wrong .lt{background:var(--neg);color:#fff;border-color:var(--neg)}
+.opt.locked{cursor:default}
+.tip{font-size:13.5px;color:var(--muted)}
+.opt .katex{font-size:1.12em}
+.hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:9px 13px;border-radius:0 12px 12px 0;margin-top:8px}
+.exp{border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:12px}
+.exp.bad{border-left-color:var(--neg)}
+.exp .res{font-weight:800;font-size:17px;margin:2px 0 6px}
+.how{border:none;background:none;color:var(--force);font-weight:800;cursor:pointer;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.whybox{display:none;background:color-mix(in oklab,var(--force) 9%,var(--card));border-left:3px solid var(--force);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.65}
+.whybox.show{display:block}
+.circ{margin:8px 0 4px;background:var(--card);border-radius:12px;padding:6px 6px 8px;border:1px solid var(--line)}
+.circ svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.reftitle{font-weight:800;font-size:14px;margin:4px 0 0;color:var(--ink)}
+.ckey{font-size:14px;line-height:1.6;padding:2px 8px}
+.ckey b{font-weight:800}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.results{display:none}
+.results.show{display:block}
+.rtab{border-collapse:collapse;width:100%;font-size:15px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.rtab td.r{font-weight:800}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.combo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:700;margin:10px 0}
+.cn{width:86px;font-size:22px;padding:8px 10px;border:2px solid var(--force);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:center}
+#cop{font-size:22px;padding:6px 10px;border-radius:10px;border:2px solid var(--force);background:var(--paper);color:var(--ink);font-weight:800}
+.cn[disabled],#cop[disabled]{opacity:.85;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){.btn,.opt{transition:none}}
+@media (max-width:600px){.card{padding:12px}.col{padding:12px}.circ{padding:2px 0 6px}.wrap{padding:0 12px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Momentum From Zero: 20 Questions With Watch Me</h1>
+    <p>Momentum and impulse from the very beginning, in the same 20 question types as the MOM.1 and MOM.2 practice quiz, with new numbers. Questions go from easy to hard: momentum, impulse and F-t graphs, force from p-t graphs, bounces, systems, collisions, center of mass, then two-step problems. For every question: <b>first read the Watch me example on the left</b> (press <b>Next step</b>, and <b>How?</b> on any step), <b>then answer Your turn on the right</b>.</p>
+    <p><b>You get ONE choice per question</b>, like the real test. Tap an answer, then press <b>Lock in my answer</b>. Your choices are saved on this device.</p>
+    <div class="secnav" id="secnav"></div>
+  </div>
+  <div class="card">
+    <div class="qtop"><div class="dots" id="dots"></div><span class="score" id="score"></span></div>
+    <div class="grid">
+      <div class="col wm" id="wm"></div>
+      <div class="col yt">
+        <div class="lbl b">Your turn</div>
+        <div class="qnum" id="qnum"></div>
+        <div class="prob" id="qtext"></div>
+        <div id="ref"></div>
+        <div id="opts"></div>
+        <div class="btns" id="actions"><button class="btn main" id="lock" disabled>Lock in my answer</button><button class="btn" id="hintBtn">Show a hint</button></div>
+        <div class="tip" id="locknote">Pick one answer first. After you lock it, it cannot be changed.</div>
+        <div class="hint" id="hint"></div>
+        <div id="exp"></div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn" id="prev">&larr; Previous</button><button class="btn" id="wrongOnly">Next one I got wrong</button><button class="btn" id="next">Next &rarr;</button></div>
+  </div>
+  <div class="card results" id="results"></div>
+  <div class="foot"><button class="btn" id="showRes">My results</button><button class="linkbtn" id="reset">Teacher: clear all saved answers</button></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function el(tag,cls,html,p){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e;}
+function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}
+const Q=[{"n": 1, "sec": "Momentum basics", "tag": "Momentum basics", "q": "A 0.30 kg puck slides EAST at 12 m/s. A player taps it, and right after the tap it slides SOUTH at 8.0 m/s. What is the puck's momentum right after the tap?", "o": ["3.6 kg·m/s east", "2.4 kg·m/s east", "2.4 kg·m/s south", "6.0 kg·m/s southeast"], "a": 2, "h": "Momentum uses the velocity at THAT moment. Which velocity is \"right after the tap\"?", "watch": {"prob": "A 0.50 kg ball rolls north at 6.0 m/s. After a kick it rolls WEST at 4.0 m/s. Momentum right after the kick?", "steps": [{"t": "Use the velocity right after: 4.0 m/s west", "why": "The old velocity is history. Momentum is about NOW."}, {"t": "\\(p=mv=0.50\\times4.0=2.0\\) kg·m/s", "why": "Mass times speed."}, {"t": "Direction = direction of motion: west", "why": "Momentum always points where the object is going."}], "ans": "2.0 kg·m/s west"}, "steps": [{"t": "\\(p=0.30\\times8.0=2.4\\) kg·m/s", "why": "Use the NEW speed, 8.0 m/s."}, {"t": "It points south, the way the puck now moves", "why": "3.6 east is the momentum BEFORE the tap. 6.0 tried to add the old and new momentum together."}], "key": "Momentum \\(p=mv\\): mass times velocity. It points the SAME way the object moves. Pick one direction as + (right, east, up). Anything moving the other way gets a minus sign.", "easy": "Momentum is \"how hard it is to stop something.\" A slow bowling ball and a fast baseball can both be hard to stop.", "words": [{"w": "momentum", "d": "p = m × v, in kg·m/s. It has a direction."}, {"w": "vector", "d": "a number with a direction, like 5 m/s to the left."}], "plot": null, "qplot": null}, {"n": 2, "sec": "Momentum basics", "tag": "Momentum basics", "q": "Three blocks slide on a frictionless track. Right is +. A 3.0 kg block moves right at 4.0 m/s, a 6.0 kg block moves LEFT at 5.0 m/s, and a 2.0 kg block moves right at 3.0 m/s. What is the total momentum?", "o": ["−12 kg·m/s", "+48 kg·m/s", "+12 kg·m/s", "−18 kg·m/s"], "a": 0, "h": "Find m × v for each block. Moving left means a minus sign. Then add them all.", "watch": {"prob": "Right is +. A 2.0 kg cart moves right at 3.0 m/s. A 4.0 kg cart moves left at 2.0 m/s. Total momentum?", "steps": [{"t": "Cart 1: \\(2.0\\times(+3.0)=+6.0\\)", "why": "Right is plus."}, {"t": "Cart 2: \\(4.0\\times(-2.0)=-8.0\\)", "why": "Left is minus."}, {"t": "Total: \\(+6.0+(-8.0)=-2.0\\) kg·m/s", "why": "Add WITH the signs. The answer is small and points left."}], "ans": "−2.0 kg·m/s"}, "steps": [{"t": "\\(3.0(+4.0)=+12\\), \\(6.0(-5.0)=-30\\), \\(2.0(+3.0)=+6.0\\)", "why": "One momentum per block, each with its sign."}, {"t": "\\(+12-30+6=-12\\) kg·m/s", "why": "+48 forgot the minus sign. −18 forgot the third block."}], "key": "Momentum \\(p=mv\\): mass times velocity. It points the SAME way the object moves. Pick one direction as + (right, east, up). Anything moving the other way gets a minus sign.", "easy": "Momentum is \"how hard it is to stop something.\" A slow bowling ball and a fast baseball can both be hard to stop.", "words": [{"w": "momentum", "d": "p = m × v, in kg·m/s. It has a direction."}, {"w": "vector", "d": "a number with a direction, like 5 m/s to the left."}], "plot": null, "qplot": null}, {"n": 3, "sec": "Impulse from F-t graphs", "tag": "Impulse from F-t graphs", "q": "A 2.0 kg cart starts at rest. The graph shows the force on it. The force goes up to +4 N at 2 s and back to 0 at 4 s, then down to −2 N at 6 s and back to 0 at 8 s. What is the cart's momentum at t = 8 s?", "o": ["+12 kg·m/s", "+8.0 kg·m/s", "0 kg·m/s", "+4.0 kg·m/s"], "a": 3, "h": "Impulse = area. Find the triangle above the axis and the triangle below it, then add them with signs.", "watch": {"prob": "A cart starts at rest. Force: a triangle up to +6 N from 0 to 2 s, then −2 N (flat) from 2 to 3 s. Momentum at 3 s?", "steps": [{"t": "Area above: \\(\\frac12\\times2\\times6=+6\\) N·s", "why": "Triangle area = ½ × base × height."}, {"t": "Area below: \\(1\\times(-2)=-2\\) N·s", "why": "Rectangle below the axis counts as negative."}, {"t": "Total impulse \\(6-2=+4\\) N·s, and it started at 0, so \\(p=+4\\) kg·m/s", "why": "p after = p before + J."}], "ans": "+4 kg·m/s", "plot": {"f": "x<=2?3*x:(x<=3?-2:0)", "x": [0, 4], "y": [-3, 7], "vl": [], "hl": [], "holes": [], "pts": [[2, 6, "6 N"]], "xs": 1, "ys": 1, "note": "Triangle up, then a small rectangle below the axis."}}, "steps": [{"t": "Above: \\(\\frac12\\times4\\times4=+8\\) N·s", "why": "Base 4 s, height 4 N."}, {"t": "Below: \\(\\frac12\\times4\\times(-2)=-4\\) N·s", "why": "Base 4 s, height −2 N."}, {"t": "Total \\(8-4=+4\\), so \\(p=+4.0\\) kg·m/s", "why": "+12 added both areas as positive. +8 used only the first triangle. 0 assumed the two triangles are equal, but they are not."}], "key": "Impulse \\(J=F\\,\\Delta t\\) = AREA under the F-t graph = change in momentum \\(\\Delta p\\). Area below the time axis counts as NEGATIVE. Then \\(p_{\\text{after}}=p_{\\text{before}}+J\\).", "easy": "Impulse is \"push times how long you push.\" A small push for a long time can change momentum as much as a big push for a short time.", "words": [{"w": "impulse", "d": "J = F × Δt, in N·s. It equals the change in momentum."}, {"w": "F-t graph", "d": "force on the y-axis, time on the x-axis. The area is the impulse."}], "plot": null, "qplot": {"f": "x<=2?2*x:(x<=4?2*(4-x):(x<=6?-(x-4):(x<=8?-(8-x):0)))", "x": [0, 9], "y": [-3, 5], "vl": [], "hl": [], "holes": [], "pts": [[2, 4, "+4 N"], [6, -2, "−2 N"]], "xs": 1, "ys": 1, "note": "Force (N) vs time (s)."}}, {"n": 4, "sec": "Impulse from F-t graphs", "tag": "Impulse from F-t graphs", "q": "A 4.0 kg box slides LEFT at 3.0 m/s (so v = −3.0 m/s). A force pushes it to the right: it rises from 0 to 12 N in the first 2 s, then stays at 12 N until t = 4 s. What is the box's velocity at t = 4 s?", "o": ["+9.0 m/s", "+6.0 m/s", "+12 m/s", "+3.0 m/s"], "a": 1, "h": "Start momentum (negative!) + area under the graph = end momentum. Then divide by the mass.", "watch": {"prob": "A 2.0 kg cart moves at −1.0 m/s. A 4.0 N force pushes right for 2.0 s. Final velocity?", "steps": [{"t": "Start: \\(p=2.0\\times(-1.0)=-2.0\\) kg·m/s", "why": "It moves left, so the minus sign stays."}, {"t": "Impulse: \\(4.0\\times2.0=+8.0\\) N·s", "why": "Rectangle area."}, {"t": "End: \\(-2.0+8.0=+6.0\\), so \\(v=6.0\\div2.0=+3.0\\) m/s", "why": "It turned around and now moves right."}], "ans": "+3.0 m/s"}, "steps": [{"t": "Area: \\(\\frac12(2)(12)+(2)(12)=12+24=36\\) N·s", "why": "Triangle plus rectangle."}, {"t": "Start: \\(4.0\\times(-3.0)=-12\\) kg·m/s", "why": "Moving left."}, {"t": "End: \\(-12+36=+24\\), so \\(v=24\\div4.0=+6.0\\) m/s", "why": "+9.0 forgot the starting momentum. +12 added +12 instead of −12. +3.0 used only the rectangle."}], "key": "Impulse \\(J=F\\,\\Delta t\\) = AREA under the F-t graph = change in momentum \\(\\Delta p\\). Area below the time axis counts as NEGATIVE. Then \\(p_{\\text{after}}=p_{\\text{before}}+J\\).", "easy": "Impulse is \"push times how long you push.\" A small push for a long time can change momentum as much as a big push for a short time.", "words": [{"w": "impulse", "d": "J = F × Δt, in N·s. It equals the change in momentum."}, {"w": "F-t graph", "d": "force on the y-axis, time on the x-axis. The area is the impulse."}], "plot": null, "qplot": {"f": "x<=2?6*x:(x<=4?12:0)", "x": [0, 5], "y": [-2, 14], "vl": [], "hl": [], "holes": [], "pts": [[2, 12, "12 N"]], "xs": 1, "ys": 2, "note": "Force (N) vs time (s): a ramp, then flat."}}, {"n": 5, "sec": "Force from a p-t graph", "tag": "Force from a p-t graph", "q": "The graph shows a rover's momentum. Between t = 2 s and t = 6 s, it drops in a straight line from +24 kg·m/s to −8 kg·m/s. What is the size of the net force in that time?", "o": ["32 N", "8.0 N", "6.0 N", "4.0 N"], "a": 1, "h": "Force = slope of the p-t graph = Δp ÷ Δt. Watch the minus sign on −8.", "watch": {"prob": "Momentum goes in a straight line from 10 to 30 kg·m/s between t = 0 and t = 4 s. Net force?", "steps": [{"t": "\\(\\Delta p=30-10=20\\) kg·m/s", "why": "End minus start."}, {"t": "\\(F=\\frac{20}{4}=5.0\\) N", "why": "Slope = rise over run."}], "ans": "5.0 N", "plot": {"f": "10+5*x", "x": [0, 5], "y": [0, 40], "vl": [], "hl": [], "holes": [], "pts": [[0, 10, "10"], [4, 30, "30"]], "xs": 1, "ys": 10, "note": "Straight line, slope = force."}}, "steps": [{"t": "\\(\\Delta p=-8-24=-32\\) kg·m/s", "why": "Going from +24 down past zero to −8 is a change of 32."}, {"t": "\\(F=\\frac{-32}{4}=-8.0\\) N, size 8.0 N", "why": "32 forgot to divide by the time. 6.0 used only 24 ÷ 4. 4.0 used 24 − 8 = 16."}], "key": "\\(F=\\dfrac{\\Delta p}{\\Delta t}\\). On a p-t graph the SLOPE is the force. For a bounce, the velocity changes SIGN: \\(\\Delta v=v_{\\text{after}}-v_{\\text{before}}\\) with signs, so the sizes ADD.", "easy": "Same change in momentum, longer time, smaller force. That is why airbags and pillows protect you.", "words": [{"w": "average force", "d": "F = Δp ÷ Δt during the contact time."}, {"w": "slope", "d": "rise over run. On a p-t graph it is Δp ÷ Δt, the net force."}], "plot": null, "qplot": {"f": "x<=2?12*x:(x<=6?24-8*(x-2):-8)", "x": [0, 7], "y": [-12, 28], "vl": [], "hl": [], "holes": [], "pts": [[2, 24, "+24"], [6, -8, "−8"]], "xs": 1, "ys": 4, "note": "Momentum (kg·m/s) vs time (s)."}}, {"n": 6, "sec": "Average force in a bounce", "tag": "Average force in a bounce", "q": "A 0.40 kg soccer ball comes toward a player at 10 m/s. The player kicks it straight back at 15 m/s. The foot touches the ball for 0.025 s. What is the average force from the foot?", "o": ["80 N", "240 N", "160 N", "400 N"], "a": 3, "h": "Pick the kick direction as +. Before: −10 m/s. After: +15 m/s.", "watch": {"prob": "A 0.20 kg ball comes in at 8 m/s and is hit straight back at 12 m/s. Contact 0.040 s. Average force?", "steps": [{"t": "Kick direction +: before \\(-8\\), after \\(+12\\)", "why": "It turned around, so the signs are opposite."}, {"t": "\\(\\Delta v=12-(-8)=20\\) m/s, so \\(\\Delta p=0.20\\times20=4.0\\) kg·m/s", "why": "Minus a minus is plus: the speeds ADD."}, {"t": "\\(F=\\frac{4.0}{0.040}=100\\) N", "why": "Δp ÷ Δt."}], "ans": "100 N"}, "steps": [{"t": "\\(\\Delta v=15-(-10)=25\\) m/s", "why": "Speeds add because it turned around."}, {"t": "\\(\\Delta p=0.40\\times25=10\\) kg·m/s, \\(F=\\frac{10}{0.025}=400\\) N", "why": "80 N used 15 − 10 = 5. 240 N and 160 N used only one speed."}], "key": "\\(F=\\dfrac{\\Delta p}{\\Delta t}\\). On a p-t graph the SLOPE is the force. For a bounce, the velocity changes SIGN: \\(\\Delta v=v_{\\text{after}}-v_{\\text{before}}\\) with signs, so the sizes ADD.", "easy": "Same change in momentum, longer time, smaller force. That is why airbags and pillows protect you.", "words": [{"w": "average force", "d": "F = Δp ÷ Δt during the contact time."}, {"w": "slope", "d": "rise over run. On a p-t graph it is Δp ÷ Δt, the net force."}], "plot": null, "qplot": null}, {"n": 7, "sec": "Average force in a bounce", "tag": "Average force in a bounce", "q": "A 0.50 kg ball hits the floor going DOWN at 6.0 m/s and bounces UP at 4.0 m/s. It touches the floor for 0.050 s. What is the average NORMAL force from the floor? (g = 10 m/s²)", "o": ["105 N", "100 N", "95 N", "20 N"], "a": 0, "h": "Δp ÷ Δt gives the NET force. The floor must ALSO hold up the ball's weight, so add mg.", "watch": {"prob": "A 0.20 kg ball hits the floor down at 5 m/s, bounces up at 3 m/s, contact 0.040 s. Normal force?", "steps": [{"t": "Up = +: \\(\\Delta v=3-(-5)=8\\) m/s, \\(\\Delta p=0.20\\times8=1.6\\)", "why": "Speeds add in a bounce."}, {"t": "Net force: \\(\\frac{1.6}{0.040}=40\\) N up", "why": "That is normal force MINUS gravity."}, {"t": "Normal = net + weight = \\(40+0.20\\times10=42\\) N", "why": "The floor pushes extra to cancel gravity."}], "ans": "42 N"}, "steps": [{"t": "\\(\\Delta p=0.50\\times(4-(-6))=5.0\\) kg·m/s", "why": "Up is +."}, {"t": "Net force \\(\\frac{5.0}{0.050}=100\\) N, weight \\(mg=5.0\\) N", "why": "Net = normal − gravity."}, {"t": "Normal \\(=100+5.0=105\\) N", "why": "100 N forgot gravity. 95 N subtracted it. 20 N used 6 − 4 = 2."}], "key": "\\(F=\\dfrac{\\Delta p}{\\Delta t}\\). On a p-t graph the SLOPE is the force. For a bounce, the velocity changes SIGN: \\(\\Delta v=v_{\\text{after}}-v_{\\text{before}}\\) with signs, so the sizes ADD.", "easy": "Same change in momentum, longer time, smaller force. That is why airbags and pillows protect you.", "words": [{"w": "average force", "d": "F = Δp ÷ Δt during the contact time."}, {"w": "slope", "d": "rise over run. On a p-t graph it is Δp ÷ Δt, the net force."}], "plot": null, "qplot": null}, {"n": 8, "sec": "Same impulse, longer time", "tag": "Same impulse, longer time", "q": "Two identical 70 kg crash dummies in cars going 15 m/s both come to a stop. Dummy 1 hits an airbag and stops in 0.15 s. Dummy 2 hits the dashboard and stops in 0.015 s. Compared to Dummy 2, Dummy 1 gets", "o": ["one-tenth the impulse and one-tenth the force", "the same impulse and ten times the force", "the same impulse and one-tenth the force", "ten times the impulse and the same force"], "a": 2, "h": "Both go from 15 m/s to 0. Is the change in momentum the same?", "watch": {"prob": "An egg dropped from the same height lands on a pillow (stops in 0.2 s) or on the floor (0.002 s). Compare.", "steps": [{"t": "Same speed before, both stop: same \\(\\Delta p\\), same impulse", "why": "Impulse = change in momentum."}, {"t": "\\(F=\\frac{\\Delta p}{\\Delta t}\\): 100 times longer time gives 1/100 the force", "why": "Bigger bottom number, smaller answer."}, {"t": "Pillow: same impulse, much smaller force", "why": "That is why the egg survives."}], "ans": "Same impulse, smaller force on the pillow"}, "steps": [{"t": "Same mass, same start (15 m/s), same end (0): same \\(\\Delta p\\) = same impulse", "why": "\\(\\Delta p=70\\times15=1050\\) kg·m/s for both."}, {"t": "0.15 s is 10 times 0.015 s, so the force is one-tenth", "why": "Longer stopping time, smaller force. The impulse does NOT change."}], "key": "\\(F=\\dfrac{\\Delta p}{\\Delta t}\\). On a p-t graph the SLOPE is the force. For a bounce, the velocity changes SIGN: \\(\\Delta v=v_{\\text{after}}-v_{\\text{before}}\\) with signs, so the sizes ADD.", "easy": "Same change in momentum, longer time, smaller force. That is why airbags and pillows protect you.", "words": [{"w": "average force", "d": "F = Δp ÷ Δt during the contact time."}, {"w": "slope", "d": "rise over run. On a p-t graph it is Δp ÷ Δt, the net force."}], "plot": null, "qplot": null}, {"n": 9, "sec": "Newton's third law in a crash", "tag": "Newton's third law in a crash", "q": "A 1200 kg car going east at 15 m/s crashes head-on into a 2400 kg truck going west at 10 m/s, and they stick. How does the impulse of the truck on the car compare to the impulse of the car on the truck?", "o": ["Same size, opposite directions", "The truck's impulse on the car is twice as big", "The car's impulse on the truck is twice as big", "Same size, same direction"], "a": 0, "h": "Newton's third law: the two forces are a pair. Do they act for the same time?", "watch": {"prob": "A bowling ball hits a pin. Compare the force of the ball on the pin and the pin on the ball.", "steps": [{"t": "Newton's third law: same size force, opposite directions", "why": "Every push comes in a pair."}, {"t": "They touch for the same time, so the impulses are also equal and opposite", "why": "J = F × Δt, same F, same Δt."}, {"t": "The pin flies because it is LIGHT, not because it gets a bigger push", "why": "Δv = J ÷ m: smaller mass, bigger change in velocity."}], "ans": "Equal and opposite"}, "steps": [{"t": "Car on truck and truck on car are a force pair: equal size, opposite direction", "why": "Mass and speed do not change that."}, {"t": "Same contact time, so equal and opposite impulses", "why": "Choices with \"twice\" mix up force with change in velocity."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 10, "sec": "Choosing the system", "tag": "Choosing the system", "q": "A ball is dropped from a balcony, falls, hits the ground and stops. For which system is the total vertical momentum the SAME from the drop until after it stops?", "o": ["The ball alone", "The ball and the air around it", "The ball and Earth", "No system, because the ball stops"], "a": 2, "h": "Momentum stays constant only if there is no OUTSIDE force. Gravity is a pull from Earth. Who must be inside the system?", "watch": {"prob": "Two carts at rest are pushed apart by a spring. Is the momentum of the two-cart system constant?", "steps": [{"t": "The spring push is BETWEEN the two carts: an inside force", "why": "Inside forces come in equal and opposite pairs."}, {"t": "No outside horizontal force, so total momentum stays 0", "why": "One cart goes left, one goes right, and they cancel."}], "ans": "Yes, the two-cart system"}, "steps": [{"t": "Ball alone: Earth's gravity is an outside force, so the ball's momentum changes", "why": "The ball speeds up, then stops."}, {"t": "Ball + Earth: gravity and the ground's push become inside forces, so the total stays constant", "why": "Earth gets a tiny equal and opposite momentum. \"No system\" is wrong: momentum is conserved even when something stops, if you pick the right system."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 11, "sec": "Elastic or inelastic?", "tag": "Elastic or inelastic?", "q": "A 0.50 kg glider moving right at 4.0 m/s hits a 1.5 kg glider at rest. Afterward, the 0.50 kg glider moves LEFT at 2.0 m/s and the 1.5 kg glider moves right at 2.0 m/s. How is this collision classified?", "o": ["Elastic, because the gliders bounce apart", "Elastic, because total kinetic energy stays the same", "Inelastic, because the speeds changed", "Perfectly inelastic, because momentum is conserved"], "a": 1, "h": "Bouncing is not proof. Calculate the total kinetic energy before and after.", "watch": {"prob": "A 2.0 kg cart at 4.0 m/s hits a 2.0 kg cart at rest. After: 1.0 m/s and 3.0 m/s, both right. Elastic?", "steps": [{"t": "Momentum: \\(2(4)=8\\) before, \\(2(1)+2(3)=8\\) after ✓", "why": "Momentum is always conserved here."}, {"t": "KE before: \\(\\frac12(2)(4^2)=16\\) J", "why": "½mv²."}, {"t": "KE after: \\(\\frac12(2)(1^2)+\\frac12(2)(3^2)=1+9=10\\) J", "why": "10 is less than 16: 6 J became heat and sound."}, {"t": "KE dropped, so INELASTIC", "why": "Elastic only if KE is exactly the same."}], "ans": "Inelastic"}, "steps": [{"t": "Momentum: \\(0.5(4)=2.0\\) before, \\(0.5(-2)+1.5(2)=2.0\\) after ✓", "why": "Left is minus."}, {"t": "KE before: \\(\\frac12(0.5)(16)=4.0\\) J. After: \\(\\frac12(0.5)(4)+\\frac12(1.5)(4)=1+3=4.0\\) J", "why": "Same KE: elastic."}, {"t": "Elastic, and the reason is the KE check", "why": "\"They bounce\" is true but not enough proof. That is the teacher's favorite trap."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 12, "sec": "Center of mass", "tag": "Center of mass", "q": "Cart A (2.0 kg) moves right at 5.0 m/s. Cart B (3.0 kg) moves LEFT at 2.0 m/s. They collide and lock together. What is the velocity of the center of mass before and after?", "o": ["1.5 m/s before; 0.80 m/s after", "0.80 m/s before; 0 after", "3.5 m/s before; 3.5 m/s after", "0.80 m/s right before; 0.80 m/s right after"], "a": 3, "h": "v_cm = total momentum ÷ total mass. Does a crash between the two carts change the total momentum?", "watch": {"prob": "A 1.0 kg cart at +6 m/s, a 2.0 kg cart at rest. v_cm before and after they stick?", "steps": [{"t": "Total momentum \\(1(6)+2(0)=6\\) kg·m/s, total mass 3 kg", "why": "Add momenta with signs."}, {"t": "\\(v_{cm}=\\frac{6}{3}=2.0\\) m/s", "why": "Total momentum ÷ total mass."}, {"t": "After sticking: \\(v=\\frac{6}{3}=2.0\\) m/s: the same!", "why": "No outside force, so v_cm never changes."}], "ans": "2.0 m/s both times"}, "steps": [{"t": "Total momentum \\(2(5)+3(-2)=10-6=4\\) kg·m/s", "why": "Left is minus."}, {"t": "\\(v_{cm}=\\frac{4}{5}=0.80\\) m/s right, before AND after", "why": "The crash is an inside force. 1.5 averaged the speeds. 3.5 ignored the minus sign."}], "key": "Center of mass velocity: \\(v_{cm}=\\dfrac{\\text{total momentum}}{\\text{total mass}}\\). With no outside force, \\(v_{cm}\\) never changes, even during a crash.", "easy": "The center of mass is the \"balance point\" of the system. Inside pushes cannot move the balance point.", "words": [{"w": "center of mass", "d": "the average position of the mass, the balance point."}], "plot": null, "qplot": null}, {"n": 13, "sec": "Kinetic energy in a sticking collision", "tag": "Kinetic energy in a sticking collision", "q": "Same carts as before (2.0 kg at +5.0 m/s, 3.0 kg at −2.0 m/s) lock together and move at 0.80 m/s. What happens to the total kinetic energy?", "o": ["It stays the same, because momentum is conserved", "It decreases by 31 J, because the carts stop", "It decreases by 1.6 J", "It decreases by 29.4 J"], "a": 3, "h": "Find ½mv² for each cart before (squares make minus signs disappear), then ½(total mass)v² after.", "watch": {"prob": "A 2.0 kg cart at 3.0 m/s sticks to a 1.0 kg cart at rest and they move at 2.0 m/s. KE change?", "steps": [{"t": "Before: \\(\\frac12(2)(3^2)=9.0\\) J", "why": "Only the moving cart has KE."}, {"t": "After: \\(\\frac12(3)(2^2)=6.0\\) J", "why": "Total mass, shared speed."}, {"t": "\\(\\Delta K=6-9=-3.0\\) J: 3 J turned into heat and sound", "why": "Sticking always loses KE."}], "ans": "Decreases by 3.0 J"}, "steps": [{"t": "Before: \\(\\frac12(2)(25)+\\frac12(3)(4)=25+6=31\\) J", "why": "Both carts have KE, no minus signs."}, {"t": "After: \\(\\frac12(5)(0.80^2)=1.6\\) J", "why": "They still move a little."}, {"t": "\\(\\Delta K=1.6-31=-29.4\\) J", "why": "\"Stays the same\" mixes up momentum with energy. 31 J forgets they still move. 1.6 J is the KE after, not the change."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 14, "sec": "Impulse with friction", "tag": "Impulse with friction", "q": "A 3.0 kg crate slides right at 8.0 m/s on a rough floor. The forces on it: gravity 30 N down, normal force 30 N up, friction 6.0 N to the left. How long until it stops?", "o": ["1.3 s", "4.0 s", "0.80 s", "2.0 s"], "a": 1, "h": "Up and down cancel. Only friction changes the momentum. Use F × Δt = Δp.", "watch": {"prob": "A 2.0 kg box slides at 5.0 m/s. Friction is 4.0 N. Time to stop?", "steps": [{"t": "Momentum to remove: \\(2.0\\times5.0=10\\) kg·m/s", "why": "It ends at 0."}, {"t": "Friction removes 4.0 N·s every second", "why": "Impulse = F × Δt."}, {"t": "\\(\\Delta t=\\frac{10}{4.0}=2.5\\) s", "why": "How many seconds to remove 10?"}], "ans": "2.5 s"}, "steps": [{"t": "Gravity and normal force cancel. Net force = friction = 6.0 N backward", "why": "Only the sideways force matters."}, {"t": "\\(\\Delta t=\\frac{\\Delta p}{F}=\\frac{3.0\\times8.0}{6.0}=4.0\\) s", "why": "1.3 s forgot the mass (8 ÷ 6). 0.80 s used the normal force instead of friction."}], "key": "Impulse \\(J=F\\,\\Delta t\\) = AREA under the F-t graph = change in momentum \\(\\Delta p\\). Area below the time axis counts as NEGATIVE. Then \\(p_{\\text{after}}=p_{\\text{before}}+J\\).", "easy": "Impulse is \"push times how long you push.\" A small push for a long time can change momentum as much as a big push for a short time.", "words": [{"w": "impulse", "d": "J = F × Δt, in N·s. It equals the change in momentum."}, {"w": "F-t graph", "d": "force on the y-axis, time on the x-axis. The area is the impulse."}], "plot": null, "qplot": null}, {"n": 15, "sec": "Bounce at an angle", "tag": "Bounce at an angle", "q": "A 0.50 kg ball moving 6.0 m/s hits a wall at 37° from the straight-on line and bounces off at the same speed and angle. What is the impulse from the wall? (cos 37° = 0.8, sin 37° = 0.6)", "o": ["4.8 N·s, straight out from the wall", "3.6 N·s, straight out from the wall", "6.0 N·s, straight out from the wall", "0, because the speed does not change"], "a": 0, "h": "Split the velocity into two parts: INTO the wall (flips) and ALONG the wall (does not change). Only the flipping part makes impulse.", "watch": {"prob": "A 0.20 kg ball at 10 m/s hits a wall 60° from straight-on and bounces at the same angle. Impulse? (cos 60° = 0.5)", "steps": [{"t": "Into the wall: \\(10\\cos60^\\circ=5\\) m/s. Along the wall: unchanged", "why": "The wall can only push straight out."}, {"t": "Into-the-wall part flips: \\(\\Delta v=5-(-5)=10\\) m/s", "why": "A bounce: the speeds add."}, {"t": "\\(J=0.20\\times10=2.0\\) N·s, straight out from the wall", "why": "Impulse points the way the wall pushes."}], "ans": "2.0 N·s, out from the wall"}, "steps": [{"t": "Into the wall: \\(6.0\\cos37^\\circ=4.8\\) m/s", "why": "cos goes with the angle measured from the straight-on line."}, {"t": "Flips: \\(\\Delta v=4.8-(-4.8)=9.6\\), \\(J=0.50\\times9.6=4.8\\) N·s", "why": "3.6 used sin. 6.0 ignored the angle. 0 forgot that velocity is a vector: the direction changed."}], "key": "\\(F=\\dfrac{\\Delta p}{\\Delta t}\\). On a p-t graph the SLOPE is the force. For a bounce, the velocity changes SIGN: \\(\\Delta v=v_{\\text{after}}-v_{\\text{before}}\\) with signs, so the sizes ADD.", "easy": "Same change in momentum, longer time, smaller force. That is why airbags and pillows protect you.", "words": [{"w": "average force", "d": "F = Δp ÷ Δt during the contact time."}, {"w": "slope", "d": "rise over run. On a p-t graph it is Δp ÷ Δt, the net force."}], "plot": null, "qplot": null}, {"n": 16, "sec": "Two steps: push, then stick", "tag": "Two steps: push, then stick", "q": "A spring pushes a 3.0 kg cart with an average force of 45 N for 0.20 s, starting from rest. The cart then hits and sticks to a 1.5 kg lump of clay at rest. What is the final speed of the cart and clay?", "o": ["3.0 m/s", "9.0 m/s", "2.0 m/s", "6.0 m/s"], "a": 2, "h": "Step 1: impulse = F × Δt gives the cart's momentum. Step 2: that momentum is shared with the clay.", "watch": {"prob": "A 4.0 kg cart at rest gets 20 N for 0.30 s, then sticks to a 2.0 kg block at rest. Final speed?", "steps": [{"t": "Push: \\(J=20\\times0.30=6.0\\) N·s, so the cart has \\(p=6.0\\) kg·m/s", "why": "It started at rest."}, {"t": "Stick: momentum stays 6.0, mass becomes 6.0 kg", "why": "Momentum is conserved in the crash."}, {"t": "\\(v=\\frac{6.0}{6.0}=1.0\\) m/s", "why": "Shared momentum ÷ total mass."}], "ans": "1.0 m/s"}, "steps": [{"t": "\\(p=45\\times0.20=9.0\\) kg·m/s for the cart", "why": "Impulse from the spring."}, {"t": "\\(v=\\frac{9.0}{3.0+1.5}=2.0\\) m/s", "why": "3.0 m/s is the cart before it hits the clay. 6.0 divided by the clay mass only."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 17, "sec": "Ranking impulses", "tag": "Ranking impulses", "q": "Three identical bullets hit three identical blocks at the same speed v₀. Bullet 1 stops inside its block. Bullet 2 goes through and comes out forward at v₀/3. Bullet 3 bounces straight back at v₀/3. Rank the impulses J₁, J₂, J₃ given to the blocks.", "o": ["J₃ > J₁ > J₂", "J₁ = J₂ = J₃", "J₁ > J₃ > J₂", "J₂ > J₁ > J₃"], "a": 0, "h": "The block gets the same size impulse that the bullet LOSES. Find each bullet's change in velocity, with signs.", "watch": {"prob": "Same ball, same speed: one sticks to a wall, one bounces back at the same speed. Which gives the wall more impulse?", "steps": [{"t": "Stick: velocity goes from +v to 0, change = v", "why": "Just stopping."}, {"t": "Bounce: from +v to −v, change = 2v", "why": "Stopping AND going back."}, {"t": "Bounce gives TWICE the impulse", "why": "Bouncing always beats sticking."}], "ans": "The bouncing ball"}, "steps": [{"t": "Bullet 1: change \\(v_0\\). Bullet 2: \\(v_0-\\frac{v_0}{3}=\\frac23v_0\\). Bullet 3: \\(v_0+\\frac{v_0}{3}=\\frac43v_0\\)", "why": "Going back adds to the change."}, {"t": "\\(\\frac43 \\gt 1 \\gt \\frac23\\), so J₃ > J₁ > J₂", "why": "Equal impulses would need equal changes in momentum."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 18, "sec": "Adding mass from above", "tag": "Adding mass from above", "q": "A 400 kg cart rolls at 6.0 m/s on a frictionless track. 200 kg of sand is dropped straight down into it. What is the cart's speed right after?", "o": ["6.0 m/s", "12 m/s", "3.0 m/s", "4.0 m/s"], "a": 3, "h": "The sand falls straight down, so it brings NO sideways momentum. The sideways momentum stays the same, but the mass grows.", "watch": {"prob": "A 2.0 kg cart at 3.0 m/s; a 1.0 kg block is dropped straight into it. New speed?", "steps": [{"t": "Sideways momentum \\(2.0\\times3.0=6.0\\) kg·m/s, unchanged", "why": "The block had no sideways speed."}, {"t": "\\(v=\\frac{6.0}{3.0}=2.0\\) m/s", "why": "Same momentum, more mass, slower."}], "ans": "2.0 m/s"}, "steps": [{"t": "Momentum \\(400\\times6.0=2400\\) kg·m/s stays", "why": "No sideways push from the sand."}, {"t": "\\(v=\\frac{2400}{600}=4.0\\) m/s", "why": "6.0 forgot the extra mass. 12 divided by the sand only."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}, {"n": 19, "sec": "Push-off and distance", "tag": "Push-off and distance", "q": "A 50 kg astronaut and a 75 kg astronaut float at rest, then push off each other. When the 50 kg astronaut has moved 9.0 m, how far apart are they?", "o": ["18 m", "15 m", "6.0 m", "22.5 m"], "a": 1, "h": "The center of mass stays put. The heavier one moves LESS: distances are in the opposite ratio of the masses.", "watch": {"prob": "A 40 kg and an 80 kg skater at rest push off. The 40 kg skater moves 10 m. How far apart?", "steps": [{"t": "Center of mass stays still: \\(40\\times10=80\\times d\\), so \\(d=5\\) m", "why": "Mass × distance must balance."}, {"t": "Opposite directions: \\(10+5=15\\) m apart", "why": "Add the two distances."}], "ans": "15 m"}, "steps": [{"t": "\\(50\\times9.0=75\\times d\\), so \\(d=6.0\\) m", "why": "Heavier person, shorter distance."}, {"t": "Apart: \\(9.0+6.0=15\\) m", "why": "18 assumed equal distances. 6.0 is only the heavier one. 22.5 flipped the ratio."}], "key": "Center of mass velocity: \\(v_{cm}=\\dfrac{\\text{total momentum}}{\\text{total mass}}\\). With no outside force, \\(v_{cm}\\) never changes, even during a crash.", "easy": "The center of mass is the \"balance point\" of the system. Inside pushes cannot move the balance point.", "words": [{"w": "center of mass", "d": "the average position of the mass, the balance point."}], "plot": null, "qplot": null}, {"n": 20, "sec": "Two steps: crash, then swing", "tag": "Two steps: crash, then swing", "q": "A 0.030 kg bullet at 200 m/s hits a 2.97 kg block hanging on a string and stays inside. How high does the block swing? (g = 10 m/s²)", "o": ["20 m", "0.10 m", "0.20 m", "0.40 m"], "a": 2, "h": "Crash: use MOMENTUM (energy is lost when it sticks). Swing: use ENERGY, ½v² = gh.", "watch": {"prob": "A 0.010 kg dart at 100 m/s sticks in a 0.99 kg block on a string. Swing height?", "steps": [{"t": "Crash: \\(0.010\\times100=1.0\\times v\\), so \\(v=1.0\\) m/s", "why": "Momentum before = momentum after."}, {"t": "Swing: \\(h=\\frac{v^2}{2g}=\\frac{1}{20}=0.050\\) m", "why": "Kinetic energy turns into height energy."}], "ans": "0.050 m"}, "steps": [{"t": "Crash: \\(0.030\\times200=3.0\\,v\\), so \\(v=2.0\\) m/s", "why": "Total mass 3.0 kg."}, {"t": "Swing: \\(h=\\frac{2.0^2}{2\\times10}=0.20\\) m", "why": "20 m used the bullet's energy directly, skipping the energy lost in the crash. 0.10 used v ÷ 2g. 0.40 forgot the ½."}], "key": "Total momentum of a SYSTEM stays the same when no outside force acts on it. Forces between objects inside the system cancel (Newton's third law). <b>Elastic:<\/b> kinetic energy also stays the same. <b>Sticking together:<\/b> kinetic energy is lost.", "easy": "Inside forces are like two people pushing each other on ice: whatever one gains, the other loses, so the total never changes.", "words": [{"w": "system", "d": "the group of objects you choose to study."}, {"w": "elastic", "d": "a collision where total kinetic energy stays the same."}, {"w": "perfectly inelastic", "d": "the objects stick together. The most kinetic energy is lost."}], "plot": null, "qplot": null}];
+const SPEC=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function tot(v){return v.op==='+'?(+v.x)+(+v.y):(+v.x)-(+v.y);}
+function isOk(q,v){if(v==null)return null;if(q.type==='combo')return SPEC.includes(+v.x)&&SPEC.includes(+v.y)&&tot(v)===q.target;return v===q.a;}
+function showAns(q,v){if(v==null)return 'not yet';if(q.type==='combo')return v.x+'° '+(v.op==='+'?'+':'−')+' '+v.y+'°';return 'ABCD'[v];}
+function corrText(q){return q.type==='combo'?q.sample:'ABCD'[q.a];}
+function whyWrong(q,v){const bad=[v.x,v.y].filter(n=>!SPEC.includes(+n));const m=[];if(bad.length)m.push(bad.join(' and ')+(bad.length>1?' are not special angles':' is not a special angle'));if(tot(v)!==q.target)m.push(v.x+(v.op==='+'?' + ':' − ')+v.y+' = '+tot(v)+', not '+q.target);return m.join('. ');}
+const RADL={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+const CO={0:['1','0'],30:['√3/2','1/2'],45:['√2/2','√2/2'],60:['1/2','√3/2'],90:['0','1'],120:['−1/2','√3/2'],135:['−√2/2','√2/2'],150:['−√3/2','1/2'],180:['−1','0'],210:['−√3/2','−1/2'],225:['−√2/2','−√2/2'],240:['−1/2','−√3/2'],270:['0','−1'],300:['1/2','−√3/2'],315:['√2/2','−√2/2'],330:['√3/2','−1/2']};
+const COL={A:'--force',B:'--ke',T:'--neg',S:'--pos'};
+function spread(a,gap){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]);const s=idx.map(i=>a[i]);for(let it=0;it<40;it++){let mv=false;for(let j=1;j<s.length;j++){if(s[j]-s[j-1]<gap){const p=(gap-(s[j]-s[j-1]))/2;s[j]+=p;s[j-1]-=p;mv=true;}}if(!mv)break;}const out=[];idx.forEach((i,k)=>out[i]=s[k]);return out;}
+function circ(box,C){
+  if(!C.tri){return fullCirc(box,C);}
+  const W=380,H=300,cx=190,cy=150,r=100,R=d=>d*Math.PI/180;
+  const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+  const wrap=el('div','circ','',box);const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'triangle on the unit circle'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line');
+  S('line',{x1:cx-r-22,y1:cy,x2:cx+r+22,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-22,x2:cx,y2:cy+r+22,stroke:mut,'stroke-width':1.2},s);
+  S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+  [['I',1,-1],['II',-1,-1],['III',-1,1],['IV',1,1]].forEach(([t,dx,dy])=>{const e=S('text',{x:cx+dx*r*.5,y:cy+dy*r*.5+4,'font-size':12,'font-weight':700,fill:line,'text-anchor':'middle'},s);e.textContent=t;});
+  const halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  C.tri.forEach(([x,y,rr,k])=>{const c=css(COL[k]);const px=cx+x/rr*r,py=cy-y/rr*r;S('polygon',{points:`${cx},${cy} ${px},${cy} ${px},${py}`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2.4},s);S('circle',{cx:px,cy:py,r:4.5,fill:c},s);
+    const t1=S('text',{x:(cx+px)/2,y:cy+(y>0?16:-8),'font-size':13,'font-weight':800,fill:c,'text-anchor':'middle',...halo},s);t1.textContent='x = '+(x<0?'−':'')+Math.abs(x);
+    const t2=S('text',{x:px+(x>0?7:-7),y:(cy+py)/2+4,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t2.textContent='y = '+(y<0?'−':'')+Math.abs(y);
+    const hx=cx+x/rr*r*1.2,hy=cy-y/rr*r*1.2+(y>0?-2:10);const t3=S('text',{x:hx,y:hy,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t3.textContent='r = '+rr;});
+  const k=el('div','ckey',C.note||'',wrap);
+}
+function fullCirc(box,C){
+  const wrap=el('div','circ','',box);
+  let rad=!!C.rad;
+  const draw=()=>{
+    wrap.innerHTML='';
+    const nar=matchMedia('(max-width:600px)').matches;const W=nar?380:460,H=nar?300:330,cx=W/2,cy=H/2,r=nar?100:122,R=d=>d*Math.PI/180;const fi=nar?14.5:13.5,fo=nar?14:13;
+    const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+    const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'unit circle with every special angle and its (cos, sin) point'},wrap);
+    const ink=css('--ink'),mut=css('--muted'),line=css('--line'),card=css('--card');
+    const halo={stroke:card,'stroke-width':4,'paint-order':'stroke'};
+    S('line',{x1:cx-r-8,y1:cy,x2:cx+r+8,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:mut,'stroke-width':1.2},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+    [['I','(+, +)',1,-1],['II','(−, +)',-1,-1],['III','(−, −)',-1,1],['IV','(+, −)',1,1]].forEach(([t,sg,dx,dy])=>{const x=cx+dx*r*.3,y=cy+dy*r*.3;const a=S('text',{x,y:y-2,'font-size':13,'font-weight':800,fill:line,'text-anchor':'middle'},s);a.textContent=t;const b=S('text',{x,y:y+12,'font-size':11,'font-weight':700,fill:line,'text-anchor':'middle'},s);b.textContent=sg;});
+    (C.lines||[]).forEach(L=>{const c=css('--disp');if(L.d==='h'){const y=cy-L.k*r;S('line',{x1:cx-r-6,y1:y,x2:cx+r+6,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}else{const x=cx+L.k*r;S('line',{x1:x,y1:cy-r-6,x2:x,y2:cy+r+6,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}});
+    const mark={};(C.hi||[]).forEach(([d,k])=>mark[d]=css(COL[k]));(C.sols||[]).forEach(d=>mark[d]=css('--pos'));
+    if(C.target){const [d,t]=C.target;const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:css('--neg'),'stroke-width':2.5,'stroke-dasharray':'5 4'},s);S('circle',{cx:x,cy:y,r:5.5,fill:css('--neg')},s);
+      if(t){const [lx,ly]=P(d,.52);const e=S('text',{x:lx,y:ly+5,'font-size':14,'font-weight':800,fill:css('--neg'),'text-anchor':'middle',...halo},s);e.textContent=t;}}
+    (C.hi||[]).forEach(([d,k])=>{const c=css(COL[k]);const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:c,'stroke-width':2.5},s);});
+    Object.keys(CO).forEach(ds=>{const d=+ds;const [x,y]=P(d);const c=mark[d];
+      if(c){S('circle',{cx:x,cy:y,r:11,fill:'none',stroke:c,'stroke-width':2.8},s);S('circle',{cx:x,cy:y,r:4.5,fill:c},s);}else S('circle',{cx:x,cy:y,r:3.6,fill:mut},s);
+      const [ix,iy]=P(d,.78);const a=S('text',{x:ix,y:iy+5,'font-size':c?fi+1.5:fi,'font-weight':c?800:700,fill:c||css('--force'),'text-anchor':'middle',...halo},s);a.textContent=rad?RADL[d]:d+'°';
+      const cs=Math.cos(R(d));const [ox,oy]=P(d,1.1);const b=S('text',{x:ox,y:oy+5,'font-size':c?fo+1:fo,'font-weight':c?800:500,fill:c||ink,'text-anchor':cs>.2?'start':cs<-.2?'end':'middle',...halo},s);b.textContent='('+CO[d][0]+', '+CO[d][1]+')';});
+    const rows=[];
+    if(C.hi&&C.hi.length){const two=C.hi.length>1;rows.push('<span class="tip">Circled point = (cos, sin). First number is cos, second is sin.</span>');C.hi.forEach(([d,kk])=>{const xy=CO[d];rows.push(`<span style="color:var(${COL[kk]})"><b>${two?kk+' = ':''}${rad?RADL[d]:d+'°'}</b> → (${xy[0]}, ${xy[1]})</span>`);});}
+    if(C.target&&C.target[1])rows.push(`<span style="color:var(--neg)"><b>want ${C.target[1]}</b> (dashed line)</span>`);
+    (C.lines||[]).forEach(L=>rows.push(`<span style="color:var(--disp)"><b>Dashed line:</b> ${L.t}</span>`));
+    if(C.sols)rows.push(`<span style="color:var(--pos)"><b>Answers on the circle:</b> ${C.sols.map(d=>rad?RADL[d]:d+'°').join(', ')}</span>`);
+    if(C.ref)rows.push('<span class="tip">Every point is <b>(cos, sin)</b>: first number is cos, second is sin. Signs in each quadrant are in grey.</span>');
+    if(C.note)rows.push(C.note);
+    const k=el('div','ckey',rows.join('<br>'),wrap);
+    const bb=el('div','btns','',wrap);bb.style.cssText='margin:4px 8px 2px;justify-content:center';const tg=el('button','btn',rad?'Show degrees':'Show radians',bb);tg.onclick=()=>{rad=!rad;draw();};
+  };
+  draw();
+}
+
+function plot(box,G){
+  const wrap=el('div','circ','',box);const W=480,H=280,L=40,Rr=16,T=16,Bm=30;const [x0,x1]=G.x,[y0,y1]=G.y;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rr),Y=y=>T+(y1-y)/(y1-y0)*(H-T-Bm);
+  const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'graph'},wrap);const mut=css('--muted'),grid=css('--line'),halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  let fn;try{fn=new Function('x','with(Math){return ('+G.f+');}');}catch(e){fn=()=>NaN;}
+  for(let v=Math.ceil(x0/G.xs)*G.xs;v<=x1+1e-9;v+=G.xs){S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:X(v),y:Math.min(H-Bm+16,Math.max(T+12,Y(0)+16)),'font-size':11,fill:mut,'text-anchor':'middle'},s);t.textContent=Math.round(v*100)/100;}}
+  for(let v=Math.ceil(y0/G.ys)*G.ys;v<=y1+1e-9;v+=G.ys){S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:Math.max(L-4,Math.min(W-Rr-4,X(0)-4)),y:Y(v)+4,'font-size':11,fill:mut,'text-anchor':'end'},s);t.textContent=Math.round(v*100)/100;}}
+  if(y0<=0&&y1>=0)S('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:mut,'stroke-width':1.4},s);if(x0<=0&&x1>=0)S('line',{x1:X(0),x2:X(0),y1:T,y2:H-Bm,stroke:mut,'stroke-width':1.4},s);
+  (G.hl||[]).forEach(([v,lab,c])=>{const col=css(c||'--disp');S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:col,'stroke-width':2,'stroke-dasharray':'7 5'},s);const t=S('text',{x:L+6,y:Y(v)-6,'font-size':12.5,'font-weight':800,fill:col,...halo},s);t.textContent=lab;});
+  (G.vl||[]).forEach(([v,lab,c])=>{const col=css(c||'--neg');S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:col,'stroke-width':2,'stroke-dasharray':'6 5'},s);const right=X(v)<W-120;const t=S('text',{x:right?X(v)+5:X(v)-5,y:T+14,'font-size':12.5,'font-weight':800,fill:col,'text-anchor':right?'start':'end',...halo},s);t.textContent=lab;});
+  let d='',pen=false,py=null;for(let i=0;i<=800;i++){const x=x0+(x1-x0)*i/800;let y;try{y=fn(x);}catch(e){y=NaN;}if(!isFinite(y)||y<y0||y>y1||(py!==null&&Math.abs(y-py)>(y1-y0)*.5)){pen=false;py=isFinite(y)?y:null;continue;}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)+' ';pen=true;py=y;}
+  S('path',{d,fill:'none',stroke:css('--force'),'stroke-width':3},s);
+  (G.holes||[]).forEach(([hx,hy,t])=>{S('circle',{cx:X(hx),cy:Y(hy),r:6,fill:css('--card'),stroke:css('--force'),'stroke-width':2.5},s);const e=S('text',{x:X(hx)+10,y:Y(hy)+16,'font-size':12.5,'font-weight':800,fill:css('--ink'),...halo},s);e.textContent=t;});
+  (G.pts||[]).forEach(([px,py2,t])=>{S('circle',{cx:X(px),cy:Y(py2),r:5,fill:css('--pos'),stroke:css('--card'),'stroke-width':2},s);const e=S('text',{x:X(px)+8,y:Y(py2)-8,'font-size':12.5,'font-weight':800,fill:css('--pos'),...halo},s);e.textContent=t;});
+  if(G.note)el('div','ckey','<span class="tip">'+G.note+'</span>',wrap);
+}
+function stepHTML(t,i,hide){return `<div class="step${hide?' hide':''}"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
+function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
+const KEY='mom-learn-v1';let st={cur:0,ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.cur==='number'&&x.ans)st=x;}catch(e){}
+if(!(st.cur>=0&&st.cur<Q.length))st.cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let pick=null,hintOn=false,last=-1,refFor=-1;
+const secs=[...new Set(Q.map(q=>q.sec))];
+secs.forEach(sc=>{const b=el('button','btn',sc,$('secnav'));b.onclick=()=>{st.cur=Q.findIndex(q=>q.sec===sc);save();render();};});
+function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
+  el('div','lbl g','Watch me',box);el('div','sub','A similar problem, solved step by step. Read this first.',box);
+  const k=el('div','key','<b class="t">Formula to remember</b>'+q.key,box);
+  el('div','easy','<b>The easy way:</b> '+q.easy,box);
+  if(q.words&&q.words.length){const ws=el('div','words','',box);const def=el('div','wdef','',box);q.words.forEach(w=>{const b=el('button','word',w.w,ws);b.onclick=()=>{const on=b.classList.contains('on');ws.querySelectorAll('.word').forEach(x=>x.classList.remove('on'));if(on){def.classList.remove('show');return;}b.classList.add('on');def.innerHTML='<b>'+w.w+':</b> '+w.d;def.classList.add('show');math(def);};});}
+  el('div','wprob',W.prob,box);
+  if(W.circle)circ(box,W.circle);if(W.plot)plot(box,W.plot);
+  const sw=el('div','','',box);sw.innerHTML=W.steps.map((t,i)=>stepHTML(t,i,i>0)).join('');
+  const an=el('div','wans','Answer: '+W.ans,box);an.style.display='none';
+  const bb=el('div','btns','',box);const nb=el('button','btn main','Next step',bb),ab=el('button','btn','Show all steps',bb);
+  let n=1;const rows=[...sw.querySelectorAll('.step')];const up=()=>{rows.forEach((r,i)=>r.classList.toggle('hide',i>=n));an.style.display=n>=rows.length?'':'none';nb.style.display=ab.style.display=n>=rows.length?'none':'';};
+  nb.onclick=()=>{n++;up();};ab.onclick=()=>{n=rows.length;up();};up();math(box);wireHow(box);}
+function render(){const q=Q[st.cur],i=st.cur,v=st.ans[i];const done=v!=null;
+  const d=$('dots');d.innerHTML='';Q.forEach((qq,j)=>{if(j>0&&qq.sec!==Q[j-1].sec)el('span','gap','',d);const a=st.ans[j];const b=el('button','dot'+(j===i?' cur':'')+(a!=null?(isOk(qq,a)?' ok':' bad'):''),String(qq.n),d);b.title=qq.n+'. '+qq.sec;b.setAttribute('aria-label','Question '+qq.n);b.onclick=()=>{st.cur=j;save();render();};});
+  const answered=Object.keys(st.ans).length,right=Q.filter((qq,j)=>isOk(qq,st.ans[j])===true).length;$('score').textContent=`${right} right out of ${answered} answered (${Q.length} questions)`;
+  if(i!==last){last=i;pick=null;hintOn=false;watch(q);}
+  $('qnum').innerHTML=`Question ${q.n} of ${Q.length}<span class="qtag">${q.sec}</span>`;
+  const qt=$('qtext');qt.innerHTML=q.q;math(qt);if(i!==refFor){refFor=i;const rf=$('ref');rf.innerHTML='';if(q.ref){const h=el('div','reftitle','The unit circle: find your special angles and their (cos, sin) here',rf);circ(rf,{ref:true,rad:q.ref.rad});}if(q.qplot)plot(rf,q.qplot);}
+  const O=$('opts');O.innerHTML='';if(q.type==='combo'){const box=el('div','combo','',O);const cur=done?v:pick;box.innerHTML=`<span class="ct">${q.tshow} =</span><input class="cn" id="cx" inputmode="numeric" placeholder="?" aria-label="first special angle" ${done?'disabled':''} value="${cur?cur.x:''}"><span>°</span><select id="cop" aria-label="plus or minus" ${done?'disabled':''}><option value="+">+</option><option value="-">−</option></select><input class="cn" id="cy" inputmode="numeric" placeholder="?" aria-label="second special angle" ${done?'disabled':''} value="${cur?cur.y:''}"><span>°</span>`;math(box);const cop=$('cop');cop.value=cur?cur.op:'-';if(!done){const upd=()=>{const x=$('cx').value.trim(),y=$('cy').value.trim();pick=(x!==''&&y!==''&&!isNaN(+x)&&!isNaN(+y))?{x:+x,op:cop.value,y:+y}:null;$('lock').disabled=pick==null;$('locknote').textContent=pick==null?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Your answer: '+showAns(q,pick)+'. Press Lock in my answer when you are sure.';};['cx','cy'].forEach(id=>$(id).addEventListener('input',upd));cop.addEventListener('change',upd);}}else{q.o.forEach((t,j)=>{const cls=done?(j===q.a?' right':j===v?' wrong':'')+' locked':(pick===j?' sel':'');const b=el('button','opt'+cls,`<span class="lt">${'ABCD'[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',pick===j||v===j?'true':'false');b.onclick=()=>{if(st.ans[i]!=null)return;pick=j;render();};});math(O);}
+  $('actions').style.display=done?'none':'';$('locknote').style.display=done?'none':'';$('lock').disabled=pick==null;
+  $('locknote').textContent=pick==null?(q.type==='combo'?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Pick one answer first. After you lock it, it cannot be changed.'):(q.type==='combo'?'Your answer: '+showAns(q,pick):'You picked '+'ABCD'[pick])+'. Press Lock in my answer when you are sure.';
+  const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
+  const ex=$('exp');ex.innerHTML='';if(done){const ok=isOk(q,v);const box=el('div','exp'+(ok?'':' bad'),'',ex);el('div','res',q.type==='combo'?(ok?'Correct! '+showAns(q,v)+' = '+q.target+'°, and both angles are special.':'Not quite: '+whyWrong(q,v)+'. One right answer is '+q.sample+'.'):(ok?'Correct! You picked '+'ABCD'[v]+'.':'Not quite. You picked '+'ABCD'[v]+', the answer is '+'ABCD'[q.a]+'.'),box);el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);
+    if(q.circle)circ(box,q.circle);if(q.plot)plot(box,q.plot);const sw=el('div','',q.steps.map((t,k)=>stepHTML(t,k,false)).join(''),box);math(box);wireHow(box);}
+  if(!$('results').classList.contains('show'))return;results();}
+function results(){const R=$('results');R.innerHTML='';const right=Q.filter((q,j)=>isOk(q,st.ans[j])===true).length,answered=Object.keys(st.ans).length;
+  el('h2','',`My results: ${right} right out of ${answered} answered`,R).style.cssText='margin:0 0 10px;font-size:22px';
+  const bb=el('div','btns','',R);const cp=el('button','btn','Copy my results',bb);
+  const t=el('table','rtab','<tr><th>#</th><th>Topic</th><th>My answer</th><th>Correct</th><th></th></tr>',R);
+  Q.forEach((q,j)=>{const a=st.ans[j];const tr=el('tr','',`<td>${q.n}</td><td>${q.sec}</td><td>${showAns(q,a)}</td><td>${a!=null?corrText(q):''}</td><td class="r" style="color:var(${a==null?'--muted':isOk(q,a)?'--pos':'--neg'})">${a==null?'':isOk(q,a)?'right':'wrong'}</td>`,t);tr.style.cursor='pointer';tr.onclick=()=>{st.cur=j;save();render();window.scrollTo({top:0});};});
+  cp.onclick=()=>{const wrong=Q.filter((q,j)=>isOk(q,st.ans[j])===false).map(q=>q.n),skip=Q.filter((q,j)=>st.ans[j]==null).map(q=>q.n);const txt=`Trig test practice: ${right} right out of ${answered} answered. Wrong: ${wrong.join(', ')||'none'}. Not answered: ${skip.join(', ')||'none'}. Choices: `+Q.map((q,j)=>q.n+(st.ans[j]!=null?'='+showAns(q,st.ans[j]).replace(/ /g,''):'-')).join(' ');const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy my results',1500);};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy this:',txt);});}catch(e){prompt('Copy this:',txt);}};}
+$('lock').onclick=()=>{if(pick==null||st.ans[st.cur]!=null)return;st.ans[st.cur]=pick;st.t=st.t||{};st.t[st.cur]=Date.now();pick=null;save();render();};
+$('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
+const go=k=>{st.cur=(st.cur+k+Q.length)%Q.length;save();render();window.scrollTo({top:$('dots').getBoundingClientRect().top+scrollY-20});};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('wrongOnly').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(st.cur+k)%Q.length;if(isOk(Q[j],st.ans[j])===false){st.cur=j;save();render();return;}}alert('No wrong answers right now.');};
+$('showRes').onclick=()=>{const R=$('results');R.classList.toggle('show');$('showRes').textContent=R.classList.contains('show')?'Hide my results':'My results';if(R.classList.contains('show')){results();R.scrollIntoView({behavior:'smooth'});}};
+$('reset').onclick=()=>{const t=prompt('This clears every saved answer on this device. Type RESET to continue.');if(t==='RESET'){st={cur:0,ans:{}};save();last=-1;refFor=-1;render();}};
+render();
+});
+</script>
+</body>
+</html>
