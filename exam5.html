@@ -121,6 +121,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
 .qtext{font-size:17px;margin:8px 0 6px}
 .exp{display:none;border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:10px}
 .exp.show{display:block}.exp p{margin:5px 0}
+.kid{display:none;background:#fff4dc;border-left:4px solid #e0a32e;padding:10px 14px;border-radius:0 12px 12px 0;margin:8px 0;font-size:15.5px;color:#3d2c08}.watch{display:none;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0}.wt{font-weight:800;color:var(--pos);font-size:12.5px;letter-spacing:.07em}.wp{font-weight:700;margin:4px 0 6px}.ws{margin:5px 0;line-height:1.5}.ws.hide{display:none}.wa{margin-top:6px;color:var(--pos);font-weight:700}.watch .btn{margin-top:6px}
 .hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:10px}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;line-height:1.7;overflow-x:auto}
 .formula .v{color:var(--force);font-weight:700}
@@ -142,8 +143,8 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
 <div class="wrap">
   <div class="head">
     <h1>Momentum Exam Prep: 20 Exam-Level Questions</h1>
-    <p>Harder than the quiz: F-t graphs with several parts, forces against the motion, bounces, explosions, elastic or not, the bullet-and-block pendulum, center of mass, spring push-offs and two-step problems (crash, then friction). Every wrong choice is a trap the teacher uses. Answer first, then read why and use the lab.</p>
-    <p>Warm up first with <a href="momentum.html">Momentum 1 and 2 Quiz Prep</a>.</p>
+    <p>Harder than the quiz, with a story, a Watch me example and a lab on every question. Read the yellow story, press Next step in Watch me to see a similar problem solved, then answer and play with the lab.</p>
+    <p>Start here if momentum is new: <a href="mom_learn.html"><b>Momentum From Zero</b></a>. Also: <a href="momentum.html">Momentum 1 and 2 Quiz Prep</a>.</p>
     <p>Use g = 10 m/s², sin 37° = 0.6, cos 37° = 0.8.</p>
     <div class="sc"><span class="chip">K = ½mv²</span><span class="chip">U<sub>g</sub> = mgh</span><span class="chip">U<sub>s</sub> = ½kx²</span><span class="chip">U<sub>G</sub> = −GMm/r</span><span class="chip">W = Fd cos θ</span><span class="chip">ΔE<sub>system</sub> = W<sub>external</sub></span></div>
   </div>
@@ -153,6 +154,8 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
       <div>
         <div class="qnum" id="qnum"></div>
         <div class="qtext" id="qtext"></div>
+        <div class="kid" id="kid"></div>
+        <div class="watch" id="watch"></div>
         <div id="opts"></div>
         <div class="btns"><button class="btn" id="hintBtn">Show a hint</button></div>
         <div class="hint" id="hint"></div>
@@ -326,483 +329,35 @@ function draw(d){s.innerHTML='';S('line',{x1:0,x2:520,y1:110,y2:110,stroke:css('
 function go(){t+=1/60;draw(t);if(t<1.6)raf=requestAnimationFrame(go);}
 function u(){stop();draw(0);const a=m1.get(),c=m2.get(),vb=v2.get(),va=-c*vb/a;b([{name:'p before',v:0,c:css('--ink')},{name:'pA after',v:a*va,c:FO()},{name:'pB after',v:c*vb,c:css('--disp')},{name:'total after',v:a*va+c*vb,c:css('--ink')}]);
 F(`0 = m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub>, so v<sub>A</sub> = −m<sub>B</sub>v<sub>B</sub> ÷ m<sub>A</sub> = −(${f1(c)} × ${f1(vb)}) ÷ ${f1(a)} = <span class="r">${f2(va)} m/s</span><br>Equal momentum: ${f1(c*vb)} and ${f1(a*va)}. The heavier one moves slower.`);}
-u();},};
+u();},
+pvec(box,arg,P={}){head(box,'Lab: momentum is an arrow','Momentum points the way the object is moving RIGHT NOW. Change the mass, speed and direction.');const s=svg(box,520,220);const m=slider(box,{label:'mass m',min:.1,max:2,step:.1,v:P.m??.3,unit:' kg'},u),v=slider(box,{label:'speed v',min:1,max:20,step:1,v:P.v??8,unit:' m/s',dp:0},u);const D=['North','East','South','West'],dv=[[0,-1],[1,0],[0,1],[-1,0]];const dir=seg(box,D,P.dir??2,u);const F=formula(box);
+function u(){s.innerHTML='';const p=m.get()*v.get(),[dx,dy]=dv[dir.get()],L=Math.min(95,20+p*14);S('circle',{cx:260,cy:110,r:16,fill:css('--ink')},s);arrow(s,260+dx*20,110+dy*20,260+dx*(20+L),110+dy*(20+L),FO(),5);txt(s,8,18,'N ↑   E →   S ↓   W ←',{fill:css('--muted'),'font-size':12});txt(s,320,206,'p = '+f1(p)+' kg·m/s '+D[dir.get()].toLowerCase(),{fill:FO(),'font-weight':800});F(`p = m × v = ${f2(m.get())} × ${f1(v.get())} = <span class="r">${f2(p)} kg·m/s</span>, pointing <span class="v">${D[dir.get()]}</span>`);}u();},
+ptotal(box,arg,P={}){const B=P.blocks??[[3,4],[6,-5],[2,3]];head(box,'Lab: add up momentum WITH signs','Right = +, left = −. Drag the speeds. The last bar is the total.');const s=svg(box,520,150);const sl=B.map((b,i)=>slider(box,{label:'speed of block '+(i+1)+' ('+b[0]+' kg)',min:-8,max:8,step:1,v:b[1],unit:' m/s',dp:0},u));const br=bars(box,60,true);const F=formula(box);const col=[FO(),css('--disp'),css('--pos')];
+function u(){s.innerHTML='';S('line',{x1:0,x2:520,y1:120,y2:120,stroke:css('--line'),'stroke-width':3},s);let tot=0;const items=[];B.forEach((b,i)=>{const vv=sl[i].get(),p=b[0]*vv;tot+=p;const x=40+i*165,w=40+b[0]*6;S('rect',{x,y:84,width:w,height:30,rx:6,fill:col[i]},s);txt(s,x+6,104,b[0]+' kg',{fill:'#fff','font-weight':800,'font-size':12});if(vv)arrow(s,x+w/2,70,x+w/2+vv*8,70,col[i],3);txt(s,x,52,'p = '+f1(p),{fill:col[i],'font-weight':700,'font-size':12});items.push({name:'block '+(i+1),v:p,c:col[i]});});items.push({name:'TOTAL',v:tot,c:css('--ink')});br(items);
+F(B.map((b,i)=>`${b[0]}×(${sl[i].get()})`).join(' + ')+` = <span class="r">${f1(tot)} kg·m/s</span>`);}u();},
+ftarea(box,arg,P={}){const mode=P.mode||'F',pts=P.pts,m=P.m??2,v0=P.v0??0,T=pts[pts.length-1][0];const ys=pts.map(p=>p[1]),ymax=Math.max(1,...ys),ymin=Math.min(0,...ys);
+head(box,mode==='F'?'Lab: impulse = the AREA under the force graph':'Lab: force = the SLOPE of the momentum graph',mode==='F'?'Drag the time. Green area adds momentum, red area takes it away.':'Drag the time. Steeper line = bigger force. Downhill = negative force.');const s=svg(box,520,230);const tt=slider(box,{label:'time t',min:0,max:T,step:T/40,v:0,unit:' s',dp:1},u);const F=formula(box);
+const X=t=>50+t/T*440,Y=v=>20+(ymax-v)/(ymax-ymin)*170;const at=t=>{for(let i=1;i<pts.length;i++){const[a,fa]=pts[i-1],[b,fb]=pts[i];if(t<=b+1e-9)return fa+(fb-fa)*(t-a)/(b-a||1);}return pts[pts.length-1][1];};
+function area(t){let A=0;for(let i=1;i<pts.length;i++){const[a,fa]=pts[i-1],[b,fb]=pts[i];if(t<=a)break;const e=Math.min(t,b),fe=fa+(fb-fa)*(e-a)/(b-a||1);A+=(fa+fe)/2*(e-a);}return A;}
+function u(){s.innerHTML='';const t=tt.get();S('line',{x1:50,x2:495,y1:Y(0),y2:Y(0),stroke:css('--muted'),'stroke-width':1.5},s);S('line',{x1:50,x2:50,y1:15,y2:195,stroke:css('--muted'),'stroke-width':1.5},s);txt(s,4,24,mode==='F'?'F (N)':'p',{fill:css('--muted'),'font-size':12});txt(s,470,Y(0)+16,'t (s)',{fill:css('--muted'),'font-size':12});
+for(let k=0;k<=T;k+=T<=5?1:2)txt(s,X(k)-4,Y(0)+16,String(k),{fill:css('--muted'),'font-size':11});
+if(mode==='F'){const N=80;for(let i=0;i<N;i++){const a=t*i/N,b=t*(i+1)/N,fa=at(a),fb=at(b);S('polygon',{points:`${X(a)},${Y(0)} ${X(a)},${Y(fa)} ${X(b)},${Y(fb)} ${X(b)},${Y(0)}`,fill:(fa+fb)>=0?css('--pos'):css('--neg'),'fill-opacity':.3},s);}}
+S('polyline',{points:pts.map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:FO(),'stroke-width':3},s);pts.forEach(p=>{if(p[1])txt(s,X(p[0])+4,Y(p[1])-6,String(p[1]),{fill:FO(),'font-weight':700,'font-size':12});});S('line',{x1:X(t),x2:X(t),y1:15,y2:195,stroke:css('--disp'),'stroke-width':2,'stroke-dasharray':'5 4'},s);
+if(mode==='F'){const J=area(t),p=m*v0+J;F(`Impulse so far J = area = <span class="v">${f1(J)} N·s</span><br>p = p₀ + J = ${f1(m*v0)} + (${f1(J)}) = <span class="r">${f1(p)} kg·m/s</span><br>v = p ÷ m = ${f1(p)} ÷ ${f1(m)} = <span class="r">${f2(p/m)} m/s</span>`);}
+else{let i=1;while(i<pts.length-1&&t>pts[i][0])i++;const[a,pa]=pts[i-1],[b,pb]=pts[i];const sl=(pb-pa)/(b-a);F(`On this piece (t = ${a} to ${b} s): Δp = ${f1(pb)} − (${f1(pa)}) = ${f1(pb-pa)}, Δt = ${f1(b-a)} s<br>F = slope = Δp ÷ Δt = <span class="r">${f2(sl)} N</span>`);}}u();},
+wallangle(box,arg,P={}){head(box,'Lab: a ball bounces off a wall at an angle','Only the part of the velocity going INTO the wall flips. The part along the wall stays the same.');const s=svg(box,520,240);const m=P.m??.5;const v=slider(box,{label:'speed',min:1,max:12,step:1,v:P.v??6,unit:' m/s',dp:0},u),an=slider(box,{label:'angle from straight-on',min:0,max:80,step:1,v:P.ang??37,unit:'°',dp:0},u);const F=formula(box);
+function u(){s.innerHTML='';const th=an.get()*Math.PI/180,sp=v.get(),vx=sp*Math.cos(th),vy=sp*Math.sin(th),k=14;S('rect',{x:420,y:10,width:22,height:220,fill:css('--muted')},s);txt(s,446,30,'wall',{fill:css('--muted')});S('line',{x1:300,x2:420,y1:120,y2:120,stroke:css('--line'),'stroke-dasharray':'4 4'},s);
+arrow(s,420-vx*k,120-vy*k,418,120,FO(),4);arrow(s,418,120,420-vx*k,120+vy*k,css('--disp'),4);txt(s,250,40,'in',{fill:FO(),'font-weight':800});txt(s,250,214,'out',{fill:css('--disp'),'font-weight':800});
+arrow(s,120,90,120+vx*6,90,css('--neg'),3);txt(s,40,80,'into wall: +'+f1(vx),{fill:css('--neg'),'font-size':12,'font-weight':700});arrow(s,120,150,120-vx*6,150,css('--neg'),3);txt(s,40,172,'after: −'+f1(vx),{fill:css('--neg'),'font-size':12,'font-weight':700});
+F(`Into-the-wall part: v cos θ = ${f1(sp)} × ${f2(Math.cos(th))} = ${f2(vx)} m/s, it flips to −${f2(vx)}<br>Along-the-wall part: ${f2(vy)} m/s, it does NOT change<br>J = m × 2 × v cos θ = ${f2(m)} × 2 × ${f2(vx)} = <span class="r">${f2(2*m*vx)} N·s</span>, straight out of the wall`);}u();}};
 
-const Q=[
-{
-"q": "A force on a 2.0 kg cart at rest rises steadily from 0 to 40 N in 0.1 s, stays at 40 N for 0.2 s, then drops steadily to 0 in 0.1 s. What is the cart's final speed?",
-"o": [
-"8.0 m/s",
-"4.0 m/s",
-"6.0 m/s",
-"12 m/s"
-],
-"a": 2,
-"tag": "Impulse · trapezoid F-t graph",
-"lab": [
-"impulse",
-0
-],
-"p": {
-"F": 40,
-"t": 0.4,
-"m": 2,
-"shape": "trap",
-"Fmax": 100,
-"tmax": 1
-},
-"h": "Impulse = AREA under the F-t graph. Split it into triangle + rectangle + triangle.",
-"e": "Area = ½(0.1)(40) + (0.2)(40) + ½(0.1)(40) = 2 + 8 + 2 = 12 N·s. Impulse = Δp, so v = 12 ÷ 2.0 = 6.0 m/s. Trap 8.0 m/s used 40 × 0.4 (a full rectangle). Trap 4.0 m/s counted only the flat middle. Trap 12 forgot to divide by the mass."
-},
-{
-"q": "A 3.0 kg cart moves at +4.0 m/s. A constant force of 6.0 N pointing in the NEGATIVE direction acts on it for 3.0 s. What is the cart's velocity afterward?",
-"o": [
-"−2.0 m/s",
-"+2.0 m/s",
-"−6.0 m/s",
-"+10 m/s"
-],
-"a": 0,
-"tag": "Impulse · force against the motion",
-"lab": [
-"impulse",
-0
-],
-"p": {
-"F": 6,
-"t": 3,
-"m": 3,
-"shape": "rect",
-"Fmax": 20,
-"tmax": 5
-},
-"h": "Start momentum + impulse = end momentum. Watch the signs.",
-"e": "p before = 3.0 × 4.0 = +12 kg·m/s. Impulse = −6.0 × 3.0 = −18 N·s. p after = 12 − 18 = −6 kg·m/s, so v = −6 ÷ 3.0 = −2.0 m/s: it turned around. Trap −6.0 m/s forgot the starting momentum. Trap +10 m/s added the impulse instead of subtracting."
-},
-{
-"q": "A 0.20 kg ball hits the floor at 10 m/s and bounces straight up at 6.0 m/s. It touches the floor for 0.020 s. What is the average force from the floor? (Ignore gravity during the bounce.)",
-"o": [
-"40 N",
-"100 N",
-"3.2 N",
-"160 N"
-],
-"a": 3,
-"tag": "Bouncing · average force",
-"lab": [
-"bounce",
-0
-],
-"p": {
-"m": 0.2,
-"v": 10,
-"vr": 6,
-"t": 0.02
-},
-"h": "Down = −, up = +. Δv = (+6) − (−10). Then F = Δp ÷ Δt.",
-"e": "Δp = 0.20 × (6 − (−10)) = 0.20 × 16 = 3.2 kg·m/s. F = 3.2 ÷ 0.020 = 160 N. Trap 40 N used 10 − 6 (forgot the bounce flips the sign). 100 N used only the 10 m/s. 3.2 is the impulse, not the force."
-},
-{
-"q": "An egg is dropped from the same height onto a pillow and onto a hard floor. It stops in both cases. Which statement is correct?",
-"o": [
-"The pillow gives a smaller impulse because it is soft",
-"Same impulse on both, but the pillow gives a smaller force because it takes longer to stop the egg",
-"The floor gives a larger impulse because it stops the egg faster",
-"The pillow gives a smaller force because the egg loses less momentum"
-],
-"a": 1,
-"tag": "Stopping time · claim and reason",
-"lab": [
-"impulse",
-0
-],
-"p": {
-"F": 60,
-"t": 0.5,
-"m": 2,
-"shape": "tri",
-"Fmax": 200,
-"tmax": 2
-},
-"h": "Same height means same speed before. Stopped means same speed after. So is Δp the same?",
-"e": "Both eggs go from the same speed to 0, so Δp (the impulse) is the SAME. F = Δp ÷ Δt: the pillow stretches Δt, so F is smaller. The other three choices each claim the impulse or the momentum change is different. That is the teacher's \"true conclusion, false reason\" trap."
-},
-{
-"q": "An object's momentum drops in a straight line from 8.0 kg·m/s to 2.0 kg·m/s over 3.0 s. What is the net force on it?",
-"o": [
-"+2.0 N",
-"−2.0 N",
-"−6.0 N",
-"−0.50 N"
-],
-"a": 1,
-"tag": "p-t graph · slope is force",
-"lab": [
-"impulse",
-0
-],
-"p": {
-"F": 20,
-"t": 3,
-"m": 2,
-"shape": "rect",
-"Fmax": 40,
-"tmax": 5
-},
-"h": "On a p-t graph, the slope is the net force: Δp ÷ Δt.",
-"e": "F = Δp ÷ Δt = (2.0 − 8.0) ÷ 3.0 = −6.0 ÷ 3.0 = −2.0 N. Momentum is going DOWN, so the force is negative. Trap −6.0 N is Δp, not the force. Trap −0.50 N divided the wrong way."
-},
-{
-"q": "A 0.50 kg firecracker at rest explodes into two pieces. A 0.30 kg piece flies east at 20 m/s. What is the velocity of the other piece?",
-"o": [
-"30 m/s east",
-"20 m/s west",
-"12 m/s west",
-"30 m/s west"
-],
-"a": 3,
-"tag": "Explosion · from rest",
-"lab": [
-"recoil",
-0
-],
-"p": {
-"m1": 0.3,
-"m2": 0.2,
-"v2": 10
-},
-"h": "At rest means total momentum = 0 before AND after. The other piece has 0.50 − 0.30 kg.",
-"e": "Total p = 0. The east piece has 0.30 × 20 = 6.0 kg·m/s east, so the other piece (0.20 kg) has 6.0 kg·m/s west: v = 6.0 ÷ 0.20 = 30 m/s west. Trap 20 m/s assumed equal speeds. Trap 12 m/s divided by the whole 0.50 kg."
-},
-{
-"q": "A 2.0 kg cart at 6.0 m/s hits a 1.0 kg cart at rest, and they stick together. How much kinetic energy is lost?",
-"o": [
-"12 J",
-"0 J, because momentum is conserved",
-"24 J",
-"36 J"
-],
-"a": 0,
-"tag": "Sticking collision · energy lost",
-"lab": [
-"collide",
-0
-],
-"p": {
-"m1": 2,
-"v1": 6,
-"m2": 1,
-"v2": 0,
-"mode": "stick"
-},
-"h": "Momentum first: find the speed after. THEN compare KE before and after.",
-"e": "p: 2.0 × 6.0 = 3.0 × v, so v = 4.0 m/s. KE before = ½(2.0)(6.0²) = 36 J. KE after = ½(3.0)(4.0²) = 24 J. Lost = 12 J (it becomes heat and sound). Momentum is conserved, but kinetic energy is NOT in a sticking collision. 24 J is the KE after, 36 J is the KE before."
-},
-{
-"q": "A 4.0 kg cart moves at +3.0 m/s. A 2.0 kg cart moves at −4.0 m/s toward it. After they collide (and do not stick), the 2.0 kg cart moves at +2.0 m/s. What is the 4.0 kg cart's velocity now?",
-"o": [
-"+4.0 m/s",
-"+1.0 m/s",
-"0 m/s",
-"−2.0 m/s"
-],
-"a": 2,
-"tag": "Head-on · signs",
-"lab": [
-"collide",
-0
-],
-"p": {
-"m1": 4,
-"v1": 3,
-"m2": 2,
-"v2": -4,
-"mode": "stick"
-},
-"h": "Total momentum before (keep the minus sign!) = total after. The lab shows the total, which stays the same.",
-"e": "Before: 4.0(3.0) + 2.0(−4.0) = 12 − 8 = 4.0 kg·m/s. After: 4.0v + 2.0(2.0) = 4.0, so 4.0v = 0 and v = 0 m/s. Trap +4.0 m/s forgot the minus sign (12 + 8 = 20). Trap +1.0 m/s forgot to subtract the small cart's momentum after."
-},
-{
-"q": "A 2.0 kg cart at 3.0 m/s hits a 1.0 kg cart at rest. Afterward the 2.0 kg cart moves at 1.0 m/s and the 1.0 kg cart at 4.0 m/s, both forward. Which describes this collision?",
-"o": [
-"Elastic: total momentum and total kinetic energy are both the same",
-"Impossible: the small cart cannot move faster than the big cart did",
-"Inelastic: some kinetic energy was lost",
-"Perfectly inelastic: the carts stuck together"
-],
-"a": 0,
-"tag": "Elastic or not? · check both",
-"lab": [
-"collide",
-0
-],
-"p": {
-"m1": 2,
-"v1": 3,
-"m2": 1,
-"v2": 0,
-"mode": "elastic"
-},
-"h": "Check momentum before and after. Then check kinetic energy before and after.",
-"e": "Momentum: 2.0 × 3.0 = 6.0 before, 2.0 × 1.0 + 1.0 × 4.0 = 6.0 after ✓. KE: ½(2)(9) = 9.0 J before, ½(2)(1) + ½(1)(16) = 1 + 8 = 9.0 J after ✓. Both stay the same, so it is elastic. A light cart CAN end up faster than the heavy one was: press Play in the lab with elastic mode."
-},
-{
-"q": "A 0.020 kg bullet moving 300 m/s hits a 1.98 kg block hanging from a string and stays inside. How high does the block swing up?",
-"o": [
-"45 m",
-"0.15 m",
-"0.45 m",
-"0.90 m"
-],
-"a": 2,
-"tag": "Ballistic pendulum · two steps",
-"lab": [
-"pendulum",
-0
-],
-"p": {
-"h": 0.45,
-"m": 2
-},
-"h": "Step 1 (the hit): MOMENTUM, because energy is lost when the bullet sticks. Step 2 (the swing): ENERGY.",
-"e": "Hit: 0.020 × 300 = 2.0 × v, so v = 3.0 m/s. Swing: ½v² = gh, so h = 3.0² ÷ (2 × 10) = 9 ÷ 20 = 0.45 m. Trap 45 m used the bullet's energy straight into the swing, which skips the energy lost in the sticking collision. 0.15 m used v ÷ 2g, and 0.90 m forgot the ½."
-},
-{
-"q": "A 2.0 kg ball sits at x = 0 m and a 3.0 kg ball sits at x = 5.0 m. Where is the center of mass?",
-"o": [
-"x = 2.5 m",
-"x = 3.0 m",
-"x = 2.0 m",
-"x = 5.0 m"
-],
-"a": 1,
-"tag": "Center of mass · where",
-"lab": [
-"recoil",
-0
-],
-"p": {
-"m1": 2,
-"m2": 3,
-"v2": 2
-},
-"h": "x_cm = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂). It is closer to the heavier ball.",
-"e": "x_cm = (2.0 × 0 + 3.0 × 5.0) ÷ 5.0 = 15 ÷ 5.0 = 3.0 m, closer to the heavier 3.0 kg ball. Trap 2.5 m is the plain middle (only right if the masses are equal). Trap 2.0 m weighted the wrong ball."
-},
-{
-"q": "Two skaters, 60 kg and 40 kg, stand still on frictionless ice and push off each other. What does their center of mass do afterward?",
-"o": [
-"It moves toward the heavier skater",
-"It moves with the faster skater",
-"It moves at the average of their two speeds",
-"It stays at rest"
-],
-"a": 3,
-"tag": "Center of mass · push-off",
-"lab": [
-"recoil",
-0
-],
-"p": {
-"m1": 60,
-"m2": 40,
-"v2": 3
-},
-"h": "Is there any outside force on the two-skater system? Then what happens to its total momentum?",
-"e": "The push is an INTERNAL force. No outside force, so total momentum stays 0, and the center of mass stays exactly where it was. The skaters fly apart, but their momenta cancel: 60 kg × 2 m/s = 40 kg × 3 m/s."
-},
-{
-"q": "A ball is falling toward the ground. Is the momentum of the BALL (alone) conserved?",
-"o": [
-"Yes, because nothing is touching the ball",
-"Yes, because its energy is conserved",
-"No, because the ball and Earth pull on each other inside the system",
-"No, because gravity from Earth is an outside force on the ball"
-],
-"a": 3,
-"tag": "Choosing the system · claim and reason",
-"lab": [
-"ug",
-0
-],
-"p": {
-"m": 1,
-"h": 3
-},
-"h": "Momentum is conserved only when the NET OUTSIDE force on the system is zero. Is Earth inside or outside the system?",
-"e": "The system is only the ball, so Earth is outside, and gravity is an outside force. The ball speeds up, so its momentum changes: NOT conserved. If you choose ball + Earth as the system, gravity becomes internal and the total momentum IS conserved. \"Nothing is touching it\" is the trap: gravity pulls without touching."
-},
-{
-"q": "A 5.0 kg cart starts at rest. A force of +20 N acts for 2.0 s, then a force of −10 N acts for the next 3.0 s. What is the cart's final velocity?",
-"o": [
-"+14 m/s",
-"+2.0 m/s",
-"+8.0 m/s",
-"+10 m/s"
-],
-"a": 1,
-"tag": "Impulse · area above and below",
-"lab": [
-"impulse",
-0
-],
-"p": {
-"F": 20,
-"t": 2,
-"m": 5,
-"shape": "rect",
-"Fmax": 40,
-"tmax": 5
-},
-"h": "Area ABOVE the axis is positive impulse, area BELOW is negative. Add them with their signs.",
-"e": "Impulse = (+20)(2.0) + (−10)(3.0) = 40 − 30 = +10 N·s. v = 10 ÷ 5.0 = +2.0 m/s. Trap 14 m/s added both areas as positive (70 ÷ 5). 8.0 m/s counted only the first part. 10 is the impulse, not the velocity."
-},
-{
-"q": "A 1.0 kg cart and a 3.0 kg cart are held together at rest with a compressed spring between them that stores 24 J. When released, how fast does each cart move?",
-"o": [
-"1.0 kg: 6.0 m/s, 3.0 kg: 2.0 m/s",
-"1.0 kg: 2.0 m/s, 3.0 kg: 6.0 m/s",
-"Both 3.5 m/s",
-"1.0 kg: 6.9 m/s, 3.0 kg: 0 m/s"
-],
-"a": 0,
-"tag": "Spring push-off · momentum AND energy",
-"lab": [
-"recoil",
-0
-],
-"p": {
-"m1": 3,
-"m2": 1,
-"v2": 6
-},
-"h": "Momentum: 1.0 × v₁ = 3.0 × v₂, so v₁ = 3v₂. Energy: ½(1.0)v₁² + ½(3.0)v₂² = 24.",
-"e": "From momentum, v₁ = 3v₂. Put it into energy: ½(1)(9v₂²) + ½(3)v₂² = 4.5v₂² + 1.5v₂² = 6v₂² = 24, so v₂ = 2.0 m/s and v₁ = 6.0 m/s. Check: 1 × 6 = 3 × 2 ✓, 18 + 6 = 24 J ✓. The light cart is faster. 6.9 m/s gives all the energy to one cart, which breaks momentum."
-},
-{
-"q": "An 80 kg astronaut floating at rest throws a 2.0 kg wrench at 8.0 m/s. What happens to the astronaut?",
-"o": [
-"Moves at 8.0 m/s the opposite way",
-"Moves at 0.20 m/s the same way as the wrench",
-"Moves at 0.20 m/s the opposite way",
-"Stays still because the astronaut is much heavier"
-],
-"a": 2,
-"tag": "Recoil · throwing",
-"lab": [
-"recoil",
-0
-],
-"p": {
-"m1": 80,
-"m2": 2,
-"v2": 8
-},
-"h": "Total momentum starts at 0, so it must end at 0.",
-"e": "Wrench: 2.0 × 8.0 = 16 kg·m/s one way. Astronaut: 16 kg·m/s the other way, so v = 16 ÷ 80 = 0.20 m/s opposite. Heavy objects still move, just slowly."
-},
-{
-"q": "A truck crashes into a small car and they stick. Compare the force and the impulse on each during the crash.",
-"o": [
-"Same size force and same size impulse on each",
-"The truck gets the larger force because it is heavier",
-"The car gets the larger force because it is lighter",
-"Same force, but the car gets the larger impulse"
-],
-"a": 0,
-"tag": "Newton's third law · forces in a crash",
-"lab": [
-"collide",
-0
-],
-"p": {
-"m1": 8,
-"v1": 4,
-"m2": 1,
-"v2": 0,
-"mode": "stick"
-},
-"h": "Newton's third law: the forces are a pair. And they push for the same time.",
-"e": "Truck on car and car on truck are a Newton's third law pair: same size, opposite direction. They touch for the same time, so impulse (F × t) is the same size too. The car gets hurt more because of its bigger CHANGE IN VELOCITY, not a bigger force (next question)."
-},
-{
-"q": "In that same crash, which vehicle has the larger change in VELOCITY, and why?",
-"o": [
-"The truck, because it has more momentum",
-"Neither, because the forces are equal",
-"The truck, because it was the one moving",
-"The car, because both get the same size Δp and the car has less mass"
-],
-"a": 3,
-"tag": "Same Δp, different Δv",
-"lab": [
-"collide",
-0
-],
-"p": {
-"m1": 8,
-"v1": 4,
-"m2": 1,
-"v2": 0,
-"mode": "stick"
-},
-"h": "Δv = Δp ÷ m. Same Δp, which mass is smaller?",
-"e": "Same size impulse means same size Δp on each. Δv = Δp ÷ m, so the lighter car has the bigger change in velocity. That is why the people in the small car get hurt more. Equal forces do NOT mean equal velocity changes."
-},
-{
-"q": "A 50 g tennis ball comes in at 30 m/s and the racket sends it straight back at 40 m/s. The contact lasts 5.0 ms. What is the average force from the racket?",
-"o": [
-"100 N",
-"700 N",
-"700,000 N",
-"0.70 N"
-],
-"a": 1,
-"tag": "Grams and milliseconds · units trap",
-"lab": [
-"bounce",
-0
-],
-"p": {
-"m": 0.1,
-"v": 15,
-"vr": 20,
-"t": 0.05
-},
-"h": "Change grams to kg and ms to s FIRST: 50 g = 0.050 kg, 5.0 ms = 0.0050 s.",
-"e": "Δp = 0.050 × (40 − (−30)) = 0.050 × 70 = 3.5 kg·m/s. F = 3.5 ÷ 0.0050 = 700 N. Trap 700,000 N kept 50 grams. 0.70 N used 5 seconds. 100 N forgot the ball turned around (40 − 30 = 10)."
-},
-{
-"q": "A 2.0 kg cart at 5.0 m/s hits a 3.0 kg cart at rest and they stick. Then they slide on a rough floor where friction is 6.0 N. How far do they slide before stopping?",
-"o": [
-"4.2 m",
-"3.3 m",
-"1.7 m",
-"0.67 m"
-],
-"a": 2,
-"tag": "Collision, then friction · two steps",
-"lab": [
-"collide",
-0
-],
-"p": {
-"m1": 2,
-"v1": 5,
-"m2": 3,
-"v2": 0,
-"mode": "stick"
-},
-"h": "Step 1 (crash): momentum gives the speed after. Step 2 (slide): friction work = KE after the crash.",
-"e": "Crash: 2.0 × 5.0 = 5.0 × v, so v = 2.0 m/s. KE after = ½(5.0)(2.0²) = 10 J. Friction takes it all: 6.0 × d = 10, so d ≈ 1.7 m. Trap 4.2 m used the KE before the crash (25 J), which skips the energy lost when they stick. 3.3 m forgot the ½."
-}
-];
+const Q=[{"q": "A force on a 2.0 kg cart at rest rises steadily from 0 to 40 N in 0.1 s, stays at 40 N for 0.2 s, then drops steadily to 0 in 0.1 s. What is the cart's final speed?", "o": ["8.0 m/s", "4.0 m/s", "6.0 m/s", "12 m/s"], "a": 2, "tag": "Impulse · trapezoid F-t graph", "lab": ["impulse", 0], "p": {"F": 40, "t": 0.4, "m": 2, "shape": "trap", "Fmax": 100, "tmax": 1}, "h": "Impulse = AREA under the F-t graph. Split it into triangle + rectangle + triangle.", "e": "Area = ½(0.1)(40) + (0.2)(40) + ½(0.1)(40) = 2 + 8 + 2 = 12 N·s. Impulse = Δp, so v = 12 ÷ 2.0 = 6.0 m/s. Trap 8.0 m/s used 40 × 0.4 (a full rectangle). Trap 4.0 m/s counted only the flat middle. Trap 12 forgot to divide by the mass.", "kid": "A push graph is like filling a bucket with water. The height of the graph is how fast the water pours, and the time is how long you pour. The water in the bucket at the end (the area) is the impulse, the momentum you gave.", "ex": {"prob": "A 4.0 kg cart at rest gets a flat 10 N push for 2.0 s. Final speed?", "steps": ["Impulse = area = 10 × 2.0 = 20 N·s.", "It started at rest, so p = 20 kg·m/s.", "v = p ÷ m = 20 ÷ 4.0 = 5.0 m/s."], "ans": "5.0 m/s"}}, {"q": "A 3.0 kg cart moves at +4.0 m/s. A constant force of 6.0 N pointing in the NEGATIVE direction acts on it for 3.0 s. What is the cart's velocity afterward?", "o": ["−2.0 m/s", "+2.0 m/s", "−6.0 m/s", "+10 m/s"], "a": 0, "tag": "Impulse · force against the motion", "lab": ["impulse", 0], "p": {"F": 6, "t": 3, "m": 3, "shape": "rect", "Fmax": 20, "tmax": 5}, "h": "Start momentum + impulse = end momentum. Watch the signs.", "e": "p before = 3.0 × 4.0 = +12 kg·m/s. Impulse = −6.0 × 3.0 = −18 N·s. p after = 12 − 18 = −6 kg·m/s, so v = −6 ÷ 3.0 = −2.0 m/s: it turned around. Trap −6.0 m/s forgot the starting momentum. Trap +10 m/s added the impulse instead of subtracting.", "kid": "You're rolling forward on a scooter and someone pushes you backward. First you slow down, then you stop, then you roll backward. Your old forward momentum gets used up before you can go the other way.", "ex": {"prob": "A 2.0 kg cart moves at +5.0 m/s. A 4.0 N force pushes it the NEGATIVE way for 3.0 s. Final velocity?", "steps": ["Start: p = 2.0 × 5.0 = +10 kg·m/s.", "Impulse: −4.0 × 3.0 = −12 N·s.", "End: 10 − 12 = −2 kg·m/s, so v = −2 ÷ 2.0 = −1.0 m/s. It turned around."], "ans": "−1.0 m/s"}}, {"q": "A 0.20 kg ball hits the floor at 10 m/s and bounces straight up at 6.0 m/s. It touches the floor for 0.020 s. What is the average force from the floor? (Ignore gravity during the bounce.)", "o": ["40 N", "100 N", "3.2 N", "160 N"], "a": 3, "tag": "Bouncing · average force", "lab": ["bounce", 0], "p": {"m": 0.2, "v": 10, "vr": 6, "t": 0.02}, "h": "Down = −, up = +. Δv = (+6) − (−10). Then F = Δp ÷ Δt.", "e": "Δp = 0.20 × (6 − (−10)) = 0.20 × 16 = 3.2 kg·m/s. F = 3.2 ÷ 0.020 = 160 N. Trap 40 N used 10 − 6 (forgot the bounce flips the sign). 100 N used only the 10 m/s. 3.2 is the impulse, not the force.", "kid": "A bounce is double work for the floor: stop the ball, then throw it back up. So you ADD the two speeds.", "ex": {"prob": "A 0.10 kg ball hits the floor at 8.0 m/s and bounces up at 4.0 m/s. Contact 0.010 s. Average force?", "steps": ["Up is +: before −8, after +4.", "Δv = 4 − (−8) = 12 m/s, Δp = 0.10 × 12 = 1.2 kg·m/s.", "F = 1.2 ÷ 0.010 = 120 N."], "ans": "120 N"}}, {"q": "An egg is dropped from the same height onto a pillow and onto a hard floor. It stops in both cases. Which statement is correct?", "o": ["The pillow gives a smaller impulse because it is soft", "Same impulse on both, but the pillow gives a smaller force because it takes longer to stop the egg", "The floor gives a larger impulse because it stops the egg faster", "The pillow gives a smaller force because the egg loses less momentum"], "a": 1, "tag": "Stopping time · claim and reason", "lab": ["impulse", 0], "p": {"F": 60, "t": 0.5, "m": 2, "shape": "tri", "Fmax": 200, "tmax": 2}, "h": "Same height means same speed before. Stopped means same speed after. So is Δp the same?", "e": "Both eggs go from the same speed to 0, so Δp (the impulse) is the SAME. F = Δp ÷ Δt: the pillow stretches Δt, so F is smaller. The other three choices each claim the impulse or the momentum change is different. That is the teacher's \"true conclusion, false reason\" trap.", "kid": "Dropping your phone on carpet vs on tile: the phone goes from the same speed to zero either way, so the momentum change is the same. The carpet just makes the stop take longer, so the force is gentler.", "ex": {"prob": "A phone falls the same height onto carpet or onto tile. Compare impulse and force.", "steps": ["Same speed before, both stop: same Δp, so the same impulse.", "Carpet squishes, so the stop takes longer.", "F = Δp ÷ Δt: longer time, smaller force. The impulse did not change."], "ans": "Same impulse, smaller force on carpet"}}, {"q": "An object's momentum drops in a straight line from 8.0 kg·m/s to 2.0 kg·m/s over 3.0 s. What is the net force on it?", "o": ["+2.0 N", "−2.0 N", "−6.0 N", "−0.50 N"], "a": 1, "tag": "p-t graph · slope is force", "lab": ["impulse", 0], "p": {"F": 20, "t": 3, "m": 2, "shape": "rect", "Fmax": 40, "tmax": 5}, "h": "On a p-t graph, the slope is the net force: Δp ÷ Δt.", "e": "F = Δp ÷ Δt = (2.0 − 8.0) ÷ 3.0 = −6.0 ÷ 3.0 = −2.0 N. Momentum is going DOWN, so the force is negative. Trap −6.0 N is Δp, not the force. Trap −0.50 N divided the wrong way.", "kid": "A p-t graph is like your phone battery percent over time. The force is how many percent it drops per second. Steep drop = big force.", "ex": {"prob": "Momentum drops in a straight line from 20 to 5 kg·m/s over 5.0 s. Net force?", "steps": ["Δp = 5 − 20 = −15 kg·m/s.", "F = Δp ÷ Δt = −15 ÷ 5.0 = −3.0 N.", "It slopes down, so the force is negative (backward)."], "ans": "−3.0 N"}}, {"q": "A 0.50 kg firecracker at rest explodes into two pieces. A 0.30 kg piece flies east at 20 m/s. What is the velocity of the other piece?", "o": ["30 m/s east", "20 m/s west", "12 m/s west", "30 m/s west"], "a": 3, "tag": "Explosion · from rest", "lab": ["recoil", 0], "p": {"m1": 0.3, "m2": 0.2, "v2": 10}, "h": "At rest means total momentum = 0 before AND after. The other piece has 0.50 − 0.30 kg.", "e": "Total p = 0. The east piece has 0.30 × 20 = 6.0 kg·m/s east, so the other piece (0.20 kg) has 6.0 kg·m/s west: v = 6.0 ÷ 0.20 = 30 m/s west. Trap 20 m/s assumed equal speeds. Trap 12 m/s divided by the whole 0.50 kg.", "kid": "Two kids standing still on skateboards push each other. Before: nobody moves, total momentum 0. After: one rolls left, one rolls right, and their momenta cancel out to 0. An explosion is the same, just faster.", "ex": {"prob": "A 2.0 kg object at rest splits. A 1.5 kg piece flies east at 4.0 m/s. The other piece?", "steps": ["Total momentum stays 0.", "East piece: 1.5 × 4.0 = 6.0 kg·m/s east, so the other has 6.0 west.", "Other mass = 0.5 kg, v = 6.0 ÷ 0.5 = 12 m/s west."], "ans": "12 m/s west"}}, {"q": "A 2.0 kg cart at 6.0 m/s hits a 1.0 kg cart at rest, and they stick together. How much kinetic energy is lost?", "o": ["12 J", "0 J, because momentum is conserved", "24 J", "36 J"], "a": 0, "tag": "Sticking collision · energy lost", "lab": ["collide", 0], "p": {"m1": 2, "v1": 6, "m2": 1, "v2": 0, "mode": "stick"}, "h": "Momentum first: find the speed after. THEN compare KE before and after.", "e": "p: 2.0 × 6.0 = 3.0 × v, so v = 4.0 m/s. KE before = ½(2.0)(6.0²) = 36 J. KE after = ½(3.0)(4.0²) = 24 J. Lost = 12 J (it becomes heat and sound). Momentum is conserved, but kinetic energy is NOT in a sticking collision. 24 J is the KE after, 36 J is the KE before.", "kid": "When two lumps of clay smash and stick, you hear a thud and they get a little warm. That sound and heat is where some kinetic energy went. Momentum is never lost, but energy can be spent.", "ex": {"prob": "A 1.0 kg cart at 4.0 m/s sticks to a 1.0 kg cart at rest. KE lost?", "steps": ["Momentum: 1 × 4 = 2 × v, so v = 2.0 m/s.", "KE before ½(1)(16) = 8 J, after ½(2)(4) = 4 J.", "Lost: 8 − 4 = 4 J (heat and sound)."], "ans": "4 J lost"}}, {"q": "A 4.0 kg cart moves at +3.0 m/s. A 2.0 kg cart moves at −4.0 m/s toward it. After they collide (and do not stick), the 2.0 kg cart moves at +2.0 m/s. What is the 4.0 kg cart's velocity now?", "o": ["+4.0 m/s", "+1.0 m/s", "0 m/s", "−2.0 m/s"], "a": 2, "tag": "Head-on · signs", "lab": ["collide", 0], "p": {"m1": 4, "v1": 3, "m2": 2, "v2": -4, "mode": "stick"}, "h": "Total momentum before (keep the minus sign!) = total after. The lab shows the total, which stays the same.", "e": "Before: 4.0(3.0) + 2.0(−4.0) = 12 − 8 = 4.0 kg·m/s. After: 4.0v + 2.0(2.0) = 4.0, so 4.0v = 0 and v = 0 m/s. Trap +4.0 m/s forgot the minus sign (12 + 8 = 20). Trap +1.0 m/s forgot to subtract the small cart's momentum after.", "kid": "Momentum is like a tug of war score: right is +, left is −. Before and after the crash, the total score must be the same. Forget a minus sign and the score is wrong.", "ex": {"prob": "A 3.0 kg cart at +2 m/s and a 1.0 kg cart at −3 m/s collide. After, the 1.0 kg cart moves at +3 m/s. The 3.0 kg cart?", "steps": ["Before: 3(2) + 1(−3) = 6 − 3 = +3 kg·m/s.", "After: 3v + 1(3) = 3, so 3v = 0.", "v = 0: the big cart stops."], "ans": "0 m/s"}}, {"q": "A 2.0 kg cart at 3.0 m/s hits a 1.0 kg cart at rest. Afterward the 2.0 kg cart moves at 1.0 m/s and the 1.0 kg cart at 4.0 m/s, both forward. Which describes this collision?", "o": ["Elastic: total momentum and total kinetic energy are both the same", "Impossible: the small cart cannot move faster than the big cart did", "Inelastic: some kinetic energy was lost", "Perfectly inelastic: the carts stuck together"], "a": 0, "tag": "Elastic or not? · check both", "lab": ["collide", 0], "p": {"m1": 2, "v1": 3, "m2": 1, "v2": 0, "mode": "elastic"}, "h": "Check momentum before and after. Then check kinetic energy before and after.", "e": "Momentum: 2.0 × 3.0 = 6.0 before, 2.0 × 1.0 + 1.0 × 4.0 = 6.0 after ✓. KE: ½(2)(9) = 9.0 J before, ½(2)(1) + ½(1)(16) = 1 + 8 = 9.0 J after ✓. Both stay the same, so it is elastic. A light cart CAN end up faster than the heavy one was: press Play in the lab with elastic mode.", "kid": "Bouncing is not proof of elastic. Count the energy like counting money before and after shopping. Same money = elastic. Less money = inelastic.", "ex": {"prob": "A 1.0 kg cart at 6 m/s hits a 2.0 kg cart at rest. After: 1.0 kg at −2 m/s, 2.0 kg at +4 m/s. Elastic?", "steps": ["Momentum: 6 before, 1(−2) + 2(4) = 6 after ✓.", "KE before ½(1)(36) = 18 J.", "KE after ½(1)(4) + ½(2)(16) = 2 + 16 = 18 J ✓, so ELASTIC."], "ans": "Elastic"}}, {"q": "A 0.020 kg bullet moving 300 m/s hits a 1.98 kg block hanging from a string and stays inside. How high does the block swing up?", "o": ["45 m", "0.15 m", "0.45 m", "0.90 m"], "a": 2, "tag": "Ballistic pendulum · two steps", "lab": ["pendulum", 0], "p": {"h": 0.45, "m": 2}, "h": "Step 1 (the hit): MOMENTUM, because energy is lost when the bullet sticks. Step 2 (the swing): ENERGY.", "e": "Hit: 0.020 × 300 = 2.0 × v, so v = 3.0 m/s. Swing: ½v² = gh, so h = 3.0² ÷ (2 × 10) = 9 ÷ 20 = 0.45 m. Trap 45 m used the bullet's energy straight into the swing, which skips the energy lost in the sticking collision. 0.15 m used v ÷ 2g, and 0.90 m forgot the ½.", "kid": "Two different stories. The crash: things stick, energy gets wasted, so use MOMENTUM. The swing: like a playground swing going up, energy works again, so use ENERGY.", "ex": {"prob": "A 0.010 kg bullet at 200 m/s sticks in a 0.99 kg hanging block. Swing height?", "steps": ["Crash: 0.010 × 200 = 1.0 × v, so v = 2.0 m/s.", "Swing: h = v² ÷ (2g) = 4 ÷ 20 = 0.20 m."], "ans": "0.20 m"}}, {"q": "A 2.0 kg ball sits at x = 0 m and a 3.0 kg ball sits at x = 5.0 m. Where is the center of mass?", "o": ["x = 2.5 m", "x = 3.0 m", "x = 2.0 m", "x = 5.0 m"], "a": 1, "tag": "Center of mass · where", "lab": ["recoil", 0], "p": {"m1": 2, "m2": 3, "v2": 2}, "h": "x_cm = (m₁x₁ + m₂x₂) ÷ (m₁ + m₂). It is closer to the heavier ball.", "e": "x_cm = (2.0 × 0 + 3.0 × 5.0) ÷ 5.0 = 15 ÷ 5.0 = 3.0 m, closer to the heavier 3.0 kg ball. Trap 2.5 m is the plain middle (only right if the masses are equal). Trap 2.0 m weighted the wrong ball.", "kid": "Center of mass is the balance point, like where you'd put your finger to balance a seesaw with two kids. It sits closer to the heavier kid.", "ex": {"prob": "A 1.0 kg ball at x = 0 and a 4.0 kg ball at x = 10 m. Center of mass?", "steps": ["x_cm = (1 × 0 + 4 × 10) ÷ (1 + 4).", "= 40 ÷ 5 = 8.0 m.", "Close to the heavy ball, as expected."], "ans": "x = 8.0 m"}}, {"q": "Two skaters, 60 kg and 40 kg, stand still on frictionless ice and push off each other. What does their center of mass do afterward?", "o": ["It moves toward the heavier skater", "It moves with the faster skater", "It moves at the average of their two speeds", "It stays at rest"], "a": 3, "tag": "Center of mass · push-off", "lab": ["recoil", 0], "p": {"m1": 60, "m2": 40, "v2": 3}, "h": "Is there any outside force on the two-skater system? Then what happens to its total momentum?", "e": "The push is an INTERNAL force. No outside force, so total momentum stays 0, and the center of mass stays exactly where it was. The skaters fly apart, but their momenta cancel: 60 kg × 2 m/s = 40 kg × 3 m/s.", "kid": "Two kids on skateboards holding a balloon between them push apart. The kids fly apart, but the balance point between them stays exactly where it was. Inside pushes can't move it.", "ex": {"prob": "Two carts at rest push apart with a spring. Where does the center of mass go?", "steps": ["The spring push is an inside force.", "Total momentum starts at 0 and stays 0.", "So the center of mass stays still."], "ans": "It stays at rest"}}, {"q": "A ball is falling toward the ground. Is the momentum of the BALL (alone) conserved?", "o": ["Yes, because nothing is touching the ball", "Yes, because its energy is conserved", "No, because the ball and Earth pull on each other inside the system", "No, because gravity from Earth is an outside force on the ball"], "a": 3, "tag": "Choosing the system · claim and reason", "lab": ["ug", 0], "p": {"m": 1, "h": 3}, "h": "Momentum is conserved only when the NET OUTSIDE force on the system is zero. Is Earth inside or outside the system?", "e": "The system is only the ball, so Earth is outside, and gravity is an outside force. The ball speeds up, so its momentum changes: NOT conserved. If you choose ball + Earth as the system, gravity becomes internal and the total momentum IS conserved. \"Nothing is touching it\" is the trap: gravity pulls without touching.", "kid": "Is a ball's momentum conserved when it falls? Its speed keeps growing, so no! Something OUTSIDE (Earth's gravity) keeps giving it momentum. Put Earth in the system and the total is conserved.", "ex": {"prob": "An apple falls from a tree. Is the momentum of the APPLE alone conserved?", "steps": ["The system is only the apple. Earth is outside.", "Earth's gravity pulls on it: an outside force.", "Its speed grows, so its momentum is NOT conserved."], "ans": "No"}}, {"q": "A 5.0 kg cart starts at rest. A force of +20 N acts for 2.0 s, then a force of −10 N acts for the next 3.0 s. What is the cart's final velocity?", "o": ["+14 m/s", "+2.0 m/s", "+8.0 m/s", "+10 m/s"], "a": 1, "tag": "Impulse · area above and below", "lab": ["impulse", 0], "p": {"F": 20, "t": 2, "m": 5, "shape": "rect", "Fmax": 40, "tmax": 5}, "h": "Area ABOVE the axis is positive impulse, area BELOW is negative. Add them with their signs.", "e": "Impulse = (+20)(2.0) + (−10)(3.0) = 40 − 30 = +10 N·s. v = 10 ÷ 5.0 = +2.0 m/s. Trap 14 m/s added both areas as positive (70 ÷ 5). 8.0 m/s counted only the first part. 10 is the impulse, not the velocity.", "kid": "The piggy bank again: the part of the graph above the line puts money in, the part below takes money out. What's left is the momentum.", "ex": {"prob": "A 2.0 kg cart at rest: +10 N for 2.0 s, then −5 N for 2.0 s. Final velocity?", "steps": ["Above: 10 × 2 = +20 N·s.", "Below: −5 × 2 = −10 N·s.", "Total +10 N·s, v = 10 ÷ 2.0 = +5.0 m/s."], "ans": "+5.0 m/s"}}, {"q": "A 1.0 kg cart and a 3.0 kg cart are held together at rest with a compressed spring between them that stores 24 J. When released, how fast does each cart move?", "o": ["1.0 kg: 6.0 m/s, 3.0 kg: 2.0 m/s", "1.0 kg: 2.0 m/s, 3.0 kg: 6.0 m/s", "Both 3.5 m/s", "1.0 kg: 6.9 m/s, 3.0 kg: 0 m/s"], "a": 0, "tag": "Spring push-off · momentum AND energy", "lab": ["recoil", 0], "p": {"m1": 3, "m2": 1, "v2": 6}, "h": "Momentum: 1.0 × v₁ = 3.0 × v₂, so v₁ = 3v₂. Energy: ½(1.0)v₁² + ½(3.0)v₂² = 24.", "e": "From momentum, v₁ = 3v₂. Put it into energy: ½(1)(9v₂²) + ½(3)v₂² = 4.5v₂² + 1.5v₂² = 6v₂² = 24, so v₂ = 2.0 m/s and v₁ = 6.0 m/s. Check: 1 × 6 = 3 × 2 ✓, 18 + 6 = 24 J ✓. The light cart is faster. 6.9 m/s gives all the energy to one cart, which breaks momentum.", "kid": "A spring between two carts is like a loaded slingshot. Momentum says they get equal and opposite pushes, so the light cart goes faster. Energy says the spring's energy is shared between them.", "ex": {"prob": "A 1.0 kg and a 2.0 kg cart at rest, a spring with 27 J pushes them apart. Speeds?", "steps": ["Momentum: 1 × v₁ = 2 × v₂, so v₁ = 2v₂.", "Energy: ½(1)(2v₂)² + ½(2)v₂² = 2v₂² + v₂² = 3v₂² = 27.", "v₂ = 3 m/s and v₁ = 6 m/s."], "ans": "1 kg: 6 m/s, 2 kg: 3 m/s"}}, {"q": "An 80 kg astronaut floating at rest throws a 2.0 kg wrench at 8.0 m/s. What happens to the astronaut?", "o": ["Moves at 8.0 m/s the opposite way", "Moves at 0.20 m/s the same way as the wrench", "Moves at 0.20 m/s the opposite way", "Stays still because the astronaut is much heavier"], "a": 2, "tag": "Recoil · throwing", "lab": ["recoil", 0], "p": {"m1": 80, "m2": 2, "v2": 8}, "h": "Total momentum starts at 0, so it must end at 0.", "e": "Wrench: 2.0 × 8.0 = 16 kg·m/s one way. Astronaut: 16 kg·m/s the other way, so v = 16 ÷ 80 = 0.20 m/s opposite. Heavy objects still move, just slowly.", "kid": "Throw a heavy ball while standing on a skateboard and you roll backward. Same push on you and on the ball, but you are heavier, so you roll back slowly.", "ex": {"prob": "A 60 kg skater at rest throws a 3.0 kg ball forward at 10 m/s. Skater?", "steps": ["Ball: 3.0 × 10 = 30 kg·m/s forward.", "Skater: 30 kg·m/s backward.", "v = 30 ÷ 60 = 0.50 m/s backward."], "ans": "0.50 m/s backward"}}, {"q": "A truck crashes into a small car and they stick. Compare the force and the impulse on each during the crash.", "o": ["Same size force and same size impulse on each", "The truck gets the larger force because it is heavier", "The car gets the larger force because it is lighter", "Same force, but the car gets the larger impulse"], "a": 0, "tag": "Newton's third law · forces in a crash", "lab": ["collide", 0], "p": {"m1": 8, "v1": 4, "m2": 1, "v2": 0, "mode": "stick"}, "h": "Newton's third law: the forces are a pair. And they push for the same time.", "e": "Truck on car and car on truck are a Newton's third law pair: same size, opposite direction. They touch for the same time, so impulse (F × t) is the same size too. The car gets hurt more because of its bigger CHANGE IN VELOCITY, not a bigger force (next question).", "kid": "A bug hits a car windshield. The bug and the windshield push on each other with the SAME force, like a high-five. The bug is squished only because it is tiny, not because the force on it is bigger.", "ex": {"prob": "A mosquito hits a car windshield. Compare the force of the car on the bug and of the bug on the car.", "steps": ["Newton's third law: equal size, opposite directions.", "Same contact time, so equal impulses too.", "The bug changes speed a lot because its mass is tiny."], "ans": "Equal and opposite"}}, {"q": "In that same crash, which vehicle has the larger change in VELOCITY, and why?", "o": ["The truck, because it has more momentum", "Neither, because the forces are equal", "The truck, because it was the one moving", "The car, because both get the same size Δp and the car has less mass"], "a": 3, "tag": "Same Δp, different Δv", "lab": ["collide", 0], "p": {"m1": 8, "v1": 4, "m2": 1, "v2": 0, "mode": "stick"}, "h": "Δv = Δp ÷ m. Same Δp, which mass is smaller?", "e": "Same size impulse means same size Δp on each. Δv = Δp ÷ m, so the lighter car has the bigger change in velocity. That is why the people in the small car get hurt more. Equal forces do NOT mean equal velocity changes.", "kid": "Same push, different weights: give the same shove to a shopping cart and to a car. The cart zooms away, the car barely moves. Δv = Δp ÷ m.", "ex": {"prob": "In the bug crash, who has the bigger change in velocity?", "steps": ["Both get the same size Δp.", "Δv = Δp ÷ m.", "The bug has a tiny mass, so it has the huge Δv."], "ans": "The bug"}}, {"q": "A 50 g tennis ball comes in at 30 m/s and the racket sends it straight back at 40 m/s. The contact lasts 5.0 ms. What is the average force from the racket?", "o": ["100 N", "700 N", "700,000 N", "0.70 N"], "a": 1, "tag": "Grams and milliseconds · units trap", "lab": ["bounce", 0], "p": {"m": 0.1, "v": 15, "vr": 20, "t": 0.05}, "h": "Change grams to kg and ms to s FIRST: 50 g = 0.050 kg, 5.0 ms = 0.0050 s.", "e": "Δp = 0.050 × (40 − (−30)) = 0.050 × 70 = 3.5 kg·m/s. F = 3.5 ÷ 0.0050 = 700 N. Trap 700,000 N kept 50 grams. 0.70 N used 5 seconds. 100 N forgot the ball turned around (40 − 30 = 10).", "kid": "Recipes need the right units: 50 grams of sugar is not 50 kilograms! Physics formulas want kg and seconds, so change grams and milliseconds first.", "ex": {"prob": "A 60 g ball comes in at 20 m/s and is hit back at 30 m/s. Contact 4.0 ms. Force?", "steps": ["Change units: 60 g = 0.060 kg, 4.0 ms = 0.0040 s.", "Δp = 0.060 × (30 − (−20)) = 0.060 × 50 = 3.0 kg·m/s.", "F = 3.0 ÷ 0.0040 = 750 N."], "ans": "750 N"}}, {"q": "A 2.0 kg cart at 5.0 m/s hits a 3.0 kg cart at rest and they stick. Then they slide on a rough floor where friction is 6.0 N. How far do they slide before stopping?", "o": ["4.2 m", "3.3 m", "1.7 m", "0.67 m"], "a": 2, "tag": "Collision, then friction · two steps", "lab": ["collide", 0], "p": {"m1": 2, "v1": 5, "m2": 3, "v2": 0, "mode": "stick"}, "h": "Step 1 (crash): momentum gives the speed after. Step 2 (slide): friction work = KE after the crash.", "e": "Crash: 2.0 × 5.0 = 5.0 × v, so v = 2.0 m/s. KE after = ½(5.0)(2.0²) = 10 J. Friction takes it all: 6.0 × d = 10, so d ≈ 1.7 m. Trap 4.2 m used the KE before the crash (25 J), which skips the energy lost when they stick. 3.3 m forgot the ½.", "kid": "Two stories again. The crash: use momentum to get the speed after. The slide: friction eats the kinetic energy like a slow leak until the carts stop.", "ex": {"prob": "A 1.0 kg cart at 6.0 m/s sticks to a 2.0 kg cart at rest, then they slide with friction 3.0 N. How far?", "steps": ["Crash: 1 × 6 = 3 × v, so v = 2.0 m/s.", "KE after: ½(3)(2²) = 6.0 J.", "Friction: 3.0 × d = 6.0, so d = 2.0 m."], "ans": "2.0 m"}}];
 
 const KEYS='momentum-exam-v1',ONE=false;let st={cur:0,ans:{}};try{const x=JSON.parse(localStorage.getItem(KEYS)||'null');if(x&&typeof x.cur==='number')st=x;}catch(e){}
-const save=()=>{try{localStorage.setItem(KEYS,JSON.stringify(st));}catch(e){}};let hintOn=false,last=-1;
+const save=()=>{try{localStorage.setItem(KEYS,JSON.stringify(st));}catch(e){}};let hintOn=false,last=-1,wn=1,lastW=-1;
 function render(){const q=Q[st.cur];const d=$('dots');d.innerHTML='';Q.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===st.cur?' cur':'')+(st.ans[i]!=null?(st.ans[i]===Q[i].a?' ok':' bad'):'');b.textContent=i+1;b.onclick=()=>{st.cur=i;save();render();};d.appendChild(b);});
 const done=Object.keys(st.ans).length,right=Object.keys(st.ans).filter(i=>st.ans[i]===Q[i].a).length;$('score').textContent=ONE&&done===Q.length?`Finished! ${right} / ${Q.length}`:`${right} / ${done} correct`;
-$('qnum').innerHTML=`Question ${st.cur+1} of ${Q.length} <span class="qtag">${q.tag}</span>${ONE?'<span class="qtag" style="color:var(--neg)">one attempt: first click is final</span>':''}`;$('qtext').textContent=q.q;const box=$('opts');box.innerHTML='';const p=st.ans[st.cur];
+$('qnum').innerHTML=`Question ${st.cur+1} of ${Q.length} <span class="qtag">${q.tag}</span>${ONE?'<span class="qtag" style="color:var(--neg)">one attempt: first click is final</span>':''}`;$('qtext').textContent=q.q;if(lastW!==st.cur){wn=1;lastW=st.cur;}const K=$('kid');K.style.display=q.kid?'block':'none';K.innerHTML=q.kid?'<b>Think of it like this:</b> '+q.kid:'';const W=$('watch');if(q.ex){W.style.display='block';const n=q.ex.steps.length;W.innerHTML='<div class="wt">WATCH ME: A SIMILAR PROBLEM, STEP BY STEP</div><div class="wp">'+q.ex.prob+'</div>'+q.ex.steps.map((x,i)=>'<div class="ws'+(i<wn?'':' hide')+'"><b>'+(i+1)+'.</b> '+x+'</div>').join('')+(wn<n?'<button class="btn" id="wnext">Next step</button> <button class="btn" id="wall">Show all steps</button>':'<div class="wa">Answer: '+q.ex.ans+'</div>');if(wn<n){$('wnext').onclick=()=>{wn++;render();};$('wall').onclick=()=>{wn=n;render();};}}else{W.style.display='none';W.innerHTML='';}const box=$('opts');box.innerHTML='';const p=st.ans[st.cur];
 q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+t;if(p!=null){if(i===q.a)b.classList.add('right');else if(i===p)b.classList.add('wrong');}b.onclick=()=>{if(st.ans[st.cur]!=null)return;st.ans[st.cur]=i;save();render();};box.appendChild(b);});
 if(st.cur!==last){stop();hintOn=false;last=st.cur;const lab=$('lab');lab.innerHTML='';LABS[q.lab[0]](lab,q.lab[1],q.p||{});}
 $('hint').style.display=hintOn&&p==null?'block':'none';$('hint').innerHTML='<p><b>Hint.</b> '+q.h+'</p>';$('hintBtn').style.display=p==null?'':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
