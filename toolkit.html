@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Momentum Toolkit</title>
+<style>
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1050px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:34px;margin:0 0 6px}h2{font-size:23px;margin:34px 0 10px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 18px}
+.big{background:var(--card);border:2px solid var(--force);border-radius:18px;padding:18px 22px;font-size:19px;line-height:1.55}
+.big b{color:var(--force)}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:21px;font-weight:800;text-align:center;margin:12px 0;color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.tool .n{display:inline-block;background:var(--force);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px}
+.tool h3{margin:8px 0 4px;font-size:19px}.tool .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:800;margin:6px 0}
+.tool .when{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.kid{background:#fff4dc;color:#3d2c08;border-left:4px solid #e0a32e;border-radius:0 12px 12px 0;padding:8px 12px;margin-top:8px;font-size:14.5px}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.qs{counter-reset:q;display:grid;gap:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 56px;position:relative;font-size:16.5px}
+.q:before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft)}
+td.op{font-weight:800;color:var(--force);white-space:nowrap}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.box{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}
+.box b{display:block;margin-bottom:4px}
+.arrowr{align-self:center;font-size:26px;color:var(--muted)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.ex .t{font-weight:800;color:var(--pos);font-size:13px;letter-spacing:.06em}
+.ex .p{font-weight:700;margin:4px 0 8px}
+.ex ol{margin:0;padding-left:22px;line-height:1.65}
+.traps li{margin:6px 0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card .s{font-size:17px;font-weight:700;margin-bottom:10px}
+.btns button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 14px;margin:0 8px 8px 0;cursor:pointer}
+.btns button:hover{border-color:var(--force)}
+.fb{display:none;border-radius:10px;padding:10px 12px;margin-top:6px;font-size:15.5px}
+.fb.ok{display:block;background:rgba(40,160,90,.15);border-left:4px solid var(--pos)}.fb.no{display:block;background:rgba(220,70,60,.12);border-left:4px solid var(--neg)}
+.score{font-weight:800;margin:6px 0 12px}
+@media(max-width:780px){.tools,.extra{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Momentum Toolkit</h1>
+<p class="lead">Everything in Momentum 1 and 2 is ONE idea and THREE tools. Learn when to use each tool, and every problem becomes the same few steps.</p>
+
+<div class="big"><b>The one big idea:</b> momentum is "how hard something is to stop." It only changes when something OUTSIDE pushes on it.
+<div class="eq">momentum BEFORE + push = momentum AFTER</div>
+Every problem is this sentence. Your job is to figure out which part the question is asking for.</div>
+
+<h2>The 3 tools (only 3!)</h2>
+<div class="tools">
+<div class="tool"><span class="n">TOOL 1</span><h3>Momentum</h3><div class="f">p = m × v</div>
+<div class="when"><b>Use when:</b> one object is just moving and you need its momentum.</div>
+<div class="kid">A slow bowling ball and a fast baseball can both be hard to stop.</div></div>
+<div class="tool"><span class="n">TOOL 2</span><h3>Impulse (a push)</h3><div class="f">J = F × Δt = Δp = m × Δv</div>
+<div class="when"><b>Use when:</b> ONE object gets pushed for some time: a kick, a bounce, a force graph, friction, an airbag.</div>
+<div class="kid">Push × how long you push = how much the momentum changes. On a graph, it is the AREA.</div></div>
+<div class="tool"><span class="n">TOOL 3</span><h3>Conservation</h3><div class="f">total p before = total p after</div>
+<div class="when"><b>Use when:</b> TWO (or more) objects hit, stick, bounce off or push apart, with no outside push.</div>
+<div class="kid">Like passing money between teammates: what one loses, the other gains. The team total never changes.</div></div>
+</div>
+<div class="extra">
+<div class="tool"><span class="n">ADD-ON A</span><h3>Energy, only when the question says so</h3><div class="f">K = ½ m v²</div>
+<div class="when"><b>Use when:</b> it asks "elastic?", "energy lost", "how high does it swing", or "how far does it slide". Momentum first, energy second.</div></div>
+<div class="tool"><span class="n">ADD-ON B</span><h3>Force from the floor</h3><div class="f">F floor = F net + m g</div>
+<div class="when"><b>Use when:</b> it asks for the NORMAL force during a bounce on the floor. Δp ÷ Δt gives the net force, then add the weight.</div></div>
+</div>
+
+<h2>Ask these 4 questions before EVERY problem</h2>
+<div class="qs">
+<div class="q"><b>How many objects?</b> One object getting pushed → Tool 2. Two objects hitting or pushing each other → Tool 3.</div>
+<div class="q"><b>Which way is +?</b> Pick it (right, up or east). Write EVERY velocity with a sign. Moving the other way = minus. A bounce flips the sign.</div>
+<div class="q"><b>What does the question want?</b> Look at the table below to know which operation to do.</div>
+<div class="q"><b>Does it mention energy, height, heat or "elastic"?</b> If yes, do the momentum part first, then use ½mv².</div>
+</div>
+
+<h2>What does the question want? → what to do</h2>
+<table>
+<tr><th>The question asks for...</th><th>Do this</th><th>Operation</th></tr>
+<tr><td>momentum p</td><td>p = m × v</td><td class="op">multiply</td></tr>
+<tr><td>change in momentum, or impulse</td><td>Δp = m × Δv, or J = F × Δt, or the area of the F-t graph</td><td class="op">multiply (or area)</td></tr>
+<tr><td>Δv in a bounce</td><td>after − before, with signs, so the two speeds ADD</td><td class="op">subtract with signs</td></tr>
+<tr><td>velocity after a push</td><td>(p before + J) ÷ m</td><td class="op">add, then ÷ MASS</td></tr>
+<tr><td>force</td><td>F = Δp ÷ Δt</td><td class="op">÷ TIME</td></tr>
+<tr><td>force from the floor</td><td>F net + m g</td><td class="op">add the weight</td></tr>
+<tr><td>time to stop</td><td>Δt = Δp ÷ F</td><td class="op">÷ FORCE</td></tr>
+<tr><td>speed after a crash or push-apart</td><td>add all momenta before (with signs), then ÷ the mass that moves after</td><td class="op">add, then ÷ MASS</td></tr>
+<tr><td>energy lost, elastic or not</td><td>½mv² for each object before and after, compare</td><td class="op">compare totals</td></tr>
+</table>
+<p class="lead" style="margin-top:12px"><b>Unit trick:</b> want m/s? divide momentum by kg. Want N? divide momentum by seconds. Want s? divide momentum by N. And N·s is the same unit as kg·m/s, so you CAN add them.</p>
+
+<h2>The 4 roads, with one example each</h2>
+<div class="flow">
+<div class="box"><b>Road 1: push on one object</b>Know the force and time (or a graph)? Tool 2, then ÷ mass for the velocity.</div><div class="arrowr">·</div>
+<div class="box"><b>Road 2: bounce, find the force</b>Δv with signs → Δp = mΔv → ÷ time. Floor? + mg.</div><div class="arrowr">·</div>
+<div class="box"><b>Road 3: two objects collide</b>Tool 3: total before = total after. Solve for the unknown.</div><div class="arrowr">·</div>
+<div class="box"><b>Road 4: crash, then swing or slide</b>Tool 3 for the crash, then energy for the swing or slide.</div>
+</div>
+<div style="height:14px"></div>
+<div class="ex"><div class="t">ROAD 1 EXAMPLE</div><div class="p">A 2.0 kg cart moving at −1.0 m/s is pushed with 4.0 N to the right for 2.0 s. Final velocity?</div><ol>
+<li>One object + a push → Tool 2.</li><li>Start: p = 2.0 × (−1.0) = −2.0. Push: J = 4.0 × 2.0 = +8.0.</li><li>After: −2.0 + 8.0 = +6.0 kg·m/s.</li><li>Want velocity → ÷ mass: 6.0 ÷ 2.0 = <b>+3.0 m/s</b>.</li></ol></div>
+<div class="ex"><div class="t">ROAD 2 EXAMPLE</div><div class="p">A 0.50 kg ball hits the floor at 6.0 m/s down, bounces up at 4.0 m/s, contact 0.050 s. Normal force?</div><ol>
+<li>Up is +: before −6, after +4. Δv = 4 − (−6) = 10.</li><li>Δp = m × Δv = 0.50 × 10 = 5.0.</li><li>Want force → ÷ time: 5.0 ÷ 0.050 = 100 N (net).</li><li>From the floor → + mg: 100 + 5 = <b>105 N</b>.</li></ol></div>
+<div class="ex"><div class="t">ROAD 3 EXAMPLE</div><div class="p">A 2.0 kg cart at +5.0 m/s and a 3.0 kg cart at −2.0 m/s crash and stick. Speed after?</div><ol>
+<li>Two objects → Tool 3.</li><li>Before: 2.0(5.0) + 3.0(−2.0) = 10 − 6 = 4.0.</li><li>After: 5.0 kg move together, so 5.0 × v = 4.0.</li><li>v = <b>0.80 m/s</b>.</li></ol></div>
+<div class="ex"><div class="t">ROAD 4 EXAMPLE</div><div class="p">A 0.030 kg bullet at 200 m/s sticks in a 2.97 kg hanging block. Swing height?</div><ol>
+<li>Crash first → Tool 3: 0.030 × 200 = 3.0 × v, v = 2.0 m/s.</li><li>Then the swing → energy: ½v² = g h.</li><li>h = 2.0² ÷ (2 × 10) = <b>0.20 m</b>.</li><li>Never use energy for the crash itself: energy is lost when things stick.</li></ol></div>
+
+<h2>The teacher's favorite traps</h2>
+<ul class="traps">
+<li><b>Forgetting the minus sign</b> when something moves the other way or bounces back.</li>
+<li><b>Bounce: subtracting the speeds</b> (6 − 4) instead of adding them (6 + 4).</li>
+<li><b>Forgetting the starting momentum</b> when the object was already moving.</li>
+<li><b>Using energy for a crash.</b> Crashes = momentum. Energy only after.</li>
+<li><b>Dividing by the wrong thing:</b> velocity ÷ MASS, force ÷ TIME.</li>
+<li><b>Grams and milliseconds:</b> change to kg and s first.</li>
+<li><b>"They bounce, so it is elastic":</b> you must check the kinetic energy.</li>
+<li><b>Forgetting mg</b> when the question asks for the force FROM THE FLOOR.</li>
+</ul>
+
+<h2>Game: which tool would you use?</h2>
+<p class="lead">Read each situation and press the tool you would pick. You get the reason right away.</p>
+<div class="score" id="score">0 / 0 right</div>
+<div id="game" style="display:grid;gap:12px"></div>
+<p class="lead" style="margin-top:22px">Practice next: <a href="mom_learn.html"><b>Momentum From Zero (20 questions)</b></a> · <a href="exam5.html"><b>Momentum Exam Prep</b></a></p>
+</div>
+<script>
+const G=[["A 2 kg cart is pushed by 10 N for 3 s. How fast does it go?", 2, "ONE object, a push for some time: Tool 2 (impulse). J = 10 × 3 = 30, v = 30 ÷ 2 = 15 m/s."], ["A 1 kg cart at 4 m/s crashes into a 1 kg cart at rest and they stick. Speed after?", 3, "TWO objects hit each other: Tool 3 (total momentum before = after). 4 = 2v, v = 2 m/s."], ["A 0.5 kg ball moves at 6 m/s. What is its momentum?", 1, "Just one object moving, nothing happens to it: Tool 1. p = 0.5 × 6 = 3 kg·m/s."], ["A ball bounces off a wall. The contact lasts 0.02 s. What is the average force?", 2, "ONE object (the ball) gets pushed by the wall for a time: Tool 2. Δp = m × Δv, then F = Δp ÷ Δt."], ["Two skaters at rest push off each other. One moves at 3 m/s. The other?", 3, "TWO objects push each other: Tool 3. Total momentum starts at 0, so it stays 0."], ["A crate slides and friction stops it. How long does it take?", 2, "ONE object, a force (friction) for some time: Tool 2. Δt = Δp ÷ F."], ["A bullet sticks in a hanging block. How high does the block swing?", 3, "TWO objects crash first: Tool 3 gives the speed. THEN the swing uses energy (½v² = gh). Two steps."], ["You read an F-t graph and want the momentum at the end.", 2, "Force over time on one object: Tool 2. Impulse = AREA under the graph, above is +, below is −."]];
+const names=['','Tool 1: p = m v','Tool 2: impulse','Tool 3: conservation'];let right=0,done=0;const g=document.getElementById('game');
+G.forEach(([s,a,why],i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="s">${i+1}. ${s}</div><div class="btns">${[1,2,3].map(k=>`<button data-k="${k}">${names[k]}</button>`).join('')}</div><div class="fb"></div>`;
+const fb=c.querySelector('.fb');let used=false;c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(!used){used=true;done++;if(k===a)right++;document.getElementById('score').textContent=right+' / '+done+' right';}
+fb.className='fb '+(k===a?'ok':'no');fb.innerHTML=(k===a?'<b>Yes!</b> ':'<b>Not this one.</b> ')+why;});g.appendChild(c);});
+</script></body></html>
