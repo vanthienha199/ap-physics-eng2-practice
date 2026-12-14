@@ -955,7 +955,7 @@ const tries=[...document.querySelectorAll('[data-try]')].map(tb=>{
   const ball=E('circle',{r:7,fill:C.ink},s);
   const avx=mkArrow(s,C.live,2.5),avy=mkArrow(s,C.lamp,2.5);
   const lx=T(s,140,292,'floor shadow: equal steps, vₓ constant',{fill:C.cloud,'font-size':11}),ly=T(s,300,80,'wall shadow: steps grow',{fill:C.lamp,'font-size':11});
-  const dxL=E('g',{},s);E('line',{x1:x0,y1:282,x2:x0+S*vx*tf,y2:282,stroke:C.live,'stroke-width':2},dxL);T(dxL,x0+S*vx*tf/2-28,278,'Δx = 1.5 m',{fill:C.live,'font-size':12,'font-weight':600});dxL.style.display='none';
+  const dxL=E('g',{},s);E('line',{x1:x0,y1:248,x2:x0+S*vx*tf,y2:248,stroke:C.live,'stroke-width':2},dxL);T(dxL,x0+S*vx*tf/2-28,242,'Δx = 1.5 m',{fill:C.live,'font-size':12,'font-weight':600});dxL.style.display='none';
   let t=0,playing=false,step=0;const steps=[...$('pSteps').children];
   function pos(t){return {x:x0+S*vx*t,y:y0+S*0.5*g*t*t};}
   function draw(){const p=pos(t);ball.setAttribute('cx',p.x);ball.setAttribute('cy',p.y);shX.setAttribute('cx',p.x);shY.setAttribute('cy',p.y);
