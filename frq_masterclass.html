@@ -406,7 +406,7 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
   <h2>Across a rough patch, then off the table.</h2>
   <div class="story"><b>The situation, in plain words</b> A block slides on a frictionless table (height H) at speed v<sub>0</sub>. Right before the edge it crosses a rough patch of length L (friction μ<sub>k</sub>) and leaves the edge at <b>v<sub>0</sub>/2</b>. It falls to the floor (y = 0). No air resistance. System: block + Earth.<br><b>A</b>: on the table at v<sub>0</sub> (here K = U<sub>g</sub>). <b>B</b>: at the edge, speed v<sub>0</sub>/2. <b>C</b>: falling, at height H/4.</div>
   <div class="svgbox"><svg id="o2Scene" viewBox="0 0 720 200"></svg></div>
-  <h3 style="margin-top:16px">(a) Energy bars · 3 pts: drag the B and C bars to the right heights</h3>
+  <div id="o2a" class="wpart"><div class="phead"><h3>(a) Energy bars · 3 pts: drag the B and C bars</h3></div>
   <div class="split">
     <div class="svgbox"><svg id="o2Bars" viewBox="0 0 520 300" style="touch-action:none"></svg></div>
     <div>
@@ -414,22 +414,22 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
       <div class="msg" id="o2Msg">Press on a bar area and drag up or down. A is given: K = U<sub>g</sub> (4 boxes each).</div>
       <div class="fix" style="margin-top:10px"><span class="tag">How to think</span>B: half the speed, and K goes with v², so K<sub>B</sub> = ¼ K<sub>A</sub>. Same height, so U<sub>g</sub> is unchanged. C: at H/4, U<sub>g</sub> = ¼ U<sub>g,A</sub>. The ¾ of U<sub>g</sub> it lost becomes K: K<sub>C</sub> = K<sub>B</sub> + ¾ U<sub>g,A</sub>.</div>
     </div>
-  </div>
+  </div></div>
   <div class="fixes">
-    <div class="fixrow"><div class="fx-h">(b) i. Derive L · 2 pts</div>
+    <div class="fixrow wpart" id="o2bi"><div class="fx-h phead"><h3>(b) i. Derive L · 2 pts</h3></div>
       <div class="old"><span class="tag">Old answer</span>Used speeds in a force-style equation ("v<sub>0</sub> − L μ<sub>k</sub> mg = ½ v<sub>0</sub>").<br><span class="small">Speeds and forces cannot be added together.</span></div>
       <div class="fix"><span class="tag">Fix</span>Work-energy: \(\tfrac12 m v_0^2 - \mu_k m g L = \tfrac12 m\left(\tfrac{v_0}{2}\right)^2\)<br>\(\Rightarrow \boxed{L = \dfrac{3v_0^2}{8\mu_k g}}\)</div></div>
-    <div class="fixrow"><div class="fx-h">(b) ii. Derive v at height H/4 · 2 pts</div>
+    <div class="fixrow wpart" id="o2bii"><div class="fx-h phead"><h3>(b) ii. Derive v at height H/4 · 2 pts</h3></div>
       <div class="old"><span class="tag">Old answer</span>\(v = \sqrt{v_0^2 + 2g\tfrac{H}{4}}\)<br><span class="small">Started from v<sub>0</sub> instead of v<sub>0</sub>/2, and used H/4 as the drop. The drop from H to H/4 is 3H/4.</span></div>
       <div class="fix"><span class="tag">Fix</span>\(\tfrac12 m\left(\tfrac{v_0}{2}\right)^2 + mgH = \tfrac12 m v^2 + mg\tfrac{H}{4}\)<br>\(\Rightarrow \boxed{v = \sqrt{\tfrac{v_0^2}{4} + \tfrac{3gH}{2}}}\)</div></div>
   </div>
-  <h3 style="margin-top:16px">(c) Sketch the TOTAL mechanical energy vs x · 3 pts</h3>
+  <div id="o2c" class="wpart" style="margin-top:16px"><div class="phead"><h3>(c) Sketch the TOTAL mechanical energy vs x · 3 pts</h3></div>
   <div class="fixrow" style="margin-bottom:10px"><div class="old"><span class="tag">Old answer</span>Drew K and U<sub>g</sub> as two separate lines.</div><div class="fix"><span class="tag">Fix</span>The question asks for <b>one</b> line: E<sub>mech</sub> = K + U<sub>g</sub>. Flat, then straight down to E<sub>f</sub> (friction force is constant, so the loss is even with distance), then flat (no air resistance).</div></div>
   <p class="small" style="margin:0 0 6px">Press and drag across the graph from left to right to draw E<sub>mech</sub>.</p>
   <div class="svgbox"><svg id="o2Sk" viewBox="0 0 720 280" style="touch-action:none;cursor:crosshair"></svg></div>
   <div class="ctrl"><button class="btn pri sm" id="o2SkCheck">Check my sketch</button><button class="btn sm" id="o2SkClear">Clear</button><button class="btn sm" id="o2SkShow">Show correct graph</button></div>
-  <div class="msg" id="o2SkMsg">Draw first, then press Check.</div>
-  <div class="fixrow" style="margin-top:14px"><div class="fx-h">(d) No rough patch: speed at the floor greater, less, or equal? · 2 pts</div>
+  <div class="msg" id="o2SkMsg">Draw first, then press Check.</div></div>
+  <div class="fixrow wpart" id="o2d" style="margin-top:14px"><div class="fx-h phead"><h3>(d) No rough patch: speed at the floor greater, less, or equal? · 2 pts</h3></div>
     <div class="old"><span class="tag">Old answer</span>"Greater than" was right, but the reason did not point at the graph.</div>
     <div class="fix"><span class="tag">Fix</span><b>Greater than.</b> With no friction, no energy turns into thermal energy, so E<sub>mech</sub> stays E<sub>0</sub>. <b>On the graph, the interval 2 segment would be flat</b> instead of sloping down, so the block hits the floor with more K.</div></div>
 </div></section>
@@ -938,6 +938,19 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
 #qCer .row{opacity:.18;transform:translateX(-8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 #qCer .row.in{opacity:1;transform:none}
 .lin td{padding:7px 6px;border-top:1px solid var(--line)}
+.watchb{background:rgba(127,178,255,.12);border-color:rgba(127,178,255,.55);color:var(--cloud)}
+.watchb::before{content:"\25B6";font-size:10px;margin-right:7px;vertical-align:1px}
+.phead{gap:8px;flex-wrap:wrap}.phead h3{flex:1;min-width:200px}
+.fx-h.phead{display:flex;align-items:center}
+.watchbox{grid-column:1/-1;background:#101a2b;border:1px solid rgba(127,178,255,.45);border-radius:12px;padding:12px 16px;margin:8px 0 12px;animation:rise .3s var(--ease) both}
+.watchbox .wtitle{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cloud);margin-bottom:6px}
+.watchbox .wcount{color:var(--faint);margin-left:8px}
+.wsteps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:16.5px}
+.wsteps li{animation:rise .35s var(--ease) both}
+.wsteps li::marker{color:var(--cloud);font-weight:700}
+.fixslot{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fixslot .fix{width:100%}
+.wpart{margin-top:16px}
 .mini{margin:10px 0 0;padding-left:20px;font-size:15px}
 .mini li{margin:4px 0}
 .mini li::marker{color:var(--c);font-weight:700}
@@ -1519,7 +1532,9 @@ function makeSketch(o){
     msg(pts===3?'good':pts>=1?'warn':'bad','Match: <b>'+sc+'%</b>. Shapes right: '+right+' / '+o.bands.length+'. Points: '+pts+' / 3.'+(notes.length?'<br>'+notes.join('<br>'):'<br>'+o.good));
     s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='');return pts;}
   s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='none');
-  return {check,clear(){stroke=[];ink.setAttribute('points','');msg('','Draw first, then press Check.');},toggle(btn){const on=truth.style.display==='none';truth.style.display=on?'':'none';if(btn)btn.textContent=on?'Hide correct graph':'Show correct graph';if(on)s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='');},xs,ys,G,svg:s};
+  const wp=E('path',{fill:'none',stroke:C.cloud,'stroke-width':4,'stroke-linecap':'round',opacity:.95},s);wp.style.display='none';
+  function watch(x){let d='';const n=Math.max(2,Math.round(x/o.xmax*200));for(let i=0;i<=n;i++){const xx=x*i/n;d+=(i?'L':'M')+xs(xx)+','+ys(o.truth(xx));}wp.setAttribute('d',d);wp.style.display='';}
+  return {watch,unwatch(){wp.style.display='none';},labels(){s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='');},check,clear(){stroke=[];ink.setAttribute('points','');msg('','Draw first, then press Check.');},toggle(btn){const on=truth.style.display==='none';truth.style.display=on?'':'none';if(btn)btn.textContent=on?'Hide correct graph':'Show correct graph';if(on)s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='');},xs,ys,G,svg:s};
 }
 
 /* old TBR 1: incline */
@@ -1587,13 +1602,14 @@ function makeSketch(o){
   const why={BK:'K<sub>B</sub>: half the speed, K goes with v², so ¼ of A’s 4 boxes = <b>1</b>.',BU:'U<sub>g,B</sub>: still on the table, same height as A = <b>4</b>.',CK:'K<sub>C</sub>: K<sub>B</sub> plus the ¾ of U<sub>g</sub> it lost falling = 1 + 3 = <b>4</b>.',CU:'U<sub>g,C</sub>: at H/4, ¼ of 4 = <b>1</b>.'};
   $('o2Check').onclick=()=>{let ok=0;const lines=[];Object.keys(ans).forEach(k=>{if(val[k]===ans[k]){ok++;lines.push('✓ '+why[k]);}else lines.push('✗ '+why[k]+' (you have '+val[k]+')');});const m=$('o2Msg');m.className='msg '+(ok===4?'good':ok>=2?'warn':'bad');m.innerHTML='<b>'+ok+' / 4 bars right.</b>'+(ok===4?' The total drops from 8 at A to 5 at B (friction took 3), then stays 5 at C (no air resistance).':'')+'<br>'+lines.join('<br>');};
   $('o2Show').onclick=()=>{Object.assign(val,ans);drawBars();$('o2Check').click();};
+  window.__o2b={set(k,v){val[k]=v;drawBars();},reset(){Object.keys(val).forEach(k=>val[k]=0);drawBars();}};
   $('o2Reset').onclick=()=>{Object.keys(val).forEach(k=>val[k]=0);drawBars();$('o2Msg').className='msg';$('o2Msg').innerHTML='Press on a bar area and drag up or down.';};
   drawBars();
   // E vs x sketch: E0=8, Ef=5
   const sk=makeSketch({svg:'o2Sk',msg:'o2SkMsg',w:720,h:280,xmax:3,ymin:0,ymax:10,xlab:'x',ylab:'E mech',bands:[[0,1,'Interval 1: table'],[1,2,'Interval 2: rough patch','rgba(239,91,75,.1)'],[2,3,'Interval 3: in the air']],
     ylabels:[[8,'E₀'],[5,'Ef',true]],truth:x=>x<1?8:x<2?8-3*(x-1):5,want:['flat','down','flat'],flat:0.6,tol:2.5,
     good:'Flat at E₀, a straight drop on the rough patch, flat at Ef in the air. Label E₀ and Ef on the vertical axis.'});
-  $('o2SkCheck').onclick=()=>sk.check();$('o2SkClear').onclick=()=>sk.clear();$('o2SkShow').onclick=e=>sk.toggle(e.target);
+  window.__sk=window.__sk||{};window.__sk.o2=sk;$('o2SkCheck').onclick=()=>sk.check();$('o2SkClear').onclick=()=>sk.clear();$('o2SkShow').onclick=e=>sk.toggle(e.target);
   hooks['t-old2']={frame(dt){if(reduce)return;bt=(bt+dt/4)%1;let x,y;if(bt<0.6){x=60+bt/0.6*405;y=46;}else{const u=(bt-0.6)/0.4;x=465+u*200;y=46+u*u*126;}blk.setAttribute('x',x);blk.setAttribute('y',y);}};
 })();
 
@@ -1728,6 +1744,66 @@ function hintBtns(slideId){document.querySelectorAll('#'+slideId+' .hintb').forE
   $('kPlay').onclick=()=>{if(playing){playing=false;$('kPlay').textContent='Play';return;}if(t>=tmax()-0.001)t=0;playing=true;$('kPlay').textContent='Pause';if(reduce){t=tmax();playing=false;$('kPlay').textContent='Play';draw();}};
   hooks['f-kin']={enter(){draw();},leave(){playing=false;$('kPlay').textContent='Play';},frame(dt){if(!playing)return;t=Math.min(tmax(),t+dt*0.8);if(t>=tmax()){playing=false;$('kPlay').textContent='Play';}draw();}};
   draw();
+})();
+
+/* ---------------- WATCH ME + HIDDEN FIXES ---------------- */
+function addWatch(partId,steps,reset,extra){
+  const part=$(partId);if(!part)return;const head=part.querySelector('.phead');
+  const wb=document.createElement('button');wb.className='btn sm watchb';wb.textContent='Watch me';
+  const hb=head.querySelector('.hintb');if(hb)head.insertBefore(wb,hb);else head.appendChild(wb);
+  const box=document.createElement('div');box.className='watchbox';box.hidden=true;
+  box.innerHTML='<div class="wtitle">Watch me <span class="wcount"></span></div>';
+  if(extra)box.appendChild(extra);
+  const ol=document.createElement('ol');ol.className='wsteps';box.appendChild(ol);
+  const ctl=document.createElement('div');ctl.className='ctrl';ctl.innerHTML='<button class="btn pri sm wnext">Next step</button><button class="btn sm wreset">Start over</button><button class="btn sm wclose">Close</button>';box.appendChild(ctl);
+  head.insertAdjacentElement('afterend',box);
+  let i=0;const nb=ctl.querySelector('.wnext'),cnt=box.querySelector('.wcount');
+  function show(){const s=steps[i];const li=document.createElement('li');li.innerHTML=s.t;ol.appendChild(li);rtex(li);if(s.a)s.a();i++;cnt.textContent='step '+i+' of '+steps.length;nb.disabled=i>=steps.length;nb.textContent=i>=steps.length?'Done':'Next step';li.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}
+  function restart(){ol.innerHTML='';i=0;if(reset)reset();show();}
+  wb.onclick=()=>{if(box.hidden){box.hidden=false;restart();}else box.scrollIntoView({block:'nearest'});};
+  nb.onclick=()=>{if(i<steps.length)show();};
+  ctl.querySelector('.wreset').onclick=restart;
+  ctl.querySelector('.wclose').onclick=()=>{box.hidden=true;};
+}
+document.querySelectorAll('#t-old1 .fix, #t-old2 .fix').forEach(f=>{
+  const wrap=document.createElement('div');wrap.className='fixslot';f.parentNode.insertBefore(wrap,f);
+  const b=document.createElement('button');b.className='btn sm showfix';b.textContent='I tried it. Show the fix';wrap.appendChild(b);wrap.appendChild(f);f.hidden=true;
+  b.onclick=()=>{const on=f.hidden;f.hidden=!on;b.textContent=on?'Hide the fix':'I tried it. Show the fix';};});
+
+/* slide t-old2 */
+(function(){
+  const B=()=>window.__o2b,K=()=>window.__sk.o2;
+  addWatch('o2a',[
+    {t:'<b>K at B.</b> K = ½mv². The speed drops from v₀ to v₀/2. Try numbers: speed 4 gives v² = 16. Speed 2 gives v² = 4. And 4 is one fourth of 16. Think of a square: cut each side in half and you get one fourth of the area. So K at B is ¼ of A\u2019s 4 boxes = <b>1 box</b>.',a:()=>B().set('BK',1)},
+    {t:'<b>U<sub>g</sub> at B.</b> The block is still on the table, at the same height H. Same height, same U<sub>g</sub>: <b>4 boxes</b>.',a:()=>B().set('BU',4)},
+    {t:'<b>Total at B</b> = 1 + 4 = 5 boxes. At A it was 4 + 4 = 8. The rough patch turned 3 boxes into heat. That is friction stealing.'},
+    {t:'<b>U<sub>g</sub> at C.</b> Height H/4 is one fourth of H. U<sub>g</sub> goes with height, so ¼ of 4 boxes = <b>1 box</b>.',a:()=>B().set('CU',1)},
+    {t:'<b>K at C.</b> In the air nothing steals energy (no air resistance), so the total stays 5. 5 − 1 = <b>4 boxes</b> of K.',a:()=>B().set('CK',4)},
+    {t:'<b>Check.</b> B total = 5, C total = 5. Same total, because nothing took energy after the edge.',a:()=>$('o2Check').click()}],
+    ()=>$('o2Reset').click());
+  addWatch('o2bi',[
+    {t:'<b>Pick a principle.</b> Work-energy: the energy at the start, minus what friction takes, equals the energy at the end.<br>\\(K_A - W_{friction} = K_B\\)'},
+    {t:'<b>Fill in each piece.</b> K at A is \\(\\tfrac12 m v_0^2\\). Friction force is \\(\\mu_k m g\\), pushing over the distance L, so it takes \\(\\mu_k m g L\\). At B the speed is \\(v_0/2\\).<br>\\(\\tfrac12 m v_0^2 - \\mu_k m g L = \\tfrac12 m\\left(\\tfrac{v_0}{2}\\right)^2\\)'},
+    {t:'<b>Tidy up.</b> \\((v_0/2)^2 = v_0^2/4\\). Every term has an m, so cross it out.<br>\\(\\tfrac12 v_0^2 - \\mu_k g L = \\tfrac18 v_0^2\\)'},
+    {t:'<b>Get L alone.</b> Move the friction term to one side: \\(\\mu_k g L = \\tfrac12 v_0^2 - \\tfrac18 v_0^2 = \\tfrac38 v_0^2\\)'},
+    {t:'<b>Divide by \\(\\mu_k g\\).</b> \\(\\boxed{L = \\dfrac{3v_0^2}{8\\mu_k g}}\\)'}]);
+  addWatch('o2bii',[
+    {t:'<b>Pick two moments.</b> B (leaving the edge) and C (at height H/4). In the air nothing steals energy, so energy is conserved:<br>\\(K_B + U_B = K_C + U_C\\)'},
+    {t:'<b>Fill in.</b> At B: speed \\(v_0/2\\), height H. At C: speed v, height H/4.<br>\\(\\tfrac12 m\\left(\\tfrac{v_0}{2}\\right)^2 + mgH = \\tfrac12 m v^2 + mg\\tfrac{H}{4}\\)'},
+    {t:'<b>Cross out m and move the heights.</b> The block dropped from H to H/4, which is \\(\\tfrac34 H\\).<br>\\(\\tfrac12 v^2 = \\tfrac{v_0^2}{8} + \\tfrac34 gH\\)'},
+    {t:'<b>Times 2.</b> \\(v^2 = \\tfrac{v_0^2}{4} + \\tfrac32 gH\\)'},
+    {t:'<b>Square root.</b> \\(\\boxed{v = \\sqrt{\\tfrac{v_0^2}{4} + \\tfrac{3gH}{2}}}\\)'}]);
+  addWatch('o2c',[
+    {t:'<b>Interval 1, the table.</b> No friction and no change in height. Nothing steals energy, so the total is <b>flat at E₀</b>.',a:()=>K().watch(1)},
+    {t:'<b>Interval 2, the rough patch.</b> The friction force is the same at every spot, so the energy drops the same amount for every meter. That makes a <b>straight line down</b>.',a:()=>K().watch(2)},
+    {t:'<b>Interval 3, in the air.</b> No air resistance. Energy only moves from U<sub>g</sub> to K, and the total stays the same: <b>flat at E<sub>f</sub></b>.',a:()=>K().watch(3)},
+    {t:'<b>Label.</b> Write E₀ and E<sub>f</sub> on the vertical axis. Draw ONE line: the total K + U<sub>g</sub>, not K and U<sub>g</sub> separately.',a:()=>K().labels()}],
+    ()=>K().unwatch());
+  addWatch('o2d',[
+    {t:'<b>Check one box: Greater than.</b>'},
+    {t:'<b>Physics reason.</b> With no rough patch, nothing turns the block\u2019s energy into heat. It keeps all of E₀.'},
+    {t:'<b>Point at the graph.</b> In part (c), the interval 2 piece would be <b>flat</b> instead of sloping down.'},
+    {t:'<b>Finish.</b> More energy left at the floor means more K, so more speed. Greater than.'}]);
 })();
 
 /* ---------------- KaTeX + start ---------------- */
