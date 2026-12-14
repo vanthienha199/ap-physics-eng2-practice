@@ -380,16 +380,16 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
   <div class="ctrl"><button class="btn pri sm" id="o1Play">Play</button><input type="range" id="o1T" min="0" max="1" step="0.001" value="0" aria-label="time"><output id="o1To">going up</output></div>
   <div class="msg" id="o1Msg"></div>
   <div class="fixes">
-    <div class="fixrow"><div class="fx-h">(a) FBD while sliding up · 3 pts</div>
+    <div class="fixrow wpart" id="o1a"><div class="fx-h phead"><h3>(a) FBD while sliding up · 3 pts</h3></div>
       <div class="old"><span class="tag">Old answer</span>Drew an extra "push" force up the incline.<br><span class="small">Nothing pushes it after the launch. The push ended at t = 0. Motion up the incline does not need a force up the incline.</span></div>
       <div class="fix"><span class="tag">Fix</span>Three forces: <b>F<sub>g</sub></b> (Earth on block) straight down, <b>F<sub>N</sub></b> (incline on block) perpendicular to the surface, <b>f<sub>k</sub></b> (incline on block) <b>down</b> the incline, because it slides up.</div></div>
-    <div class="fixrow"><div class="fx-h">(b) Derive a<sub>up</sub> · 4 pts</div>
+    <div class="fixrow wpart" id="o1b"><div class="fx-h phead"><h3>(b) Derive a<sub>up</sub> · 4 pts</h3></div>
       <div class="old"><span class="tag">Old answer</span>Wrote "ma = v<sub>0</sub> − ...": put a velocity into a force equation.<br><span class="small">v<sub>0</sub> is a speed, not a force. It cannot go in \(\Sigma F\).</span></div>
       <div class="fix"><span class="tag">Fix</span>\(\Sigma F = ma\) along the incline: \(mg\sin\theta + \mu_k F_N = m a_{up}\), with \(F_N = mg\cos\theta\).<br>\(\boxed{a_{up} = g(\sin\theta + \mu_k\cos\theta)}\). m cancels; v<sub>0</sub> is not needed.</div></div>
-    <div class="fixrow"><div class="fx-h">(c) Sketch v vs t · 3 pts</div>
+    <div class="fixrow wpart" id="o1c"><div class="fx-h phead"><h3>(c) Sketch v vs t · 3 pts</h3></div>
       <div class="old"><span class="tag">Old answer</span>One straight line with the <b>same slope</b> before and after t<sub>1</sub>.</div>
       <div class="fix"><span class="tag">Fix</span>Start at +v<sub>0</sub>. Straight line down (steep) to 0 at t<sub>1</sub>. Then keep going below zero with a <b>gentler</b> slope until t<sub>2</sub>. At t<sub>2</sub> the speed is <b>less</b> than v<sub>0</sub>. (Play the graph above.)</div></div>
-    <div class="fixrow"><div class="fx-h">(d) Sliding down: is |a| greater, less, or equal to sliding up? · 2 pts</div>
+    <div class="fixrow wpart" id="o1d"><div class="fx-h phead"><h3>(d) Sliding down: is |a| greater, less, or equal to sliding up? · 2 pts</h3></div>
       <div class="old"><span class="tag">Old answer</span>Checked "Equal to".</div>
       <div class="fix"><span class="tag">Fix</span><b>Less than.</b> Going up, friction and gravity's pull along the incline both point down the incline, so they add. Going down, friction flips to point <b>up</b> the incline and cancels part of gravity's pull: \(a_{down} = g(\sin\theta - \mu_k\cos\theta)\). On the graph, the line after t<sub>1</sub> is <b>less steep</b>.</div></div>
   </div>
@@ -1367,6 +1367,7 @@ function buildFBD(P,opt){
   $(P+'Check').onclick=check;
   if(opt.hook)hooks[opt.hook]={enter(){render();}};
   render();
+  return {place(k,ang){placed[k]=ang;sel=null;scene();},clear(){placed={};sel=null;render();}};
 }
 buildFBD('fbd',{hook:'s-fbd'});
 
@@ -1572,6 +1573,7 @@ function makeSketch(o){
     const m=$('o1Msg');if(atTop){m.className='msg warn';$('o1To').textContent='t₁: stopped';m.innerHTML='<b>t₁:</b> stopped for an instant. Static friction is small enough that it does not stick, so it starts sliding back down.';}
     else if(up){m.className='msg';$('o1To').textContent='going up';m.innerHTML='<b>Going up:</b> friction f<sub>k</sub> points <b>down</b> the incline, the same way as gravity’s pull along the incline. They <b>add</b>: big acceleration, steep v-t line.';}
     else{m.className='msg good';$('o1To').textContent=t>=t2-0.01?'t₂: back at start':'going down';m.innerHTML='<b>Going down:</b> friction <b>flips</b> and points <b>up</b> the incline. It fights gravity’s pull: smaller acceleration, <b>gentler</b> v-t line.'+(t>=t2-0.01?' Back at the start with |v| less than v₀: friction took energy both ways.':'');}}
+  window.__o1={setT(tt){t=tt;playing=false;$('o1Play').textContent='Play';draw();},t1,t2};
   $('o1T').addEventListener('input',e=>{t=+e.target.value*t2;playing=false;$('o1Play').textContent='Play';draw();});
   $('o1Play').onclick=()=>{if(playing){playing=false;$('o1Play').textContent='Play';return;}if(t>=t2-0.001)t=0;playing=true;$('o1Play').textContent='Pause';if(reduce){t=t2;playing=false;$('o1Play').textContent='Play';draw();}};
   hooks['t-old1']={enter(){draw();},leave(){playing=false;$('o1Play').textContent='Play';},frame(dt){if(!playing)return;t=Math.min(t2,t+dt*t2/5);if(Math.abs(t-t1)<0.02&&!this.paused){this.paused=true;}if(t>=t2){playing=false;$('o1Play').textContent='Play';}draw();}};
@@ -1643,7 +1645,7 @@ function hintBtns(slideId){document.querySelectorAll('#'+slideId+' .hintb').forE
   $('nsT').addEventListener('input',e=>{t=+e.target.value;playing=false;$('nsPlay').textContent='Play';draw();});
   $('nsPlay').onclick=()=>{if(playing){playing=false;$('nsPlay').textContent='Play';return;}if(t>=2.99)t=0;playing=true;$('nsPlay').textContent='Pause';if(reduce){t=3;playing=false;$('nsPlay').textContent='Play';draw();}};
   // (a)
-  buildFBD('nf',{auto:true,SC:[{name:'Pulled up the incline',story:'The rope pulls the block <b>up</b> the rough incline at constant speed. Draw every force on the block.',inc:30,rest:false,obj:'block',need:{g:270,n:120,t:30,f:210},by:{g:'Earth',n:'incline',t:'rope',f:'incline',a:'hand'},
+  window.__nf=buildFBD('nf',{auto:true,SC:[{name:'Pulled up the incline',story:'The rope pulls the block <b>up</b> the rough incline at constant speed. Draw every force on the block.',inc:30,rest:false,obj:'block',need:{g:270,n:120,t:30,f:210},by:{g:'Earth',n:'incline',t:'rope',f:'incline',a:'hand'},
     extra:{a:'Nothing else pushes it. The rope’s pull is tension.'},dir:{f:'It slides UP the incline, so kinetic friction points DOWN the incline.',t:'The rope is parallel to the incline and pulls up along it.',n:'F_N is perpendicular to the incline surface, not straight up.'}}],
     onResult:r=>{M.earn('a',r.ok?3:Math.max(0,Math.min(2,r.good-1-r.extra)));}});
   // (b)
@@ -1658,7 +1660,7 @@ function hintBtns(slideId){document.querySelectorAll('#'+slideId+' .hintb').forE
   var sk=makeSketch({svg:'nsSk',msg:'nsSkMsg',w:720,h:280,xmax:3,ymin:0,ymax:4,xlab:'t',ylab:'v',bands:[[0,1,'rope pulls'],[1,2,'after the cut','rgba(239,91,75,.08)'],[2,3,'stopped']],ylabels:[[3,'v₀']],truth:x=>x<1?3:x<2?3-3*(x-1):0,want:['flat','down','flat'],flat:0.35,tol:1.2,good:'Flat at v₀, a straight line down to 0 at t₂, then flat at 0.'});
   T(sk.svg,sk.xs(1),sk.G.b+34,'t₁',{fill:C.ink,'font-size':14,'text-anchor':'middle'});T(sk.svg,sk.xs(2),sk.G.b+34,'t₂',{fill:C.ink,'font-size':14,'text-anchor':'middle'});
   var cur2=E('line',{y1:sk.G.t,y2:sk.G.b,stroke:C.ink,'stroke-dasharray':'3 3',opacity:.5},sk.svg);
-  $('nsSkCheck').onclick=()=>M.earn('c',sk.check());$('nsSkClear').onclick=()=>sk.clear();$('nsSkShow').onclick=e=>sk.toggle(e.target);
+  window.__sk=window.__sk||{};window.__sk.ns=sk;$('nsSkCheck').onclick=()=>M.earn('c',sk.check());$('nsSkClear').onclick=()=>sk.clear();$('nsSkShow').onclick=e=>sk.toggle(e.target);
   // (d)
   boxRow('nd1','ndm1','g',{g:'Yes, greater. Now only \\(mg\\sin\\theta\\) slows it, so the deceleration is smaller and it takes longer to stop.',l:'Less would need a bigger deceleration. Removing friction removes a force that was slowing it.',e:'Equal would need the same net force. Without friction the net force after the cut is smaller.'},ok=>{if(ok)M.earn('d1',1);rtex($('ndm1'));});
   rubric('ndText','ndRub',[x=>/(friction|f_?k|μ|mu)/i.test(x)&&/(less|smaller|lower|only|no |without|weaker|decreas)/i.test(x),x=>/(slope|steep|gentl|flatter|less steep|graph|line)/i.test(x)],n=>{if(n===2)M.earn('d2',1);});
@@ -1694,13 +1696,13 @@ function hintBtns(slideId){document.querySelectorAll('#'+slideId+' .hintb').forE
   s.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-key]');if(!h)return;drag=h.dataset.key;s.setPointerCapture(e.pointerId);setF(e);e.preventDefault();});s.addEventListener('pointermove',e=>{if(drag)setF(e);});s.addEventListener('pointerup',()=>{drag=null;});s.addEventListener('pointercancel',()=>{drag=null;});
   const why={BK:'K<sub>B</sub> = all of U<sub>g,A</sub> = 4 (frictionless ramp)',BU:'U<sub>g,B</sub> = 0 (at floor level)',BS:'U<sub>s,B</sub> = 0 (spring not touched yet)',CK:'K<sub>C</sub> = 0 (stopped at max compression)',CU:'U<sub>g,C</sub> = 0 (floor level)',CS:'U<sub>s,C</sub> = 4 − 1 = 3 (friction took μ<sub>k</sub>mgd = ¼ of mgH)'};
   $('npBCheck').onclick=()=>{let ok=0;const lines=[];Object.keys(ans).forEach(k=>{const r=val[k]===ans[k];if(r)ok++;lines.push((r?'✓ ':'✗ ')+why[k]);});const pts=ok===6?3:ok>=4?2:ok>=2?1:0;M.earn('a',pts);const m=$('npBMsg');m.className='msg '+(pts===3?'good':pts?'warn':'bad');m.innerHTML='<b>'+ok+' / 6 bars right. Points: '+pts+' / 3.</b><br>'+lines.join('<br>');};
-  $('npBReset').onclick=()=>{Object.keys(val).forEach(k=>val[k]=0);drawB();};drawB();
+  window.__npb={set(k,v){val[k]=v;drawB();}};$('npBReset').onclick=()=>{Object.keys(val).forEach(k=>val[k]=0);drawB();};drawB();
   // (b)
   choiceRow('pb1','pbm1',[['mgH - \\mu_k mgd = \\tfrac12 k x_{max}^2',true,'Yes: energy at A, minus the work friction does, equals energy at C.'],['mgH = \\tfrac12 k x_{max}^2',false,'You left out friction. The rough floor turns \\(\\mu_k mgd\\) into thermal energy.'],['mgH + \\mu_k mgd = \\tfrac12 k x_{max}^2',false,'Friction takes energy away, so subtract it.'],['k x_{max} = \\mu_k mg',false,'That balances forces at one moment. The question is about the whole trip: use energy.']],ok=>{if(ok)M.earn('b1',2);});
   choiceRow('pb2','pbm2',[['x_{max} = \\sqrt{\\dfrac{2mg(H - \\mu_k d)}{k}}',true,'Correct: \\(\\tfrac12 k x^2 = mg(H - \\mu_k d)\\), multiply by 2/k, take the square root.'],['x_{max} = \\sqrt{\\dfrac{2mgH}{k}}',false,'That is the answer with no friction.'],['x_{max} = \\dfrac{mg(H - \\mu_k d)}{k}',false,'The spring energy is \\(\\tfrac12 kx^2\\): you need the 2 and a square root.'],['x_{max} = \\sqrt{\\dfrac{2mg(H + \\mu_k d)}{k}}',false,'The friction term has the wrong sign.']],ok=>{if(ok)M.earn('b2',2);});
   // (c)
   const sk=makeSketch({svg:'npSk',msg:'npSkMsg',w:720,h:280,xmax:3,ymin:0,ymax:10,xlab:'x',ylab:'E mech',bands:[[0,1,'ramp'],[1,2,'rough floor','rgba(239,91,75,.1)'],[2,3,'spring']],ylabels:[[8,'E₀'],[6,'Ef',true]],truth:x=>x<1?8:x<2?8-2*(x-1):6,want:['flat','down','flat'],flat:0.6,tol:2.2,good:'Flat on the ramp, a straight drop on the rough floor, flat in the spring region. Label E₀ and Ef.'});
-  $('npSkCheck').onclick=()=>M.earn('c',sk.check());$('npSkClear').onclick=()=>sk.clear();$('npSkShow').onclick=e=>sk.toggle(e.target);
+  window.__sk=window.__sk||{};window.__sk.np=sk;$('npSkCheck').onclick=()=>M.earn('c',sk.check());$('npSkClear').onclick=()=>sk.clear();$('npSkShow').onclick=e=>sk.toggle(e.target);
   // (d)
   boxRow('pd1','pdm1','l',{l:'Yes, less. Twice the friction work leaves less energy for the spring.',g:'A longer rough floor removes MORE energy, so less is left for the spring.',e:'Equal would need the same energy lost. Friction work μ<sub>k</sub>mgd doubles.'},ok=>{if(ok)M.earn('d1',1);});
   rubric('pdText','pdRub',[x=>/(twice|double|2 ?times|two times|more)/i.test(x)&&/(friction|thermal|work|energy|lost|loses|remov)/i.test(x),x=>/(interval ?2|drop|graph|slope|steep|E_?f|lower|longer)/i.test(x)],n=>{if(n===2)M.earn('d2',1);});
@@ -1804,6 +1806,99 @@ document.querySelectorAll('#t-old1 .fix, #t-old2 .fix').forEach(f=>{
     {t:'<b>Physics reason.</b> With no rough patch, nothing turns the block\u2019s energy into heat. It keeps all of E₀.'},
     {t:'<b>Point at the graph.</b> In part (c), the interval 2 piece would be <b>flat</b> instead of sloping down.'},
     {t:'<b>Finish.</b> More energy left at the floor means more K, so more speed. Greater than.'}]);
+})();
+
+/* watch me: slide t-old1 */
+(function(){
+  const O=()=>window.__o1;
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 360 220');svg.style.cssText='width:100%;max-width:380px;display:block;margin:4px 0 8px';
+  const th=Math.PI/6,cs=Math.cos(th),sn=Math.sin(th),cx=180,cy=110;
+  function base(){while(svg.firstChild)svg.removeChild(svg.firstChild);E('line',{x1:cx-150*cs,y1:cy+18+150*sn,x2:cx+150*cs,y2:cy+18-150*sn,stroke:C.faint,'stroke-width':2},svg);T(svg,cx-130*cs+30,cy+18+130*sn-4,'incline',{fill:C.faint,'font-size':11});E('circle',{cx:cx,cy:cy,r:6,fill:C.ink},svg);}
+  function arrow(dx,dy,col,lab,lx,ly){const a=mkArrow(svg,col,3.5);a.set(cx,cy,cx+dx,cy+dy);T(svg,cx+dx+lx,cy+dy+ly,lab,{fill:col,'font-size':13,'font-weight':600});}
+  addWatch('o1a',[
+    {t:'<b>Draw a dot.</b> The dot is the block. Every arrow will start on the dot.',a:base},
+    {t:'<b>Earth pulls down.</b> Gravity, F<sub>g</sub>, points straight down.',a:()=>arrow(0,80,C.cloud,'Fg, Earth on block',6,4)},
+    {t:'<b>The incline pushes back.</b> A surface pushes straight out of itself, so F<sub>N</sub> is perpendicular to the incline (tilted, not straight up).',a:()=>arrow(-70*sn,-70*cs,C.live,'FN, incline on block',-60,-8)},
+    {t:'<b>Friction.</b> The block slides UP the incline, so friction rubs the other way: f<sub>k</sub> points DOWN the incline.',a:()=>arrow(-60*cs,60*sn,C.catch,'fk, incline on block',-110,22)},
+    {t:'<b>Anything pushing it up the incline?</b> No. The launch push ended at t = 0. Moving up does not need a force up. Three forces, done.'}],
+    base,svg);
+  addWatch('o1b',[
+    {t:'<b>Principle.</b> Newton’s second law along the incline: \\(\\Sigma F = ma\\). Only forces go in \\(\\Sigma F\\), never a speed like \\(v_0\\).'},
+    {t:'<b>Which forces point along the incline?</b> Gravity’s part, \\(mg\\sin\\theta\\), down the incline. Friction, \\(\\mu_k F_N\\), also down the incline because it slides up.'},
+    {t:'<b>Normal force.</b> Across the incline nothing moves, so \\(F_N = mg\\cos\\theta\\). Friction is \\(\\mu_k mg\\cos\\theta\\).'},
+    {t:'<b>Add them.</b> \\(m a_{up} = mg\\sin\\theta + \\mu_k mg\\cos\\theta\\)'},
+    {t:'<b>Cross out m.</b> \\(\\boxed{a_{up} = g(\\sin\\theta + \\mu_k\\cos\\theta)}\\)'}]);
+  const gsv=document.createElementNS(NS,'svg');gsv.setAttribute('viewBox','0 0 420 200');gsv.style.cssText='width:100%;max-width:440px;display:block;margin:4px 0 8px';
+  const G1={l:40,r:400,t:16,b:184},gz=100;let segs=[];
+  function gx(t){return G1.l+t/O().t2*(G1.r-G1.l-20);}function gy(v){return gz-v*18;}
+  function gbase(){while(gsv.firstChild)gsv.removeChild(gsv.firstChild);E('line',{x1:G1.l,y1:gz,x2:G1.r,y2:gz,stroke:C.mute,'stroke-width':1.5},gsv);E('line',{x1:G1.l,y1:G1.t,x2:G1.l,y2:G1.b,stroke:C.mute,'stroke-width':1.5},gsv);T(gsv,G1.l+6,G1.t+10,'v',{fill:C.ink,'font-size':13});T(gsv,G1.r-4,gz-6,'t',{fill:C.ink,'font-size':13,'text-anchor':'end'});E('line',{x1:G1.l,y1:gy(-4),x2:G1.r,y2:gy(-4),stroke:C.grid,'stroke-dasharray':'3 4'},gsv);T(gsv,G1.l-6,gy(-4)+4,'−v₀',{fill:C.faint,'font-size':11,'text-anchor':'end'});}
+  function seg(t0,v0,t1,v1){E('line',{x1:gx(t0),y1:gy(v0),x2:gx(t1),y2:gy(v1),stroke:C.cloud,'stroke-width':3.5,'stroke-linecap':'round'},gsv);}
+  const vb=()=>-(10*(0.5-0.2*Math.cos(Math.PI/6)))*(O().t2-O().t1),vm=()=>vb()/2;
+  addWatch('o1c',[
+    {t:'<b>Start at +v₀.</b> Up the incline is positive, and it starts with speed v₀.',a:()=>{gbase();E('circle',{cx:gx(0),cy:gy(4),r:5,fill:C.cloud},gsv);T(gsv,G1.l-6,gy(4)+4,'v₀',{fill:C.ink,'font-size':13,'text-anchor':'end'});O().setT(0);}},
+    {t:'<b>Going up.</b> Gravity’s part and friction both slow it the same amount every second, so the line goes straight down to v = 0. That moment is t₁.',a:()=>{seg(0,4,O().t1,0);T(gsv,gx(O().t1),gz+16,'t₁',{fill:C.ink,'font-size':13,'text-anchor':'middle'});O().setT(O().t1);}},
+    {t:'<b>After t₁.</b> It slides down, so v is negative. Friction now points up the incline and slows the speeding-up, so the line keeps going down but <b>gentler</b>.',a:()=>{seg(O().t1,0,(O().t1+O().t2)/2,vm());O().setT((O().t1+O().t2)/2);}},
+    {t:'<b>At t₂</b> it is back at the start, slower than v₀: the line ends above −v₀. Label t₁ and t₂ on the time axis.',a:()=>{seg((O().t1+O().t2)/2,vm(),O().t2,vb());T(gsv,gx(O().t2),gz-8,'t₂',{fill:C.ink,'font-size':13,'text-anchor':'middle'});O().setT(O().t2);}}],
+    ()=>{gbase();O().setT(0);},gsv);
+  addWatch('o1d',[
+    {t:'<b>Check one box: Less than.</b>'},
+    {t:'<b>Going up:</b> gravity’s part and friction both point down the incline. They add, so the acceleration is big.'},
+    {t:'<b>Going down:</b> friction flips and points up the incline. It cancels part of gravity’s part. Smaller net force, smaller acceleration: \\(g(\\sin\\theta - \\mu_k\\cos\\theta)\\).'},
+    {t:'<b>Point at the graph:</b> in part (c), the line after t₁ is <b>less steep</b> than before t₁.'}]);
+})();
+
+/* watch me: slides s-solve and t-prac */
+(function(){
+  const ids=['nsA','nsB','nsC','nsD'];document.querySelectorAll('#s-solve .part').forEach((p,i)=>{p.id=ids[i];});
+  const pid=['npA','npB','npC','npD'];document.querySelectorAll('#t-prac .part').forEach((p,i)=>{p.id=pid[i];});
+  const F=()=>window.__nf,S=()=>window.__sk.ns,P=()=>window.__sk.np,NB=()=>window.__npb;
+  addWatch('nsA',[
+    {t:'<b>The dot is the block.</b> Every arrow starts on the dot.',a:()=>F().clear()},
+    {t:'<b>Earth pulls down:</b> F<sub>g</sub>, straight down.',a:()=>F().place('g',270)},
+    {t:'<b>The incline pushes out of its surface:</b> F<sub>N</sub>, perpendicular to the incline.',a:()=>F().place('n',120)},
+    {t:'<b>The rope pulls along the rope:</b> F<sub>T</sub>, up the incline.',a:()=>F().place('t',30)},
+    {t:'<b>It slides up, so friction points down the incline:</b> f<sub>k</sub>.',a:()=>F().place('f',210)},
+    {t:'<b>Four forces.</b> No "motion force". Now clear it and draw it yourself for the points.'}],
+    ()=>F().clear());
+  addWatch('nsB',[
+    {t:'<b>Constant speed means a = 0.</b> Start from \\(\\Sigma F = ma\\) along the incline, with a = 0.'},
+    {t:'<b>Up the incline:</b> \\(F_T\\). <b>Down the incline:</b> \\(mg\\sin\\theta\\) and friction \\(\\mu_k F_N\\).'},
+    {t:'<b>Normal force:</b> \\(F_N = mg\\cos\\theta\\), so friction is \\(\\mu_k mg\\cos\\theta\\).'},
+    {t:'<b>Write it:</b> \\(F_T - mg\\sin\\theta - \\mu_k mg\\cos\\theta = 0\\)'},
+    {t:'<b>Solve:</b> \\(\\boxed{F_T = mg(\\sin\\theta + \\mu_k\\cos\\theta)}\\)'}]);
+  addWatch('nsC',[
+    {t:'<b>Before t₁:</b> the rope keeps the speed constant, so the line is <b>flat at v₀</b>.',a:()=>S().watch(1)},
+    {t:'<b>From t₁ to t₂:</b> the rope is cut. Gravity’s part and friction slow it by the same amount every second, so a <b>straight line down</b> to 0.',a:()=>S().watch(2)},
+    {t:'<b>After t₂:</b> static friction holds it. v stays 0: <b>flat on the axis</b>.',a:()=>S().watch(3)},
+    {t:'<b>Label</b> v₀ on the v axis and t₁, t₂ on the t axis.'}],
+    ()=>S().unwatch());
+  addWatch('nsD',[
+    {t:'<b>Check one box: Greater than.</b>'},
+    {t:'<b>Physics reason:</b> without friction, only \\(mg\\sin\\theta\\) slows it after the cut. Smaller net force, smaller deceleration.'},
+    {t:'<b>Point at the graph:</b> the line after t₁ would be <b>less steep</b>, so it takes longer to reach v = 0.'}]);
+  addWatch('npA',[
+    {t:'<b>A:</b> at rest at height H. All the energy is U<sub>g</sub>: 4 boxes. K = 0 and U<sub>s</sub> = 0.',a:()=>{['BK','BU','BS','CK','CU','CS'].forEach(k=>NB().set(k,0));}},
+    {t:'<b>B:</b> at the bottom of a frictionless ramp. All 4 boxes of U<sub>g</sub> became K. K = 4, U<sub>g</sub> = 0, U<sub>s</sub> = 0.',a:()=>NB().set('BK',4)},
+    {t:'<b>The rough floor</b> takes \\(\\mu_k m g d\\). We are told \\(\\mu_k d = H/4\\), so it takes \\(\\tfrac14 mgH\\): 1 box.'},
+    {t:'<b>C:</b> the block has stopped and the spring is squeezed. K = 0, U<sub>g</sub> = 0. What is left, 4 − 1 = 3 boxes, is U<sub>s</sub>.',a:()=>NB().set('CS',3)},
+    {t:'<b>Check.</b> Press "Check my bars".',a:()=>$('npBCheck').click()}],
+    ()=>{['BK','BU','BS','CK','CU','CS'].forEach(k=>NB().set(k,0));});
+  addWatch('npB',[
+    {t:'<b>Principle:</b> energy from A to C. Start energy minus the friction work = end energy.'},
+    {t:'<b>Pieces:</b> start \\(mgH\\). Friction work \\(\\mu_k mgd\\). End \\(\\tfrac12 k x_{max}^2\\).'},
+    {t:'<b>Write it:</b> \\(mgH - \\mu_k mgd = \\tfrac12 k x_{max}^2\\)'},
+    {t:'<b>Times 2, divide by k:</b> \\(x_{max}^2 = \\dfrac{2mg(H - \\mu_k d)}{k}\\)'},
+    {t:'<b>Square root:</b> \\(\\boxed{x_{max} = \\sqrt{\\dfrac{2mg(H - \\mu_k d)}{k}}}\\)'}]);
+  addWatch('npC',[
+    {t:'<b>Ramp:</b> frictionless. U<sub>g</sub> turns into K, the total stays: <b>flat at E₀</b>.',a:()=>P().watch(1)},
+    {t:'<b>Rough floor:</b> the friction force is constant, so the energy drops evenly with distance: <b>straight line down</b>.',a:()=>P().watch(2)},
+    {t:'<b>Spring region:</b> frictionless, and the spring is inside the system. K turns into U<sub>s</sub>, the total stays: <b>flat at E<sub>f</sub></b>.',a:()=>P().watch(3)},
+    {t:'<b>Label</b> E₀ and E<sub>f</sub> on the vertical axis.',a:()=>P().labels()}],
+    ()=>P().unwatch());
+  addWatch('npD',[
+    {t:'<b>Check one box: Less than.</b>'},
+    {t:'<b>Energy reason:</b> friction work is \\(\\mu_k mgd\\). Twice the length means twice the energy turned into heat, so less is left for the spring.'},
+    {t:'<b>Point at the graph:</b> the drop in the rough-floor interval is twice as big, so E<sub>f</sub> is lower, and \\(\\tfrac12 kx_{max}^2\\) is smaller.'}]);
 })();
 
 /* ---------------- KaTeX + start ---------------- */
