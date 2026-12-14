@@ -204,7 +204,7 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
       <h1>Earn <em>every</em> point.</h1>
       <p class="small" style="font-size:17px;color:var(--ink)">An FRQ is not graded like a quiz with one right number. The grader holds a <b>checklist</b>. Each box is one point. Your job is to make every box easy to tick.</p>
       <p class="small">Use <b>Next</b> or the arrow keys. Every animation here is telling you something, so watch what moves.</p>
-      <button class="btn pri solvego" id="solveGo">Solve together: a full 12-point FRQ</button>
+      <button class="btn solvego" id="teachGo" style="margin-right:8px">Your teacher's TBR format</button><button class="btn pri solvego" id="solveGo">Solve together: a full 12-point FRQ</button>
     </div>
   </div>
   <div class="grid3" style="margin-top:16px">
@@ -214,6 +214,30 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
   </div>
 </div></section>
 
+
+
+<!-- TEACHER FORMAT -->
+<section class="slide" data-title="Your teacher's FRQ: the 4 parts" id="t-format"><div class="wrap">
+  <span class="kicker">Your teacher's TBR format · 12 points</span>
+  <h2>Every TBR test has the same 4 parts.</h2>
+  <p class="lead">Everything is in <b>letters</b> (m, θ, μ<sub>k</sub>, v<sub>0</sub>, H, L, g). No numbers. Your answers are drawings, formulas and sentences.</p>
+  <div class="ptbar" id="tfBar">
+    <div style="background:var(--cloud)" data-w="25">(a) 3</div>
+    <div style="background:var(--live)" data-w="33.3">(b) 4</div>
+    <div style="background:var(--lamp)" data-w="25">(c) 3</div>
+    <div style="background:var(--violet)" data-w="16.7">(d) 2</div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="tcard" style="--c:var(--cloud)"><span class="pts">3</span><h3>(a) Draw</h3><p>A free-body diagram on a dot, <b>or</b> energy bar charts at instants A, B, C.</p>
+      <ol class="mini"><li>FBD: list what <b>touches</b> it, plus gravity. Nothing else.</li><li>Arrows <b>start on the dot</b> and point away. Label them: F<sub>g</sub>, F<sub>N</sub>, f<sub>k</sub>.</li><li>Bars: K goes with v² (half speed = ¼ K). U<sub>g</sub> goes with height. The total only drops if friction acts.</li></ol></div>
+    <div class="tcard" style="--c:var(--live)"><span class="pts">4</span><h3>(b) Derive</h3><p>"Must begin with a fundamental principle or an equation from the reference sheet."</p>
+      <ol class="mini"><li>Start with \(\Sigma F = ma\) (forces) <b>or</b> energy: \(K_i + U_i - f d = K_f + U_f\).</li><li>Plug in each force or energy in letters: \(mg\sin\theta\), \(\mu_k mg\cos\theta\), \(\tfrac12 mv^2\), \(mgh\).</li><li>Solve for the asked letter. Only the given letters. Never put a velocity into \(\Sigma F\).</li></ol></div>
+    <div class="tcard" style="--c:var(--lamp)"><span class="pts">3</span><h3>(c) Sketch a graph</h3><p>Qualitative: the <b>shape</b> matters, not numbers.</p>
+      <ol class="mini"><li>Split time (or distance) into pieces: before t<sub>1</sub>, after t<sub>1</sub>; intervals 1, 2, 3.</li><li>Each piece: flat, straight up, straight down? Steeper or gentler than the last?</li><li>Label t<sub>1</sub>, t<sub>2</sub> (or E<sub>0</sub>, E<sub>f</sub>) on the axes. Start at the right value (v<sub>0</sub>, E<sub>0</sub>).</li></ol></div>
+    <div class="tcard" style="--c:var(--violet)"><span class="pts">2</span><h3>(d) Indicate and justify</h3><p>Check one box: greater than / less than / equal to.</p>
+      <ol class="mini"><li>Check <b>one</b> box.</li><li>Physics reason: name the forces or the energy idea.</li><li>Point at your graph in (c): "the slope after t<sub>1</sub> is less steep", "interval 2 would be flat".</li></ol></div>
+  </div>
+</div></section>
 
 <!-- FUNDAMENTALS 1 -->
 <section class="slide" data-title="Fundamentals 1: position, velocity, acceleration" id="f-motion"><div class="wrap">
@@ -315,6 +339,73 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
     <div class="opts"><button data-fb="Yes. p = m × v: ball 1 × 10 = 10 kg·m/s, bowling ball 5 × 1 = 5 kg·m/s.">The 1 kg ball</button><button data-fb="Heavier is not enough: multiply. Ball 1 × 10 = 10, bowling ball 5 × 1 = 5 kg·m/s.">The bowling ball</button><button data-fb="Multiply mass × velocity for each: 10 vs 5 kg·m/s. Not equal.">They are equal</button></div>
     <div class="cfb"></div>
   </div>
+</div></section>
+
+
+<!-- OLD TBR 1 FIXED -->
+<section class="slide" data-title="Your old TBR #1, fixed: block up a rough incline" id="t-old1"><div class="wrap">
+  <span class="kicker t2">Your old TBR #1, fixed · 12 points</span>
+  <h2>Up a rough incline, then back down.</h2>
+  <div class="story"><b>The situation, in plain words</b> A block of mass m is launched <b>up</b> a rough incline (angle θ, friction μ<sub>k</sub>) with speed v<sub>0</sub> at t = 0. It stops for an instant at t<sub>1</sub>, slides back down, and passes its starting point at t<sub>2</sub>. Up the incline is positive.</div>
+  <div class="split">
+    <div class="svgbox"><div class="cap">watch the red friction arrow flip at t<sub>1</sub></div><svg id="o1Anim" viewBox="0 0 520 300"></svg></div>
+    <div class="svgbox"><div class="cap">velocity vs time (live)</div><svg id="o1V" viewBox="0 0 520 300"></svg></div>
+  </div>
+  <div class="ctrl"><button class="btn pri sm" id="o1Play">Play</button><input type="range" id="o1T" min="0" max="1" step="0.001" value="0" aria-label="time"><output id="o1To">going up</output></div>
+  <div class="msg" id="o1Msg"></div>
+  <div class="fixes">
+    <div class="fixrow"><div class="fx-h">(a) FBD while sliding up · 3 pts</div>
+      <div class="old"><span class="tag">Old answer</span>Drew an extra "push" force up the incline.<br><span class="small">Nothing pushes it after the launch. The push ended at t = 0. Motion up the incline does not need a force up the incline.</span></div>
+      <div class="fix"><span class="tag">Fix</span>Three forces: <b>F<sub>g</sub></b> (Earth on block) straight down, <b>F<sub>N</sub></b> (incline on block) perpendicular to the surface, <b>f<sub>k</sub></b> (incline on block) <b>down</b> the incline, because it slides up.</div></div>
+    <div class="fixrow"><div class="fx-h">(b) Derive a<sub>up</sub> · 4 pts</div>
+      <div class="old"><span class="tag">Old answer</span>Wrote "ma = v<sub>0</sub> − ...": put a velocity into a force equation.<br><span class="small">v<sub>0</sub> is a speed, not a force. It cannot go in \(\Sigma F\).</span></div>
+      <div class="fix"><span class="tag">Fix</span>\(\Sigma F = ma\) along the incline: \(mg\sin\theta + \mu_k F_N = m a_{up}\), with \(F_N = mg\cos\theta\).<br>\(\boxed{a_{up} = g(\sin\theta + \mu_k\cos\theta)}\). m cancels; v<sub>0</sub> is not needed.</div></div>
+    <div class="fixrow"><div class="fx-h">(c) Sketch v vs t · 3 pts</div>
+      <div class="old"><span class="tag">Old answer</span>One straight line with the <b>same slope</b> before and after t<sub>1</sub>.</div>
+      <div class="fix"><span class="tag">Fix</span>Start at +v<sub>0</sub>. Straight line down (steep) to 0 at t<sub>1</sub>. Then keep going below zero with a <b>gentler</b> slope until t<sub>2</sub>. At t<sub>2</sub> the speed is <b>less</b> than v<sub>0</sub>. (Play the graph above.)</div></div>
+    <div class="fixrow"><div class="fx-h">(d) Sliding down: is |a| greater, less, or equal to sliding up? · 2 pts</div>
+      <div class="old"><span class="tag">Old answer</span>Checked "Equal to".</div>
+      <div class="fix"><span class="tag">Fix</span><b>Less than.</b> Going up, friction and gravity's pull along the incline both point down the incline, so they add. Going down, friction flips to point <b>up</b> the incline and cancels part of gravity's pull: \(a_{down} = g(\sin\theta - \mu_k\cos\theta)\). On the graph, the line after t<sub>1</sub> is <b>less steep</b>.</div></div>
+  </div>
+  <div class="check" data-ans="1">
+    <p class="q"><b>Try (d) yourself:</b> sliding down, the magnitude of the acceleration is ... the magnitude sliding up.</p>
+    <div class="opts"><button data-fb="Going down, friction points UP the incline and fights gravity's pull, so the net force is smaller, not bigger.">☐ Greater than</button><button data-fb="Yes. Friction flips: going up it adds to gravity's pull, going down it subtracts. The v-t line after t1 is less steep.">☐ Less than</button><button data-fb="Equal would need friction to point the same way both times. It flips at t1, so the net force changes.">☐ Equal to</button></div>
+    <div class="cfb"></div>
+  </div>
+</div></section>
+
+<!-- OLD TBR 2 FIXED -->
+<section class="slide" data-title="Your old TBR #2, fixed: rough patch, then off the table" id="t-old2"><div class="wrap">
+  <span class="kicker t2">Your old TBR #2, fixed · 12 points</span>
+  <h2>Across a rough patch, then off the table.</h2>
+  <div class="story"><b>The situation, in plain words</b> A block slides on a frictionless table (height H) at speed v<sub>0</sub>. Right before the edge it crosses a rough patch of length L (friction μ<sub>k</sub>) and leaves the edge at <b>v<sub>0</sub>/2</b>. It falls to the floor (y = 0). No air resistance. System: block + Earth.<br><b>A</b>: on the table at v<sub>0</sub> (here K = U<sub>g</sub>). <b>B</b>: at the edge, speed v<sub>0</sub>/2. <b>C</b>: falling, at height H/4.</div>
+  <div class="svgbox"><svg id="o2Scene" viewBox="0 0 720 200"></svg></div>
+  <h3 style="margin-top:16px">(a) Energy bars · 3 pts: drag the B and C bars to the right heights</h3>
+  <div class="split">
+    <div class="svgbox"><svg id="o2Bars" viewBox="0 0 520 300" style="touch-action:none"></svg></div>
+    <div>
+      <div class="ctrl"><button class="btn pri sm" id="o2Check">Check my bars</button><button class="btn sm" id="o2Show">Show answer</button><button class="btn sm" id="o2Reset">Reset</button></div>
+      <div class="msg" id="o2Msg">Press on a bar area and drag up or down. A is given: K = U<sub>g</sub> (4 boxes each).</div>
+      <div class="fix" style="margin-top:10px"><span class="tag">How to think</span>B: half the speed, and K goes with v², so K<sub>B</sub> = ¼ K<sub>A</sub>. Same height, so U<sub>g</sub> is unchanged. C: at H/4, U<sub>g</sub> = ¼ U<sub>g,A</sub>. The ¾ of U<sub>g</sub> it lost becomes K: K<sub>C</sub> = K<sub>B</sub> + ¾ U<sub>g,A</sub>.</div>
+    </div>
+  </div>
+  <div class="fixes">
+    <div class="fixrow"><div class="fx-h">(b) i. Derive L · 2 pts</div>
+      <div class="old"><span class="tag">Old answer</span>Used speeds in a force-style equation ("v<sub>0</sub> − L μ<sub>k</sub> mg = ½ v<sub>0</sub>").<br><span class="small">Speeds and forces cannot be added together.</span></div>
+      <div class="fix"><span class="tag">Fix</span>Work-energy: \(\tfrac12 m v_0^2 - \mu_k m g L = \tfrac12 m\left(\tfrac{v_0}{2}\right)^2\)<br>\(\Rightarrow \boxed{L = \dfrac{3v_0^2}{8\mu_k g}}\)</div></div>
+    <div class="fixrow"><div class="fx-h">(b) ii. Derive v at height H/4 · 2 pts</div>
+      <div class="old"><span class="tag">Old answer</span>\(v = \sqrt{v_0^2 + 2g\tfrac{H}{4}}\)<br><span class="small">Started from v<sub>0</sub> instead of v<sub>0</sub>/2, and used H/4 as the drop. The drop from H to H/4 is 3H/4.</span></div>
+      <div class="fix"><span class="tag">Fix</span>\(\tfrac12 m\left(\tfrac{v_0}{2}\right)^2 + mgH = \tfrac12 m v^2 + mg\tfrac{H}{4}\)<br>\(\Rightarrow \boxed{v = \sqrt{\tfrac{v_0^2}{4} + \tfrac{3gH}{2}}}\)</div></div>
+  </div>
+  <h3 style="margin-top:16px">(c) Sketch the TOTAL mechanical energy vs x · 3 pts</h3>
+  <div class="fixrow" style="margin-bottom:10px"><div class="old"><span class="tag">Old answer</span>Drew K and U<sub>g</sub> as two separate lines.</div><div class="fix"><span class="tag">Fix</span>The question asks for <b>one</b> line: E<sub>mech</sub> = K + U<sub>g</sub>. Flat, then straight down to E<sub>f</sub> (friction force is constant, so the loss is even with distance), then flat (no air resistance).</div></div>
+  <p class="small" style="margin:0 0 6px">Press and drag across the graph from left to right to draw E<sub>mech</sub>.</p>
+  <div class="svgbox"><svg id="o2Sk" viewBox="0 0 720 280" style="touch-action:none;cursor:crosshair"></svg></div>
+  <div class="ctrl"><button class="btn pri sm" id="o2SkCheck">Check my sketch</button><button class="btn sm" id="o2SkClear">Clear</button><button class="btn sm" id="o2SkShow">Show correct graph</button></div>
+  <div class="msg" id="o2SkMsg">Draw first, then press Check.</div>
+  <div class="fixrow" style="margin-top:14px"><div class="fx-h">(d) No rough patch: speed at the floor greater, less, or equal? · 2 pts</div>
+    <div class="old"><span class="tag">Old answer</span>"Greater than" was right, but the reason did not point at the graph.</div>
+    <div class="fix"><span class="tag">Fix</span><b>Greater than.</b> With no friction, no energy turns into thermal energy, so E<sub>mech</sub> stays E<sub>0</sub>. <b>On the graph, the interval 2 segment would be flat</b> instead of sloping down, so the block hits the floor with more K.</div></div>
 </div></section>
 
 <!-- 2 -->
@@ -806,6 +897,18 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
 #qCer .row{opacity:.18;transform:translateX(-8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 #qCer .row.in{opacity:1;transform:none}
 .lin td{padding:7px 6px;border-top:1px solid var(--line)}
+.mini{margin:10px 0 0;padding-left:20px;font-size:15px}
+.mini li{margin:4px 0}
+.mini li::marker{color:var(--c);font-weight:700}
+.fixes{display:grid;gap:12px;margin-top:16px}
+.fixrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:stretch}
+.fixrow .fx-h{grid-column:1/-1;font:600 18px var(--display);margin-top:4px}
+@media (max-width:720px){.fixrow{grid-template-columns:1fr}}
+.old,.fix{border-radius:12px;padding:12px 14px;font-size:15.5px}
+.old{background:rgba(239,91,75,.08);border:1px solid rgba(239,91,75,.4)}
+.fix{background:rgba(95,208,138,.08);border:1px solid rgba(95,208,138,.45)}
+.old .tag,.fix .tag{display:block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.old .tag{color:var(--catch)}.fix .tag{color:var(--live)}
 .story{background:linear-gradient(135deg,rgba(242,169,59,.12),rgba(242,169,59,.04));border:1px solid rgba(242,169,59,.35);border-radius:12px;padding:14px 18px;margin:0 0 14px;max-width:960px;font-size:17px}
 .story b:first-child{display:block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lamp);margin-bottom:4px}
 .gnote{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(127,178,255,.1);border:1px solid rgba(127,178,255,.4);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15.5px}
@@ -897,6 +1000,7 @@ function go(i){
   window.dispatchEvent(new CustomEvent('deck:slide',{detail:{index:i,id:s.id}}));
 }
 window.__deck={go:i=>go(i),get cur(){return cur;},count:slides.length};
+$('teachGo').onclick=()=>go(slides.findIndex(s=>s.id==='t-format'));
 $('solveGo').onclick=()=>go(slides.findIndex(s=>s.id==='s-solve'));
 $('prevBtn').onclick=()=>go(cur-1);$('nextBtn').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
@@ -1486,6 +1590,112 @@ document.querySelectorAll('.check').forEach(ch=>{const ans=+ch.dataset.ans;const
   function mom(){const dt=+$('fpT').value;const p=4*dt,v=p/2;$('fpTo').textContent=dt.toFixed(1)+' s';pa.set(80,30,80+p*30,30);pl.textContent=p>0?'p = '+p.toFixed(1)+' kg·m/s':'p = 0';pl.setAttribute('x',90+p*30);pl.setAttribute('y',34);va.set(100,52,100+v*30,52);
     $('fpTxt').innerHTML='Δp = FΔt = (4.0 N)('+dt.toFixed(1)+' s) = <b>'+p.toFixed(1)+' kg·m/s</b>. Then v = p/m = '+p.toFixed(1)+' / 2.0 = <b>'+v.toFixed(1)+' m/s</b>. Push twice as long, get twice the momentum.';}
   $('fpT').addEventListener('input',mom);mom();
+})();
+
+/* ---------------- TEACHER FORMAT + OLD TESTS ---------------- */
+hooks['t-format']={enter(){[...$('tfBar').children].forEach((d,i)=>{d.style.width='0';setTimeout(()=>{d.style.width=d.dataset.w+'%';},150+i*180);});},leave(){[...$('tfBar').children].forEach(d=>d.style.width='0');}};
+
+/* generic freehand sketch with scoring */
+function makeSketch(o){
+  const s=$(o.svg);const G={l:60,r:o.w-20,t:20,b:o.h-40};const xs=x=>G.l+x/o.xmax*(G.r-G.l),ys=y=>G.b-(y-o.ymin)/(o.ymax-o.ymin)*(G.b-G.t);
+  o.bands.forEach(b=>{E('rect',{x:xs(b[0]),y:G.t,width:xs(b[1])-xs(b[0]),height:G.b-G.t,fill:b[3]||'rgba(255,255,255,.03)'},s);T(s,(xs(b[0])+xs(b[1]))/2,G.b+18,b[2],{fill:C.mute,'font-size':12,'text-anchor':'middle'});E('line',{x1:xs(b[1]),y1:G.t,x2:xs(b[1]),y2:G.b,stroke:C.line,'stroke-dasharray':'3 3'},s);});
+  const z=Math.max(o.ymin,0);E('line',{x1:G.l,y1:ys(z),x2:G.r,y2:ys(z),stroke:C.mute,'stroke-width':1.5},s);E('line',{x1:G.l,y1:G.t,x2:G.l,y2:G.b,stroke:C.mute,'stroke-width':1.5},s);
+  (o.ylabels||[]).forEach(l=>{E('line',{x1:G.l-6,y1:ys(l[0]),x2:G.l,y2:ys(l[0]),stroke:C.mute},s);const tt=T(s,G.l-10,ys(l[0])+4,l[1],{fill:C.ink,'font-size':13,'text-anchor':'end'});if(l[2])tt.dataset.hidden='1';});
+  T(s,G.l+6,G.t+12,o.ylab,{fill:C.ink,'font-size':12});T(s,G.r-10,ys(z)-6,o.xlab,{fill:C.ink,'font-size':12,'text-anchor':'end'});
+  let dd='';for(let i=0;i<=200;i++){const x=o.xmax*i/200;dd+=(i?'L':'M')+xs(x)+','+ys(o.truth(x));}
+  const truth=E('path',{d:dd,fill:'none',stroke:C.live,'stroke-width':3,'stroke-dasharray':'7 5'},s);truth.style.display='none';
+  const ink=E('polyline',{fill:'none',stroke:C.lamp,'stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},s);
+  let stroke=[],drawing=false;
+  function add(e){const q=svgPt(s,e.clientX,e.clientY);const x=(q.x-G.l)/(G.r-G.l)*o.xmax,y=o.ymin+(G.b-q.y)/(G.b-G.t)*(o.ymax-o.ymin);if(x<0||x>o.xmax)return;stroke.push([x,Math.max(o.ymin,Math.min(o.ymax,y))]);ink.setAttribute('points',stroke.map(p=>xs(p[0])+','+ys(p[1])).join(' '));}
+  s.addEventListener('pointerdown',e=>{drawing=true;stroke=[];s.setPointerCapture(e.pointerId);add(e);e.preventDefault();});
+  s.addEventListener('pointermove',e=>{if(drawing)add(e);});const stop=()=>{drawing=false;};s.addEventListener('pointerup',stop);s.addEventListener('pointercancel',stop);
+  function interp(a,x){if(x<a[0][0]||x>a[a.length-1][0])return null;for(let i=1;i<a.length;i++)if(a[i][0]>=x){const p=a[i-1],q=a[i];const f=q[0]===p[0]?0:(x-p[0])/(q[0]-p[0]);return p[1]+f*(q[1]-p[1]);}return a[a.length-1][1];}
+  function msg(cls,h){const m=$(o.msg);m.className='msg '+cls;m.innerHTML=h;}
+  function check(){if(stroke.length<5){msg('warn','Draw first: press and drag from left to right.');return 0;}
+    const a=stroke.slice().sort((p,q)=>p[0]-q[0]);const cov=(Math.min(o.xmax,a[a.length-1][0])-Math.max(0,a[0][0]))/o.xmax;if(cov<0.8){msg('warn','Your sketch covers only '+Math.round(cov*100)+'%. Draw across the whole graph.');return 0;}
+    let err=0,n=0;for(let i=0;i<=80;i++){const x=o.xmax*i/80;const y=interp(a,x);if(y!=null){err+=Math.abs(y-o.truth(x));n++;}}err/=n;const sc=Math.max(0,Math.round(100*(1-err/(o.tol))));
+    const notes=[];let right=0;o.bands.forEach((b,i)=>{const p=interp(a,b[0]+0.15*(b[1]-b[0])),q=interp(a,b[1]-0.15*(b[1]-b[0]));let got='?';if(p!=null&&q!=null){const dv=q-p;got=dv>o.flat?'up':dv<-o.flat?'down':'flat';}if(got===o.want[i])right++;else notes.push('In <b>'+b[2]+'</b> the line should go <b>'+o.want[i]+'</b>'+(got==='?'?' (no sketch there)':', yours goes '+got)+'.');});
+    const extra=o.extra?o.extra(a,interp):null;if(extra)notes.push(extra);
+    const pts=(sc>=60&&right===o.bands.length&&!extra)?3:(right>=o.bands.length-1&&sc>=40)?2:(right>=1?1:0);
+    msg(pts===3?'good':pts>=1?'warn':'bad','Match: <b>'+sc+'%</b>. Shapes right: '+right+' / '+o.bands.length+'. Points: '+pts+' / 3.'+(notes.length?'<br>'+notes.join('<br>'):'<br>'+o.good));
+    s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='');return pts;}
+  s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='none');
+  return {check,clear(){stroke=[];ink.setAttribute('points','');msg('','Draw first, then press Check.');},toggle(btn){const on=truth.style.display==='none';truth.style.display=on?'':'none';if(btn)btn.textContent=on?'Hide correct graph':'Show correct graph';if(on)s.querySelectorAll('[data-hidden]').forEach(t=>t.style.display='');},xs,ys,G,svg:s};
+}
+
+/* old TBR 1: incline */
+(function(){
+  const g=10,th=Math.PI/6,mu=0.2,v0=4,aU=g*(Math.sin(th)+mu*Math.cos(th)),aD=g*(Math.sin(th)-mu*Math.cos(th));
+  const t1=v0/aU,d=v0*v0/(2*aU),t2=t1+Math.sqrt(2*d/aD),vb=-aD*(t2-t1);
+  const V=t=>t<=t1?v0-aU*t:-aD*(t-t1),S=t=>t<=t1?v0*t-0.5*aU*t*t:d-0.5*aD*(t-t1)*(t-t1);
+  const s=$('o1Anim');const B={x:30,y:270},cs=Math.cos(th),sn=Math.sin(th),ux=cs,uy=-sn,nx=-sn,ny=-cs,LEN=460,K=280/d;
+  E('polygon',{points:B.x+','+B.y+' '+(B.x+LEN*cs)+','+(B.y-LEN*sn)+' '+(B.x+LEN*cs)+','+B.y,fill:'#1b212b',stroke:C.line},s);
+  for(let i=0;i<LEN;i+=14){const px=B.x+i*ux,py=B.y+i*uy;E('line',{x1:px,y1:py,x2:px+4,y2:py+6,stroke:C.catch,opacity:.6},s);}
+  T(s,B.x+60,B.y-6,'θ',{fill:C.mute,'font-size':16});const s0=50;
+  const st=B.x+s0*ux,sy0=B.y+s0*uy;E('line',{x1:st+nx*2,y1:sy0+ny*2,x2:st+nx*40,y2:sy0+ny*40,stroke:C.faint,'stroke-dasharray':'3 3'},s);T(s,st+nx*44-10,sy0+ny*44,'start',{fill:C.faint,'font-size':11});
+  const blk=E('rect',{x:-18,y:-30,width:36,height:30,rx:3,fill:C.raised,stroke:C.ink,'stroke-width':1.5},s);
+  const fg=mkArrow(s,C.cloud,3.5),fn=mkArrow(s,C.live,3.5),ff=mkArrow(s,C.catch,4),va=mkArrow(s,C.ink,2.5);
+  const lg=T(s,0,0,'Fg',{fill:C.cloud,'font-size':13,'font-weight':600}),ln=T(s,0,0,'FN',{fill:C.live,'font-size':13,'font-weight':600}),lf=T(s,0,0,'fk',{fill:C.catch,'font-size':13,'font-weight':600}),lv=T(s,0,0,'v',{fill:C.ink,'font-size':12});
+  // v-t graph
+  const gs=$('o1V');const G={l:60,r:500,t:20,b:270};const vmin=-4.8,vmax=4.8;const xs=t=>G.l+t/t2*(G.r-G.l)*0.95,ys=v=>G.b-(v-vmin)/(vmax-vmin)*(G.b-G.t);
+  E('line',{x1:G.l,y1:ys(0),x2:G.r,y2:ys(0),stroke:C.mute,'stroke-width':1.5},gs);E('line',{x1:G.l,y1:G.t,x2:G.l,y2:G.b,stroke:C.mute,'stroke-width':1.5},gs);
+  T(gs,G.l+6,G.t+12,'v',{fill:C.ink,'font-size':14});T(gs,G.r-6,ys(0)-8,'t',{fill:C.ink,'font-size':14,'text-anchor':'end'});
+  E('line',{x1:G.l-6,y1:ys(v0),x2:G.l,y2:ys(v0),stroke:C.mute},gs);T(gs,G.l-10,ys(v0)+5,'v₀',{fill:C.ink,'font-size':14,'text-anchor':'end'});E('line',{x1:G.l,y1:ys(v0),x2:G.r,y2:ys(v0),stroke:C.grid,'stroke-dasharray':'3 4'},gs);
+  E('line',{x1:G.l,y1:ys(-v0),x2:G.r,y2:ys(-v0),stroke:C.grid,'stroke-dasharray':'3 4'},gs);T(gs,G.l-10,ys(-v0)+5,'−v₀',{fill:C.faint,'font-size':12,'text-anchor':'end'});
+  [[t1,'t₁'],[t2,'t₂']].forEach(([tt,l])=>{E('line',{x1:xs(tt),y1:ys(0)-6,x2:xs(tt),y2:ys(0)+6,stroke:C.mute},gs);T(gs,xs(tt)+4,ys(0)+20,l,{fill:C.ink,'font-size':14});});
+  E('line',{x1:xs(0),y1:ys(v0),x2:xs(t1),y2:ys(0),stroke:C.live,'stroke-width':2.5,opacity:.25},gs);E('line',{x1:xs(t1),y1:ys(0),x2:xs(t2),y2:ys(vb),stroke:C.live,'stroke-width':2.5,opacity:.25},gs);
+  const tr=E('polyline',{fill:'none',stroke:C.live,'stroke-width':3.5},gs);const dot=E('circle',{r:6,fill:C.ink},gs);
+  const l1=T(gs,xs(t1*0.5)+10,ys(v0/2)-6,'steep: −g(sinθ + μk cosθ)',{fill:C.lamp,'font-size':12});const l2=T(gs,xs(t1)+18,ys(vb/2)+24,'gentler: −g(sinθ − μk cosθ)',{fill:C.lamp,'font-size':12});
+  const l3=T(gs,xs(t2)-6,ys(vb)+20,'|v| < v₀',{fill:C.catch,'font-size':12,'text-anchor':'end'});
+  let t=0,playing=false;
+  function draw(){const sp=S(t),v=V(t);const dpx=s0+sp*K;const px=B.x+dpx*ux,py=B.y+dpx*uy;blk.setAttribute('transform','translate('+px+','+py+') rotate('+(-30)+')');
+    const cx=px+nx*15,cy=py+ny*15;fg.set(cx,cy,cx,cy+70);lg.setAttribute('x',cx+6);lg.setAttribute('y',cy+72);
+    fn.set(cx,cy,cx+nx*61,cy+ny*61);ln.setAttribute('x',cx+nx*66-10);ln.setAttribute('y',cy+ny*66);
+    const up=t<t1-0.002,atTop=Math.abs(t-t1)<0.004;const fd=up?-1:1;if(atTop){ff.g.style.display='none';lf.style.display='none';}else{lf.style.display='';ff.set(cx,cy,cx+fd*ux*42,cy+fd*uy*42);lf.setAttribute('x',cx+fd*ux*48-(fd<0?18:0));lf.setAttribute('y',cy+fd*uy*48+(fd<0?14:-4));}
+    const vv=v*12;va.set(cx+nx*44,cy+ny*44,cx+nx*44+ux*vv,cy+ny*44+uy*vv);lv.textContent=Math.abs(v)<0.1?'':'v';lv.setAttribute('x',cx+nx*44+ux*vv+(v>0?4:-12));lv.setAttribute('y',cy+ny*44+uy*vv-4);
+    let pts='';const n=Math.max(1,Math.round(t/t2*100));for(let i=0;i<=n;i++){const tt=t*i/n;pts+=xs(tt)+','+ys(V(tt))+' ';}tr.setAttribute('points',pts);dot.setAttribute('cx',xs(t));dot.setAttribute('cy',ys(v));
+    l3.style.display=t>=t2-0.01?'':'none';$('o1T').value=t/t2;
+    const m=$('o1Msg');if(atTop){m.className='msg warn';$('o1To').textContent='t₁: stopped';m.innerHTML='<b>t₁:</b> stopped for an instant. Static friction is small enough that it does not stick, so it starts sliding back down.';}
+    else if(up){m.className='msg';$('o1To').textContent='going up';m.innerHTML='<b>Going up:</b> friction f<sub>k</sub> points <b>down</b> the incline, the same way as gravity’s pull along the incline. They <b>add</b>: big acceleration, steep v-t line.';}
+    else{m.className='msg good';$('o1To').textContent=t>=t2-0.01?'t₂: back at start':'going down';m.innerHTML='<b>Going down:</b> friction <b>flips</b> and points <b>up</b> the incline. It fights gravity’s pull: smaller acceleration, <b>gentler</b> v-t line.'+(t>=t2-0.01?' Back at the start with |v| less than v₀: friction took energy both ways.':'');}}
+  $('o1T').addEventListener('input',e=>{t=+e.target.value*t2;playing=false;$('o1Play').textContent='Play';draw();});
+  $('o1Play').onclick=()=>{if(playing){playing=false;$('o1Play').textContent='Play';return;}if(t>=t2-0.001)t=0;playing=true;$('o1Play').textContent='Pause';if(reduce){t=t2;playing=false;$('o1Play').textContent='Play';draw();}};
+  hooks['t-old1']={enter(){draw();},leave(){playing=false;$('o1Play').textContent='Play';},frame(dt){if(!playing)return;t=Math.min(t2,t+dt*t2/5);if(Math.abs(t-t1)<0.02&&!this.paused){this.paused=true;}if(t>=t2){playing=false;$('o1Play').textContent='Play';}draw();}};
+  draw();
+})();
+
+/* old TBR 2: scene, draggable bars, E vs x sketch */
+(function(){
+  const sc=$('o2Scene');E('rect',{x:20,y:60,width:470,height:14,fill:'#1b212b',stroke:C.line},sc);E('rect',{x:470,y:74,width:12,height:110,fill:'#1b212b'},sc);E('rect',{x:30,y:74,width:12,height:110,fill:'#1b212b'},sc);
+  E('rect',{x:340,y:60,width:150,height:6,fill:'rgba(239,91,75,.45)'},sc);for(let x=342;x<490;x+=8)E('line',{x1:x,y1:66,x2:x-4,y2:72,stroke:C.catch},sc);T(sc,380,92,'rough patch L',{fill:C.catch,'font-size':12});
+  E('line',{x1:0,y1:186,x2:720,y2:186,stroke:C.mute,'stroke-width':2},sc);T(sc,690,180,'floor',{fill:C.faint,'font-size':11});
+  E('line',{x1:10,y1:66,x2:10,y2:186,stroke:C.cloud,'stroke-dasharray':'3 3'},sc);T(sc,14,130,'H',{fill:C.cloud,'font-size':13});
+  let dd='M490,58';for(let i=1;i<=20;i++){const u=i/20;dd+=' L'+(490+u*190)+','+(58+u*u*120);}E('path',{d:dd,fill:'none',stroke:C.faint,'stroke-dasharray':'3 4'},sc);
+  [['A',150,45,'v₀'],['B',475,45,'v₀/2'],['C',490+190*Math.sqrt(0.75),58+0.75*120-14,'y = H/4']].forEach(([n,x,y,l])=>{E('circle',{cx:x,cy:y+(n==='C'?14:0),r:12,fill:'none',stroke:C.lamp,'stroke-width':2},sc);T(sc,x-4,y+5+(n==='C'?14:0),n,{fill:C.lamp,'font-size':13,'font-weight':700});T(sc,x+16,y+(n==='C'?18:4),l,{fill:C.ink,'font-size':12});});
+  const blk=E('rect',{width:20,height:14,rx:2,fill:C.ink},sc);let bt=0;
+  // bars
+  const s=$('o2Bars');const base=262,U=26;const groups=[['A',40],['B',200],['C',360]];const val={BK:0,BU:0,CK:0,CU:0};const ans={BK:1,BU:4,CK:4,CU:1};const bars={};
+  for(let k=0;k<=9;k++){E('line',{x1:30,y1:base-k*U,x2:510,y2:base-k*U,stroke:C.grid},s);}E('line',{x1:30,y1:base,x2:510,y2:base,stroke:C.mute,'stroke-width':2},s);
+  groups.forEach(([n,x])=>{E('circle',{cx:x+50,cy:16,r:11,fill:'none',stroke:C.lamp,'stroke-width':2},s);T(s,x+46,21,n,{fill:C.lamp,'font-size':13,'font-weight':700});
+    ['K','U'].forEach((q,j)=>{const bx=x+j*54;T(s,bx+14,base+20,q==='K'?'K':'Ug',{fill:q==='K'?C.lamp:C.cloud,'font-size':13});
+      if(n==='A'){E('rect',{x:bx,y:base-4*U,width:44,height:4*U,fill:q==='K'?C.lamp:C.cloud,opacity:.85},s);}
+      else{const key=n+q;const hit=E('rect',{x:bx-4,y:base-9*U,width:52,height:9*U,fill:'rgba(255,255,255,.03)',stroke:C.line,'stroke-dasharray':'3 3',style:'cursor:ns-resize'},s);hit.dataset.key=key;
+        const r=E('rect',{x:bx,width:44,fill:q==='K'?C.lamp:C.cloud,opacity:.85,'pointer-events':'none'},s);const tx=T(s,bx+22,0,'',{fill:C.ink,'font-size':12,'text-anchor':'middle','pointer-events':'none'});bars[key]={r,tx};}});});
+  function drawBars(){Object.keys(bars).forEach(k=>{const v=val[k];bars[k].r.setAttribute('y',base-v*U);bars[k].r.setAttribute('height',v*U);bars[k].tx.setAttribute('y',base-v*U-6);bars[k].tx.textContent=v?String(v):'drag';});}
+  let drag=null;function setFrom(e){const q=svgPt(s,e.clientX,e.clientY);val[drag]=Math.max(0,Math.min(9,Math.round((base-q.y)/U*2)/2));drawBars();}
+  s.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-key]');if(!h)return;drag=h.dataset.key;s.setPointerCapture(e.pointerId);setFrom(e);e.preventDefault();});
+  s.addEventListener('pointermove',e=>{if(drag)setFrom(e);});const end=()=>{drag=null;};s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+  const why={BK:'K<sub>B</sub>: half the speed, K goes with v², so ¼ of A’s 4 boxes = <b>1</b>.',BU:'U<sub>g,B</sub>: still on the table, same height as A = <b>4</b>.',CK:'K<sub>C</sub>: K<sub>B</sub> plus the ¾ of U<sub>g</sub> it lost falling = 1 + 3 = <b>4</b>.',CU:'U<sub>g,C</sub>: at H/4, ¼ of 4 = <b>1</b>.'};
+  $('o2Check').onclick=()=>{let ok=0;const lines=[];Object.keys(ans).forEach(k=>{if(val[k]===ans[k]){ok++;lines.push('✓ '+why[k]);}else lines.push('✗ '+why[k]+' (you have '+val[k]+')');});const m=$('o2Msg');m.className='msg '+(ok===4?'good':ok>=2?'warn':'bad');m.innerHTML='<b>'+ok+' / 4 bars right.</b>'+(ok===4?' The total drops from 8 at A to 5 at B (friction took 3), then stays 5 at C (no air resistance).':'')+'<br>'+lines.join('<br>');};
+  $('o2Show').onclick=()=>{Object.assign(val,ans);drawBars();$('o2Check').click();};
+  $('o2Reset').onclick=()=>{Object.keys(val).forEach(k=>val[k]=0);drawBars();$('o2Msg').className='msg';$('o2Msg').innerHTML='Press on a bar area and drag up or down.';};
+  drawBars();
+  // E vs x sketch: E0=8, Ef=5
+  const sk=makeSketch({svg:'o2Sk',msg:'o2SkMsg',w:720,h:280,xmax:3,ymin:0,ymax:10,xlab:'x',ylab:'E mech',bands:[[0,1,'Interval 1: table'],[1,2,'Interval 2: rough patch','rgba(239,91,75,.1)'],[2,3,'Interval 3: in the air']],
+    ylabels:[[8,'E₀'],[5,'Ef',true]],truth:x=>x<1?8:x<2?8-3*(x-1):5,want:['flat','down','flat'],flat:0.6,tol:2.5,
+    good:'Flat at E₀, a straight drop on the rough patch, flat at Ef in the air. Label E₀ and Ef on the vertical axis.'});
+  $('o2SkCheck').onclick=()=>sk.check();$('o2SkClear').onclick=()=>sk.clear();$('o2SkShow').onclick=e=>sk.toggle(e.target);
+  hooks['t-old2']={frame(dt){if(reduce)return;bt=(bt+dt/4)%1;let x,y;if(bt<0.6){x=60+bt/0.6*405;y=46;}else{const u=(bt-0.6)/0.4;x=465+u*200;y=46+u*u*126;}blk.setAttribute('x',x);blk.setAttribute('y',y);}};
 })();
 
 /* ---------------- KaTeX + start ---------------- */
