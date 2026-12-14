@@ -66,7 +66,7 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:820px){.grid2,.split{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.top .stitle{display:none}.hint-keys{display:none}}
-@media (max-width:520px){.grid3{grid-template-columns:1fr}.slide{padding:18px 13px 28px}body{font-size:16px}.lead{font-size:16.5px}}
+@media (max-width:520px){.top{gap:8px;padding-left:12px;padding-right:12px}.top .brand{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;letter-spacing:.06em}.top .btn.sm{padding:6px 10px}.grid3{grid-template-columns:1fr}.slide{padding:18px 13px 28px}body{font-size:16px}.lead{font-size:16.5px}}
 .recipe{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .recipe li{counter-increment:r;display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(10px)}
 .recipe li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:8px;background:var(--lamp);color:#17120a;font:800 15px var(--display);display:grid;place-items:center}
@@ -204,6 +204,7 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
       <h1>Earn <em>every</em> point.</h1>
       <p class="small" style="font-size:17px;color:var(--ink)">An FRQ is not graded like a quiz with one right number. The grader holds a <b>checklist</b>. Each box is one point. Your job is to make every box easy to tick.</p>
       <p class="small">Use <b>Next</b> or the arrow keys. Every animation here is telling you something, so watch what moves.</p>
+      <button class="btn pri solvego" id="solveGo">Solve together: a full 12-point FRQ</button>
     </div>
   </div>
   <div class="grid3" style="margin-top:16px">
@@ -557,10 +558,89 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
     <div class="svgbox"><svg id="fbdSvg" viewBox="0 0 420 320"></svg></div>
     <div>
       <p id="fbdStory" style="margin-top:0"></p>
-      <div class="palette" id="palette"></div>
+      <div class="palette" id="fbdPalette"></div>
       <div class="ctrl"><button class="btn pri" id="fbdCheck">Check my diagram</button><button class="btn sm" id="fbdClear">Clear</button></div>
       <div class="msg" id="fbdMsg">Arrows start on the object. Label = force name, then "who on whom".</div>
     </div>
+  </div>
+</div></section>
+
+
+<!-- SOLVE TOGETHER -->
+<section class="slide" data-title="Let's solve it together: a full FRQ" id="s-solve"><div class="wrap">
+  <span class="kicker">Let's solve it together · mixed FRQ · 12 points</span>
+  <h2>Spring, rough patch, ramp. Earn all 12 points.</h2>
+  <div class="solvebar" id="svBar">
+    <div class="meter big"><i id="svFill"></i><b id="svTxt">0 / 12 points</b></div>
+    <div class="segs" id="svSegs"><span data-p="a">a 0/2</span><span data-p="b">b 0/2</span><span data-p="c">c 0/2</span><span data-p="d">d 0/2</span><span data-p="e">e 0/4</span></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <p style="margin-top:0">A block of mass \(m = 0.50\) kg is pushed against a spring (\(k = 200\) N/m), compressing it \(x = 0.10\) m, and released from rest. The floor is frictionless except for a rough patch of length \(d = 0.40\) m where the coefficient of kinetic friction is \(\mu = 0.20\). After the patch, the block slides up a frictionless 30° ramp and stops for an instant at height \(h\).</p>
+    <div class="svgbox"><svg id="svAnim" viewBox="0 0 760 230"></svg></div>
+    <div class="ctrl"><button class="btn pri sm" id="svPlay">Play</button><input type="range" id="svT" min="0" max="0.964" step="0.001" value="0" aria-label="time"><output id="svTo">t = 0.000 s</output></div>
+    <div class="msg" id="svStage"></div>
+  </div>
+
+  <div class="part card" id="pa">
+    <div class="phead"><h3>(a) Free-body diagram · 2 pts</h3><button class="btn sm hintb">Hint</button></div>
+    <p class="small" style="margin-top:0">Draw the forces on the block while it slides across the rough patch (moving right). Drag each force in the direction it points.</p>
+    <div class="hintx">Only things touching the block push or pull on it, plus Earth's gravity. The spring is no longer touching it. Friction points against the sliding.</div>
+    <div class="split">
+      <div class="svgbox"><svg id="sfSvg" viewBox="0 0 420 320"></svg></div>
+      <div><p id="sfStory" style="margin-top:0"></p><div class="palette" id="sfPalette"></div>
+      <div class="ctrl"><button class="btn sm" id="sfCheck">Check</button><button class="btn sm" id="sfClear">Clear</button></div>
+      <div class="msg" id="sfMsg"></div></div>
+    </div>
+  </div>
+
+  <div class="part card" id="pb">
+    <div class="phead"><h3>(b) Sketch velocity vs time · 2 pts</h3><button class="btn sm hintb">Hint</button></div>
+    <p class="small" style="margin-top:0">Draw the block's speed from release until it stops on the ramp. Press and drag across the graph from left to right. The colored bands show each stage.</p>
+    <div class="hintx">Spring: speeds up, but the push gets weaker, so the curve flattens at the top (2.0 m/s). Smooth floor: no horizontal force, flat line. Rough patch: friction slows it at a steady rate, a straight line down. Ramp: gravity slows it faster than friction did, so a steeper straight line down to 0.</div>
+    <div class="svgbox"><svg id="sgSvg" viewBox="0 0 760 300" style="touch-action:none;cursor:crosshair"></svg></div>
+    <div class="ctrl"><button class="btn sm" id="sgCheck">Check my sketch</button><button class="btn sm" id="sgClear">Clear</button><button class="btn sm" id="sgShow">Show correct graph</button></div>
+    <div class="msg" id="sgMsg">Draw first, then press Check. The animation's time cursor moves across this graph too.</div>
+  </div>
+
+  <div class="part card" id="pc">
+    <div class="phead"><h3>(c) Derive an expression for h · 2 pts</h3><button class="btn sm hintb">Hint</button></div>
+    <p class="small" style="margin-top:0">Use only \(m, k, x, \mu, d, g\). Step 1: tap a tile, then tap a box, to build the energy equation for the whole trip (system: block + spring + Earth + floor).</p>
+    <div class="hintx">Energy at the start is all spring energy. At the top it is all gravitational energy, except what friction turned into thermal energy on the rough patch: \(\mu m g d\).</div>
+    <div class="eqbuild"><button class="slot" data-s="0">?</button><span>=</span><button class="slot" data-s="1">?</button><span>+</span><button class="slot" data-s="2">?</button></div>
+    <div class="tiles" id="scTiles"></div>
+    <div class="msg" id="scMsg1">Build: starting energy = energy at the top + energy lost to friction.</div>
+    <p class="small" style="margin:14px 0 6px">Step 2: pick the expression for \(h\) that follows.</p>
+    <div class="tiles" id="scPick"></div>
+    <div class="msg" id="scMsg2" style="margin-top:8px"></div>
+  </div>
+
+  <div class="part card" id="pd">
+    <div class="phead"><h3>(d) Calculate h · 2 pts</h3><button class="btn sm hintb">Hint</button></div>
+    <p class="small" style="margin-top:0">Use your expression with the numbers above (\(g = 9.8\ \text{m/s}^2\)).</p>
+    <div class="hintx">\(\tfrac12 k x^2 = \tfrac12(200)(0.10)^2 = 1.0\) J. Friction: \(\mu m g d = (0.20)(0.50)(9.8)(0.40) = 0.392\) J. What is left becomes \(mgh\).</div>
+    <div class="ctrl"><label for="sdVal" class="small">h =</label><input id="sdVal" inputmode="decimal" class="numin" placeholder="number"><select id="sdUnit" class="numin" aria-label="unit"><option value="">unit</option><option value="m">m</option><option value="cm">cm</option><option value="J">J</option><option value="m/s">m/s</option><option value="N">N</option></select><button class="btn sm" id="sdCheck">Check</button></div>
+    <div class="msg" id="sdMsg"></div>
+  </div>
+
+  <div class="part card" id="pe">
+    <div class="phead"><h3>(e) Paragraph: claim, evidence, reasoning · 4 pts</h3><button class="btn sm hintb">Hint</button></div>
+    <p style="margin-top:0">The rough patch is replaced by one twice as long (\(2d\)), same material. Will the block now rise to <b>half of h</b>, <b>more than half</b>, or <b>less than half</b>? Justify in a short paragraph, and connect your answer to your expression in part (c).</p>
+    <div class="hintx">The spring still gives the same 1.0 J. Friction now removes twice as much energy. Look at \(h = \dfrac{kx^2}{2mg} - \mu d\): what happens when \(d\) doubles? Is that the same as halving \(h\)?</div>
+    <textarea id="seText" rows="5" placeholder="Claim: ... Evidence: ... Reasoning: ..."></textarea>
+    <ul class="rub" id="seRub">
+      <li data-r="0"><span class="box"></span>Claim: less than half</li>
+      <li data-r="1"><span class="box"></span>Names energy conservation / the work done by friction</li>
+      <li data-r="2"><span class="box"></span>Friction now removes twice (double) the energy</li>
+      <li data-r="3"><span class="box"></span>Links to the math: same spring energy, \(h = \frac{kx^2}{2mg} - 2\mu d\), or numbers (0.216 J, 4.4 cm)</li>
+    </ul>
+    <div class="ctrl"><button class="btn sm" id="seModel">Reveal model paragraph</button></div>
+    <div class="msg" id="seModelBox" style="display:none"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px;text-align:center">
+    <button class="btn pri" id="svAll">Reveal the full model answer</button>
+    <button class="btn" id="svReset">Start over</button>
+    <div id="svFull" style="display:none;text-align:left;margin-top:14px"></div>
   </div>
 </div></section>
 
@@ -621,6 +701,29 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
 #qCer .row{opacity:.18;transform:translateX(-8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 #qCer .row.in{opacity:1;transform:none}
 .lin td{padding:7px 6px;border-top:1px solid var(--line)}
+.solvebar{position:sticky;top:-26px;z-index:4;background:rgba(14,17,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.meter.big{height:40px}.meter.big b{font-size:17px}
+.segs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.segs span{font:600 12.5px var(--mono);padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:all .3s}
+.segs span.some{color:var(--lamp);border-color:rgba(242,169,59,.5)}.segs span.full{color:#0e1117;background:var(--live);border-color:var(--live)}
+.part{margin-top:14px;border-left:3px solid var(--lamp)}
+.phead{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+.phead h3{margin:0}
+.hintx{display:none;background:rgba(127,178,255,.08);border:1px solid rgba(127,178,255,.35);border-radius:10px;padding:10px 14px;margin:6px 0 10px;font-size:15px}
+.hintx.open{display:block;animation:rise .3s var(--ease) both}
+.eqbuild{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 22px var(--display);margin:10px 0}
+.slot{min-width:110px;min-height:52px;border-radius:10px;border:2px dashed #3a4556;background:#10141b;color:var(--faint);font:600 18px var(--mono);cursor:pointer;transition:border-color .2s,background .2s}
+.slot.full{border-style:solid;border-color:var(--lamp);color:var(--ink);background:rgba(242,169,59,.08)}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tile{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--raised);cursor:pointer;transition:transform .15s ease-out,border-color .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);border-color:#3a4556}.tile.sel{box-shadow:0 0 0 2px var(--lamp);border-color:var(--lamp)}
+.tile.good{border-color:var(--live);box-shadow:0 0 0 1px var(--live)}.tile.bad{border-color:var(--catch);box-shadow:0 0 0 1px var(--catch)}
+.tile.wide{padding:8px 16px}
+.numin{background:#10141b;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;font:600 17px var(--mono);color:var(--ink);width:140px}
+select.numin{width:auto}
+textarea{width:100%;background:#10141b;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:16px/1.55 var(--body);resize:vertical}
+textarea:focus{border-color:var(--lamp);outline:none}
+.solvego{font-size:18px;padding:14px 26px;margin-top:6px}
 </style>
 <script>
 (function(){
@@ -662,6 +765,7 @@ function go(i){
   window.dispatchEvent(new CustomEvent('deck:slide',{detail:{index:i,id:s.id}}));
 }
 window.__deck={go:i=>go(i),get cur(){return cur;},count:slides.length};
+$('solveGo').onclick=()=>go(slides.findIndex(s=>s.id==='s-solve'));
 $('prevBtn').onclick=()=>go(cur-1);$('nextBtn').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}else if(e.key==='Escape')toggleMenu(false);});
@@ -914,21 +1018,21 @@ const tries=[...document.querySelectorAll('[data-try]')].map(tb=>{
 })();
 
 /* ---------------- slide 17: FBD builder ---------------- */
-(function(){
+function buildFBD(P,opt){
   const F={g:{name:'Gravity',sym:'g',col:C.cloud},n:{name:'Normal',sym:'N',col:C.live},t:{name:'Tension',sym:'T',col:C.lamp},f:{name:'Friction',sym:'f',col:C.catch},a:{name:'Applied (push)',sym:'A',col:C.violet}};
-  const SC=[
+  const SC=opt.SC||[
     {name:'Box pulled on a rough floor',story:'A box is pulled to the right by a horizontal rope and <b>slides to the right</b> across a rough floor.',inc:0,obj:'box',need:{g:270,n:90,t:0,f:180},by:{g:'Earth',n:'floor',t:'rope',f:'floor',a:'hand'},
       extra:{a:'No hand touches the box. The rope’s pull is tension, not an applied push.'},dir:{f:'Kinetic friction points opposite the sliding: the box slides right, so friction points left.',t:'The rope pulls horizontally to the right, along the rope.'}},
-    {name:'Block at rest on a rough ramp',story:'A block <b>sits at rest</b> on a rough ramp that rises to the right at 30°. Nothing else touches it.',inc:30,obj:'block',need:{g:270,n:120,f:30},by:{g:'Earth',n:'ramp',t:'rope',f:'ramp',a:'hand'},
+    {name:'Block at rest on a rough ramp',rest:true,story:'A block <b>sits at rest</b> on a rough ramp that rises to the right at 30°. Nothing else touches it.',inc:30,obj:'block',need:{g:270,n:120,f:30},by:{g:'Earth',n:'ramp',t:'rope',f:'ramp',a:'hand'},
       extra:{a:'Nothing pushes the block. Only Earth and the ramp act on it.',t:'There is no rope here.'},dir:{n:'The normal force is perpendicular to the ramp surface, tilted 30° from vertical, pointing away from the ramp.',f:'Static friction stops the block sliding DOWN the ramp, so it points UP along the ramp.'}},
-    {name:'Lamp hanging from a cord',story:'A lamp <b>hangs at rest</b> from one vertical cord attached to the ceiling.',inc:0,obj:'lamp',need:{g:270,t:90},by:{g:'Earth',n:'ceiling',t:'cord',f:'air',a:'hand'},
+    {name:'Lamp hanging from a cord',rest:true,story:'A lamp <b>hangs at rest</b> from one vertical cord attached to the ceiling.',inc:0,obj:'lamp',need:{g:270,t:90},by:{g:'Earth',n:'ceiling',t:'cord',f:'air',a:'hand'},
       extra:{a:'No hand touches the lamp.',n:'No surface touches the lamp, so there is no normal force. The cord pulls; that is tension.',f:'No surface, no friction.'},dir:{t:'The cord pulls up along the cord, toward the ceiling.'}},
     {name:'Ball in the air after a throw',story:'A ball was thrown up and to the right. It has <b>left the hand</b> and is still rising. Ignore air resistance.',inc:0,obj:'ball',need:{g:270},by:{g:'Earth',n:'ground',t:'string',f:'air',a:'hand'},
       extra:{a:'The hand stopped touching the ball when it let go. There is no "force of the throw" in the air. Only gravity.',n:'Nothing touches the ball, so no normal force.',t:'No string.',f:'We ignore air, so no friction.'},dir:{}}];
   const genDir={g:'Gravity always points straight down.',n:'The normal force points straight out of the surface.',t:'Tension pulls along the rope, away from the object.',f:'Friction points along the surface, against the (attempted) sliding.',a:'Check which way the push goes.'};
-  const svg=$('fbdSvg');const cx=210,cy=165,L=95;let sc=0,placed={},sel=null;
-  const tabs=$('fbdTabs');SC.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.name;b.onclick=()=>{sc=i;placed={};render();};tabs.appendChild(b);});
-  const pal=$('palette');Object.keys(F).forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.style.setProperty('--c',F[k].col);b.innerHTML='<i></i>'+F[k].name;pal.appendChild(b);});
+  const svg=$(P+'Svg');const cx=210,cy=165,L=95;let sc=0,placed={},sel=null;
+  const tabs=$(P+'Tabs')||document.createElement('div');SC.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.name;b.onclick=()=>{sc=i;placed={};render();};tabs.appendChild(b);});
+  const pal=$(P+'Palette');Object.keys(F).forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.style.setProperty('--c',F[k].col);b.innerHTML='<i></i>'+F[k].name;pal.appendChild(b);});
   function scene(){while(svg.firstChild)svg.removeChild(svg.firstChild);const S=SC[sc];
     if(S.inc){const r=S.inc*Math.PI/180;const ux=Math.cos(r),uy=-Math.sin(r);E('polygon',{points:(cx-170*ux)+','+(cy+18+170*Math.sin(r)+0)+' '+(cx+150*ux)+','+(cy+18-150*Math.sin(r))+' '+(cx+150*ux)+','+(cy+18+170*Math.sin(r)),fill:'#1b212b',stroke:C.line},svg);
       E('rect',{x:-26,y:-36,width:52,height:36,rx:4,fill:C.raised,stroke:C.ink,'stroke-width':2,transform:'translate('+(cx+18*Math.sin(r))+','+(cy+18*Math.cos(r))+') rotate('+(-S.inc)+')'},svg);}
@@ -940,10 +1044,10 @@ const tries=[...document.querySelectorAll('[data-try]')].map(tb=>{
       const lx=x2+(Math.cos(a)>=0?6:-6),ly=y2-Math.sin(a)*14+(Math.sin(a)<0?8:0);const t=E('text',{x:lx,y:ly,fill:F[k].col,'font-size':13,'font-weight':600,'text-anchor':Math.cos(a)>0.3?'start':(Math.cos(a)<-0.3?'end':'middle'),'font-family':'JetBrains Mono, monospace'},g);
       const t1=E('tspan',{},t);t1.textContent='F';const t2=E('tspan',{'baseline-shift':'sub','font-size':10},t);t2.textContent=F[k].sym;const t3=E('tspan',{},t);t3.textContent=', '+S.by[k]+' on '+S.obj;});
     const hint=E('text',{x:12,y:312,fill:C.faint,'font-size':11},svg);hint.textContent=sel?('Tap where '+F[sel].name+' should point'):'drop arrows here';}
-  function render(){[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===sc));$('fbdStory').innerHTML=SC[sc].story;[...pal.children].forEach(b=>b.classList.toggle('sel',b.dataset.k===sel));scene();$('fbdMsg').className='msg';$('fbdMsg').innerHTML='Arrows start on the object. Label = force name, then "who on whom".';}
+  function render(){[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===sc));$(P+'Story').innerHTML=SC[sc].story;[...pal.children].forEach(b=>b.classList.toggle('sel',b.dataset.k===sel));scene();$(P+'Msg').className='msg';$(P+'Msg').innerHTML='Arrows start on the object. Label = force name, then "who on whom".';}
   function snap(ang){const S=SC[sc];let dirs=[0,45,90,135,180,225,270,315];if(S.inc)dirs=dirs.concat([S.inc,S.inc+90,S.inc+180,S.inc+270]);let best=0,bd=1e9;dirs.forEach(d=>{let df=Math.abs(((ang-d)%360+540)%360-180);if(df<bd){bd=df;best=d%360;}});return best;}
-  function place(k,clientX,clientY){const q=svgPt(svg,clientX,clientY);const dx=q.x-cx,dy=q.y-cy;if(Math.hypot(dx,dy)<22){$('fbdMsg').className='msg warn';$('fbdMsg').textContent='Drop a bit farther from the center so the arrow has a direction.';return;}
-    const ang=Math.atan2(-dy,dx)*180/Math.PI;placed[k]=snap((ang+360)%360);sel=null;[...pal.children].forEach(b=>b.classList.remove('sel'));scene();$('fbdMsg').className='msg';$('fbdMsg').innerHTML=F[k].name+' placed. Tap the arrow to remove it, or drop it again to re-aim.';}
+  function place(k,clientX,clientY){const q=svgPt(svg,clientX,clientY);const dx=q.x-cx,dy=q.y-cy;if(Math.hypot(dx,dy)<22){$(P+'Msg').className='msg warn';$(P+'Msg').textContent='Drop a bit farther from the center so the arrow has a direction.';return;}
+    const ang=Math.atan2(-dy,dx)*180/Math.PI;placed[k]=snap((ang+360)%360);sel=null;[...pal.children].forEach(b=>b.classList.remove('sel'));scene();$(P+'Msg').className='msg';$(P+'Msg').innerHTML=F[k].name+' placed. Tap the arrow to remove it, or drop it again to re-aim.';if(opt.auto)check();}
   let drag=null,ghost=null;
   pal.addEventListener('pointerdown',e=>{const b=e.target.closest('.chip');if(!b)return;e.preventDefault();drag={k:b.dataset.k,x:e.clientX,y:e.clientY,moved:false,el:b};});
   window.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;ghost=drag.el.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);}if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';}});
@@ -951,14 +1055,158 @@ const tries=[...document.querySelectorAll('[data-try]')].map(tb=>{
     if(d.moved){const r=svg.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)place(d.k,e.clientX,e.clientY);}
     else{sel=sel===d.k?null:d.k;[...pal.children].forEach(b=>b.classList.toggle('sel',b.dataset.k===sel));scene();}});
   window.addEventListener('pointercancel',()=>{drag=null;if(ghost){ghost.remove();ghost=null;}});
-  svg.addEventListener('click',e=>{if(sel){place(sel,e.clientX,e.clientY);return;}const g=e.target.closest('[data-force]');if(g){delete placed[g.dataset.force];scene();}});
-  $('fbdClear').onclick=()=>{placed={};sel=null;render();};
-  $('fbdCheck').onclick=()=>{const S=SC[sc];const out=[];let ok=true;
-    Object.keys(S.need).forEach(k=>{if(placed[k]==null){ok=false;out.push('Missing: '+F[k].name+' ('+S.by[k]+' on '+S.obj+'). Ask: what touches it, and does Earth pull it?');}else if(placed[k]!==S.need[k]){ok=false;out.push(F[k].name+' points the wrong way. '+((S.dir&&S.dir[k])||genDir[k]));}else out.push('✓ '+F[k].name+', '+S.by[k]+' on '+S.obj+': correct.');});
-    Object.keys(placed).forEach(k=>{if(S.need[k]==null){ok=false;out.push('Extra: '+F[k].name+'. '+((S.extra&&S.extra[k])||'Nothing provides this force here.'));}});
-    $('fbdMsg').className='msg '+(ok?'good':'bad');$('fbdMsg').innerHTML=(ok?'<b>Full credit.</b> Every arrow starts on the '+S.obj+', points the right way, and has a "who on whom" label.'+(S.obj!=='ball'&&S.obj!=='box'?' It is at rest, so on a real FRQ draw the arrows so they cancel.':'')+'<br>':'')+out.join('<br>');};
-  hooks['s-fbd']={enter(){render();}};
+  svg.addEventListener('click',e=>{if(sel){place(sel,e.clientX,e.clientY);return;}const g=e.target.closest('[data-force]');if(g){delete placed[g.dataset.force];scene();if(opt.auto)check();}});
+  $(P+'Clear').onclick=()=>{placed={};sel=null;render();};
+  function check(){const S=SC[sc];const out=[];let ok=true;let good=0,extra=0;
+    Object.keys(S.need).forEach(k=>{if(placed[k]==null){ok=false;out.push('Missing: '+F[k].name+' ('+S.by[k]+' on '+S.obj+'). Ask: what touches it, and does Earth pull it?');}else if(placed[k]!==S.need[k]){ok=false;out.push(F[k].name+' points the wrong way. '+((S.dir&&S.dir[k])||genDir[k]));}else{good++;out.push('✓ '+F[k].name+', '+S.by[k]+' on '+S.obj+': correct.');}});
+    Object.keys(placed).forEach(k=>{if(S.need[k]==null){ok=false;extra++;out.push('Extra: '+F[k].name+'. '+((S.extra&&S.extra[k])||'Nothing provides this force here.'));}});
+    $(P+'Msg').className='msg '+(ok?'good':'bad');$(P+'Msg').innerHTML=(ok?'<b>Full credit.</b> Every arrow starts on the '+S.obj+', points the right way, and has a "who on whom" label.'+(S.rest?' It is at rest, so on a real FRQ draw the arrows so they cancel.':'')+'<br>':'')+out.join('<br>');if(opt.onResult)opt.onResult({ok:ok,good:good,need:Object.keys(S.need).length,extra:extra});}
+  $(P+'Check').onclick=check;
+  if(opt.hook)hooks[opt.hook]={enter(){render();}};
   render();
+}
+buildFBD('fbd',{hook:'s-fbd'});
+
+/* ---------------- SOLVE TOGETHER ---------------- */
+(function(){
+  const m=0.5,k=200,xc=0.1,mu=0.2,d=0.4,g=9.8,w=20,v0=2,Wf=mu*m*g*d,v1=Math.sqrt(2*(0.5*k*xc*xc-Wf)/m),ar=-mu*g,aramp=-g*0.5;
+  const t1=Math.PI/2/w,t2=t1+0.3/v0,t3=t2+(v1-v0)/ar,t4=t3+0.3/v1,t5=t4+v1/(-aramp),hTrue=(0.5*k*xc*xc-Wf)/(m*g);
+  const V=t=>t<t1?v0*Math.sin(w*t):t<t2?v0:t<t3?v0+ar*(t-t2):t<t4?v1:t<t5?v1+aramp*(t-t4):0;
+  const score={a:0,b:0,c1:0,c2:0,d:0,e:0};
+  function total(){return score.a+score.b+score.c1+score.c2+score.d+score.e;}
+  function upd(){const T=total();$('svFill').style.width=(T/12*100)+'%';$('svTxt').textContent=T+' / 12 points'+(T===12?'. Full marks!':'');
+    const parts={a:[score.a,2],b:[score.b,2],c:[score.c1+score.c2,2],d:[score.d,2],e:[score.e,4]};
+    [...$('svSegs').children].forEach(s=>{const p=parts[s.dataset.p];s.textContent=s.dataset.p+' '+p[0]+'/'+p[1];s.className=p[0]===p[1]?'full':(p[0]>0?'some':'');});}
+  function earn(key,val,max){if(val>score[key]){score[key]=Math.min(max,val);upd();}}
+  function setMsg(id,cls,html){const e=$(id);e.className='msg '+(cls||'');e.innerHTML=html;}
+  document.querySelectorAll('#s-solve .hintb').forEach(b=>b.addEventListener('click',()=>{const h=b.closest('.part').querySelector('.hintx');h.classList.toggle('open');b.textContent=h.classList.contains('open')?'Hide hint':'Hint';}));
+
+  /* animation */
+  const s=$('svAnim');const X0=110,S=500,FY=190,rampX=X0+1.04*S,ang=Math.PI/6;
+  E('line',{x1:20,y1:120,x2:20,y2:FY,stroke:C.mute,'stroke-width':4},s);
+  E('polygon',{points:'20,'+FY+' '+rampX+','+FY+' 760,'+(FY-(760-rampX)*Math.tan(ang))+' 760,222 20,222',fill:'#1b212b',stroke:C.line},s);
+  const rx1=X0+0.34*S,rx2=X0+0.74*S;E('rect',{x:rx1,y:FY,width:rx2-rx1,height:8,fill:'rgba(239,91,75,.35)'},s);for(let x=rx1;x<rx2;x+=8)E('line',{x1:x,y1:FY+8,x2:x-5,y2:FY+16,stroke:C.catch},s);
+  T(s,rx1+50,FY+28,'rough patch, d = 0.40 m',{fill:C.catch,'font-size':11});T(s,rampX+20,FY+24,'frictionless 30\u00b0 ramp',{fill:C.cloud,'font-size':11});
+  const spring=E('polyline',{fill:'none',stroke:C.violet,'stroke-width':2.5,'stroke-linejoin':'round'},s);
+  const blk=E('g',{},s);E('rect',{x:-20,y:-30,width:40,height:30,rx:4,fill:C.raised,stroke:C.ink,'stroke-width':1.5},blk);T(blk,-4,-10,'m',{fill:C.ink,'font-size':12});
+  const vA=mkArrow(s,C.live,3);const vL=T(s,0,0,'',{fill:C.live,'font-size':11});
+  const hMark=E('g',{},s);const yTop=FY-hTrue*S;E('line',{x1:rampX-10,y1:yTop,x2:760,y2:yTop,stroke:C.lamp,'stroke-dasharray':'4 3'},hMark);T(hMark,rampX-34,yTop-4,'h = ?',{fill:C.lamp,'font-size':12,'font-weight':600});
+  // energy bars (J)
+  const eb=E('g',{transform:'translate(40,12)'},s);T(eb,0,8,'energy (J), total 1.0',{fill:C.faint,'font-size':10});
+  const ecols=[C.lamp,C.violet,C.cloud,C.catch],enames=['K','Us','Ug','Eth'];const ebars=ecols.map((c,i)=>{E('rect',{x:i*44,y:16,width:30,height:70,fill:'none',stroke:C.line},eb);T(eb,i*44+6,100,enames[i],{fill:c,'font-size':11});return E('rect',{x:i*44,width:30,fill:c},eb);});
+  function pos(t){ // center position along the track in m, and on ramp distance
+    if(t<t1)return {x:-0.1*Math.cos(w*t)+0.04,r:0};
+    if(t<t2)return {x:0.04+v0*(t-t1),r:0};
+    if(t<t3){const u=t-t2;return {x:0.34+v0*u+0.5*ar*u*u,r:0};}
+    if(t<t4)return {x:0.74+v1*(t-t3),r:0};
+    const u=Math.min(t,t5)-t4;return {x:1.04,r:v1*u+0.5*aramp*u*u};}
+  let t=0,playing=false;
+  function draw(){const p=pos(t),v=V(t);let cx,cy,rot=0;
+    if(p.r>0||t>=t4){cx=rampX+p.r*S*Math.cos(ang);cy=FY-p.r*S*Math.sin(ang);rot=-30;}else{cx=X0+p.x*S;cy=FY;}
+    blk.setAttribute('transform','translate('+cx+','+cy+') rotate('+rot+')');
+    const sEnd=t<t1?cx-20:X0;let pts='20,175';for(let i=1;i<14;i++){pts+=' '+(20+(sEnd-20)*i/14)+','+(175+(i%2?-9:9));}pts+=' '+sEnd+',175';spring.setAttribute('points',pts);
+    const dir=rot?{x:Math.cos(ang),y:-Math.sin(ang)}:{x:1,y:0};const bx=cx-dir.y*44,by=cy-44+(rot?8:0);vA.set(bx,by,bx+dir.x*v*30,by+dir.y*v*30);vL.textContent=v>0.05?'v = '+v.toFixed(2)+' m/s':'v = 0';vL.setAttribute('x',bx-10);vL.setAttribute('y',by-10);
+    hMark.style.display=t>=t5-0.002?'':'none';
+    const xs=t<t1?-0.1*Math.cos(w*t):0;const Us=0.5*k*xs*xs,K=0.5*m*v*v;let Eth=0;if(t>=t2)Eth=t>=t3?Wf:mu*m*g*(p.x-0.34);const Ug=Math.max(0,1-Us-K-Eth);
+    [K,Us,Ug,Eth].forEach((val,i)=>{const hh=Math.max(0,val)*70;ebars[i].setAttribute('y',86-hh);ebars[i].setAttribute('height',hh);});
+    $('svT').value=t;$('svTo').textContent='t = '+t.toFixed(3)+' s';
+    const st=t<t1?['Spring pushing','The spring pushes the block; the push gets weaker as the spring relaxes. U<sub>s</sub> turns into K.']:t<t2?['Smooth floor','No friction, no horizontal force: constant speed 2.0 m/s.']:t<t3?['Rough patch','Kinetic friction (left) slows the block at a steady 1.96 m/s\u00b2. K turns into E<sub>th</sub>.']:t<t4?['Smooth floor again','Constant speed again, now 1.56 m/s.']:t<t5-0.002?['Up the ramp','Gravity\u2019s pull along the ramp slows it at 4.9 m/s\u00b2. K turns into U<sub>g</sub>.']:['Top: stops for an instant','All of the remaining energy is now U<sub>g</sub> = mgh.'];
+    $('svStage').innerHTML='<b>'+st[0]+':</b> '+st[1]+' <span class="small">(slow motion, 5x)</span>';
+    cursor.setAttribute('x1',gx(t));cursor.setAttribute('x2',gx(t));}
+  $('svT').addEventListener('input',e=>{t=+e.target.value;playing=false;$('svPlay').textContent='Play';draw();});
+  $('svPlay').onclick=()=>{if(playing){playing=false;$('svPlay').textContent='Play';return;}if(t>=t5-0.001)t=0;playing=true;$('svPlay').textContent='Pause';if(reduce){t=t5;playing=false;$('svPlay').textContent='Play';draw();}};
+  $('svT').max=t5.toFixed(3);
+
+  /* (a) FBD */
+  buildFBD('sf',{auto:true,SC:[{name:'Block on the rough patch',story:'The block slides <b>to the right</b> across the rough patch. The spring is no longer touching it.',inc:0,obj:'block',need:{g:270,n:90,f:180},by:{g:'Earth',n:'floor',t:'rope',f:'floor',a:'spring'},
+    extra:{a:'The spring stopped touching the block before the rough patch. Moving right does NOT need a force to the right.',t:'There is no rope or string.'},dir:{f:'Kinetic friction points opposite the sliding: the block moves right, so friction points left.'}}],
+    onResult:r=>{const pts=r.ok?2:((r.good===r.need&&r.extra>0)||(r.good===r.need-1&&r.extra===0))?1:0;earn('a',pts,2);}});
+
+  /* (b) sketch */
+  const gs=$('sgSvg');const G={l:56,r:740,t:20,b:250},TM=1.0,VM=2.4;
+  function gx(tt){return G.l+tt/TM*(G.r-G.l);}function gy(v){return G.b-v/VM*(G.b-G.t);}
+  const bands=[[0,t1,'spring','rgba(195,139,255,.14)'],[t1,t2,'smooth','rgba(255,255,255,.03)'],[t2,t3,'rough','rgba(239,91,75,.13)'],[t3,t4,'smooth','rgba(255,255,255,.03)'],[t4,t5,'ramp','rgba(127,178,255,.13)']];
+  bands.forEach(b=>{E('rect',{x:gx(b[0]),y:G.t,width:gx(b[1])-gx(b[0]),height:G.b-G.t,fill:b[3]},gs);T(gs,gx(b[0])+4,G.t+14,b[2],{fill:C.mute,'font-size':11});});
+  for(let v=0;v<=2.4001;v+=0.5){E('line',{x1:G.l,y1:gy(v),x2:G.r,y2:gy(v),stroke:C.grid},gs);T(gs,G.l-8,gy(v)+4,v.toFixed(1),{'font-size':11,fill:C.faint,'text-anchor':'end'});}
+  for(let tt=0;tt<=1.0001;tt+=0.2)T(gs,gx(tt)-8,G.b+16,tt.toFixed(1),{'font-size':11,fill:C.faint});
+  E('line',{x1:G.l,y1:G.b,x2:G.r,y2:G.b,stroke:C.mute,'stroke-width':1.5},gs);E('line',{x1:G.l,y1:G.t,x2:G.l,y2:G.b,stroke:C.mute,'stroke-width':1.5},gs);
+  T(gs,G.r-40,G.b+34,'t (s)',{fill:C.ink,'font-size':12});T(gs,6,G.t+4,'v (m/s)',{fill:C.ink,'font-size':12});
+  let dd='';for(let i=0;i<=300;i++){const tt=t5*i/300;dd+=(i?'L':'M')+gx(tt)+','+gy(V(tt));}
+  const truth=E('path',{d:dd,fill:'none',stroke:C.live,'stroke-width':3,'stroke-dasharray':'7 5',opacity:.9},gs);truth.style.display='none';
+  const ink=E('polyline',{fill:'none',stroke:C.lamp,'stroke-width':3.5,'stroke-linejoin':'round','stroke-linecap':'round'},gs);
+  const cursor=E('line',{y1:G.t,y2:G.b,stroke:C.ink,'stroke-dasharray':'3 3',opacity:.6},gs);
+  let stroke=[],drawing=false;
+  function addPt(e){const q=svgPt(gs,e.clientX,e.clientY);const tt=(q.x-G.l)/(G.r-G.l)*TM,v=(G.b-q.y)/(G.b-G.t)*VM;if(tt<0||tt>TM)return;stroke.push([tt,Math.max(0,Math.min(VM,v))]);ink.setAttribute('points',stroke.map(p=>gx(p[0])+','+gy(p[1])).join(' '));}
+  gs.addEventListener('pointerdown',e=>{drawing=true;stroke=[];gs.setPointerCapture(e.pointerId);addPt(e);e.preventDefault();});
+  gs.addEventListener('pointermove',e=>{if(drawing)addPt(e);});
+  const stop=()=>{drawing=false;};gs.addEventListener('pointerup',stop);gs.addEventListener('pointercancel',stop);
+  function interp(arr,tt){if(tt<arr[0][0]||tt>arr[arr.length-1][0])return null;for(let i=1;i<arr.length;i++){if(arr[i][0]>=tt){const a=arr[i-1],b=arr[i];const f=b[0]===a[0]?0:(tt-a[0])/(b[0]-a[0]);return a[1]+f*(b[1]-a[1]);}}return arr[arr.length-1][1];}
+  $('sgCheck').onclick=()=>{if(stroke.length<5){setMsg('sgMsg','warn','Draw your graph first: press and drag from left to right.');return;}
+    const arr=stroke.slice().sort((a,b)=>a[0]-b[0]);const cov=(Math.min(t5,arr[arr.length-1][0])-Math.max(0,arr[0][0]))/t5;
+    if(cov<0.8){setMsg('sgMsg','warn','Your sketch covers only '+Math.round(cov*100)+'% of the motion. Draw from t = 0 until the block stops on the ramp.');return;}
+    let err=0,n=0;for(let i=0;i<=80;i++){const tt=t5*i/80;const v=interp(arr,tt);if(v!=null){err+=Math.abs(v-V(tt));n++;}}err/=n;
+    const sc=Math.max(0,Math.round(100*(1-err/0.5)));
+    const want=['up','flat','down','flat','down'],names=['spring','smooth floor','rough patch','smooth floor','ramp'];const got=[];const slopes=[];
+    bands.forEach((b,i)=>{const a=interp(arr,b[0]+0.15*(b[1]-b[0])),z=interp(arr,b[1]-0.15*(b[1]-b[0]));if(a==null||z==null){got.push('?');slopes.push(0);return;}const dv=z-a;slopes.push(dv/(0.7*(b[1]-b[0])));got.push(dv>0.18?'up':dv<-0.18?'down':'flat');});
+    if(want[0]==='up'&&got[0]==='?'){got[0]=interp(arr,t1)!=null&&interp(arr,t1)>1.4?'up':'?';}
+    let right=0;const notes=[];got.forEach((gg,i)=>{if(gg===want[i])right++;else notes.push('On the <b>'+names[i]+'</b> the line should go <b>'+want[i]+'</b>'+(gg==='?'?' (no sketch there)':', yours goes '+gg)+'.');});
+    const steeper=slopes[4]<slopes[2]-0.5;if(!steeper&&got[4]==='down'&&got[2]==='down')notes.push('The ramp part should be <b>steeper</b> than the rough patch: 4.9 m/s\u00b2 vs 1.96 m/s\u00b2.');
+    const pts=(sc>=65&&right===5&&steeper)?2:(sc>=45||right>=4)?1:0;earn('b',pts,2);
+    setMsg('sgMsg',pts===2?'good':pts===1?'warn':'bad','Match score: <b>'+sc+'%</b>. Stage shapes right: '+right+' / 5. Points: '+pts+' / 2.'+(notes.length?'<br>'+notes.join('<br>'):'<br>Every stage has the right shape, and the ramp is steeper than the rough patch.'));};
+  $('sgClear').onclick=()=>{stroke=[];ink.setAttribute('points','');setMsg('sgMsg','','Draw first, then press Check.');};
+  $('sgShow').onclick=()=>{const on=truth.style.display==='none';truth.style.display=on?'':'none';$('sgShow').textContent=on?'Hide correct graph':'Show correct graph';};
+
+  /* (c) tiles */
+  const tiles=[['Us','\\tfrac12 kx^2'],['K','\\tfrac12 mv^2'],['Ug','mgh'],['fr','\\mu mgd'],['f0','\\mu mg'],['kx','kx'],['mgd','mgd']];
+  const tileBox=$('scTiles');let pick=null;const slots=[...document.querySelectorAll('#s-solve .slot')];const filled=[null,null,null];
+  tiles.forEach(([id,tx])=>{const b=document.createElement('button');b.className='tile';b.dataset.id=id;b.dataset.tex=tx;b.innerHTML='\\('+tx+'\\)';b.onclick=()=>{pick=pick===id?null:id;[...tileBox.children].forEach(x=>x.classList.toggle('sel',x.dataset.id===pick));};tileBox.appendChild(b);});
+  function texInto(el,tx){if(window.katex)katex.render(tx,el,{throwOnError:false});else el.textContent=tx;}
+  function checkEq(){if(filled.some(f=>!f)){setMsg('scMsg1','','Fill all three boxes.');return;}
+    const ok=filled[0]==='Us'&&((filled[1]==='Ug'&&filled[2]==='fr')||(filled[1]==='fr'&&filled[2]==='Ug'));
+    if(ok){earn('c1',1,1);setMsg('scMsg1','good','Yes: \\(\\tfrac12 kx^2 = mgh + \\mu mgd\\). Spring energy at the start = gravitational energy at the top + thermal energy from friction (\\(f\\,d = \\mu F_N d = \\mu mgd\\)).');}
+    else{let why='Not yet. ';if(filled[0]!=='Us')why+='At the start the block is at rest against the compressed spring: all the energy is spring energy \\(\\tfrac12 kx^2\\). ';
+      if(!filled.slice(1).includes('Ug'))why+='At the top it stops for an instant (K = 0) at height h: \\(mgh\\). ';if(!filled.slice(1).includes('fr'))why+='Friction removes force \\(\\times\\) distance \\(= \\mu mg \\cdot d\\). ';setMsg('scMsg1','bad',why);}
+    if(window.renderMathInElement)renderMathInElement($('scMsg1'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
+  slots.forEach((sl,i)=>sl.onclick=()=>{if(!pick){if(filled[i]){filled[i]=null;sl.textContent='?';sl.classList.remove('full');}return;}const tx=tiles.find(x=>x[0]===pick)[1];filled[i]=pick;texInto(sl,tx);sl.classList.add('full');pick=null;[...tileBox.children].forEach(x=>x.classList.remove('sel'));checkEq();});
+  const opts=[['h = \\dfrac{kx^2}{2mg} - \\mu d',true,'Correct: divide every term of \\(\\tfrac12 kx^2 = mgh + \\mu mgd\\) by \\(mg\\).'],['h = \\dfrac{kx^2}{2mg} + \\mu d',false,'Friction takes energy away, so it must make h smaller, not bigger.'],['h = \\dfrac{kx - \\mu mgd}{mg}',false,'Spring energy is \\(\\tfrac12 kx^2\\), not \\(kx\\) (that is the spring force).'],['h = \\dfrac{kx^2}{2g} - \\mu m d',false,'Check units: every term must be in meters. Divide all of it by \\(mg\\), not just g.']];
+  const pickBox=$('scPick');opts.forEach(o=>{const b=document.createElement('button');b.className='tile wide';b.innerHTML='\\('+o[0]+'\\)';b.onclick=()=>{[...pickBox.children].forEach(x=>x.classList.remove('good','bad'));b.classList.add(o[1]?'good':'bad');if(o[1])earn('c2',1,1);setMsg('scMsg2',o[1]?'good':'bad',o[2]);if(window.renderMathInElement)renderMathInElement($('scMsg2'),{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});};pickBox.appendChild(b);});
+
+  /* (d) number */
+  $('sdCheck').onclick=()=>{const raw=($('sdVal').value||'').replace(',','.').trim();const val=parseFloat(raw);const u=$('sdUnit').value;
+    if(isNaN(val)){setMsg('sdMsg','warn','Type a number first.');return;}
+    const inM=u==='cm'?val/100:val;const close=(x)=>Math.abs(x-hTrue)<=0.006||Math.abs(x-0.12)<=0.002;
+    if((u==='m'||u==='cm')&&close(inM)){earn('d',2,2);setMsg('sdMsg','good','Correct: \u00bd(200)(0.10)\u00b2 = 1.0 J; friction takes (0.20)(0.50)(9.8)(0.40) = 0.392 J; 0.608 J = (0.50)(9.8)h, so <b>h = 0.124 m = 12.4 cm</b>. (With g = 10, 0.12 m is also accepted.)');return;}
+    if(close(val)||close(val/100)){earn('d',1,2);setMsg('sdMsg','warn','The number is right but the unit is not. h is a height: meters (or centimeters). 1 of 2 points.');return;}
+    if(Math.abs(inM-0.204)<0.01)setMsg('sdMsg','bad','0.204 m is the height with NO friction. Subtract the 0.392 J friction takes.');
+    else if(Math.abs(inM-0.284)<0.01)setMsg('sdMsg','bad','You added the friction term. Friction removes energy, so h gets smaller.');
+    else setMsg('sdMsg','bad','Not yet. Use h = kx\u00b2/(2mg) \u2212 \u03bcd = (200)(0.10)\u00b2/(2 \u00d7 0.50 \u00d7 9.8) \u2212 (0.20)(0.40).');};
+
+  /* (e) paragraph */
+  const rules=[s=>/(less|lower|smaller|under|below|not even)\s+(than\s+)?half/i.test(s)||/less than (h ?\/ ?2|0\.06)/i.test(s),
+    s=>/energy/i.test(s)&&/(conserv|work|thermal|heat|transfer|lost|loses|removes|takes)/i.test(s),
+    s=>/(twice|double|2 ?times|two times|2 ?x)/i.test(s)&&/(friction|thermal|lost|loss|work|remov|energy)/i.test(s),
+    s=>/(kx|½ ?k|1\/2 ?k|μ ?d|mu ?d|2 ?μ|0\.216|0\.22|0\.044|4\.4|0\.784|0\.78|0\.608|0\.6\b|same (spring|starting|initial)|spring energy (is |stays )?(the )?same)/i.test(s)];
+  const rub=[...$('seRub').children];
+  $('seText').addEventListener('input',()=>{const s=$('seText').value;let n=0;rules.forEach((r,i)=>{const ok=r(s);rub[i].classList.toggle('got',ok);rub[i].querySelector('.box').textContent=ok?'\u2713':'';if(ok)n++;});earn('e',n,4);});
+  const modelE='<b>Model paragraph:</b> The block rises to <b>less than half</b> of h. The spring still gives the same 1.0 J (\u00bdkx\u00b2 is unchanged), but the work done by friction is \u03bcmgd, so doubling d <b>doubles</b> the energy turned into thermal energy: 0.392 J becomes 0.784 J. Only 0.216 J is left for mgh, which is less than half of the 0.608 J before. In the expression h = kx\u00b2/(2mg) \u2212 \u03bcd, the first term stays 0.204 m and we now subtract 2\u03bcd = 0.16 m, so h = 0.044 m, which is less than h/2 = 0.062 m. Halving h would need the whole expression halved, but only the friction term changed.';
+  $('seModel').onclick=()=>{const b=$('seModelBox');const on=b.style.display==='none';b.style.display=on?'':'none';b.innerHTML=modelE;$('seModel').textContent=on?'Hide model paragraph':'Reveal model paragraph';};
+
+  /* full model */
+  $('svAll').onclick=()=>{const f=$('svFull');const on=f.style.display==='none';f.style.display=on?'':'none';$('svAll').textContent=on?'Hide the full model answer':'Reveal the full model answer';if(!on)return;
+    f.innerHTML='<ol class="tsteps" style="margin:0"><li class="show"><b class="n">a</b>Three forces on the block: \\(F_g\\), Earth on block (down); \\(F_N\\), floor on block (up, same length); \\(F_f\\), floor on block (left, friction). No force to the right: the spring is no longer touching it.<span class="pt">2 pts</span></li>'+
+    '<li class="show"><b class="n">b</b>v-t: rises from 0 to 2.0 m/s along a curve that flattens (spring force shrinks), flat at 2.0 m/s, straight line down to 1.56 m/s on the rough patch (slope \u22121.96 m/s\u00b2), flat at 1.56 m/s, then a steeper straight line down to 0 on the ramp (slope \u22124.9 m/s\u00b2).<span class="pt">2 pts</span></li>'+
+    '<li class="show"><b class="n">c</b>\\(\\tfrac12 kx^2 = mgh + \\mu mgd \\Rightarrow h = \\dfrac{kx^2}{2mg} - \\mu d\\)<span class="pt">2 pts</span></li>'+
+    '<li class="show"><b class="n">d</b>\\(h = \\dfrac{(200\\ \\text{N/m})(0.10\\ \\text{m})^2}{2(0.50\\ \\text{kg})(9.8\\ \\text{m/s}^2)} - (0.20)(0.40\\ \\text{m}) = 0.204\\ \\text{m} - 0.080\\ \\text{m} = 0.12\\ \\text{m}\\) (12.4 cm)<span class="pt">2 pts</span></li>'+
+    '<li class="show"><b class="n">e</b>'+modelE.replace('<b>Model paragraph:</b> ','')+'<span class="pt">4 pts</span></li></ol>';
+    truth.style.display='';$('sgShow').textContent='Hide correct graph';
+    if(window.renderMathInElement)renderMathInElement(f,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});};
+  $('svReset').onclick=()=>{Object.keys(score).forEach(k2=>score[k2]=0);upd();$('sfClear').click();setMsg('sfMsg','','Place the forces. Feedback appears as you go.');$('sgClear').click();truth.style.display='none';$('sgShow').textContent='Show correct graph';
+    filled.fill(null);slots.forEach(sl=>{sl.textContent='?';sl.classList.remove('full');});setMsg('scMsg1','','Build: starting energy = energy at the top + energy lost to friction.');setMsg('scMsg2','','');[...pickBox.children].forEach(x=>x.classList.remove('good','bad'));
+    $('sdVal').value='';$('sdUnit').value='';setMsg('sdMsg','','');$('seText').value='';rub.forEach(r=>{r.classList.remove('got');r.querySelector('.box').textContent='';});$('seModelBox').style.display='none';$('svFull').style.display='none';$('svAll').textContent='Reveal the full model answer';t=0;draw();};
+  setMsg('sfMsg','','Place the forces. Feedback appears as you go.');
+  hooks['s-solve']={enter(){draw();},leave(){playing=false;$('svPlay').textContent='Play';},frame(dt){if(!playing)return;t=Math.min(t5,t+dt/5);if(t>=t5){playing=false;$('svPlay').textContent='Play';}draw();}};
+  window.__solve={score,total,V,t5,hTrue};
+  upd();draw();
 })();
 
 /* ---------------- KaTeX + start ---------------- */
