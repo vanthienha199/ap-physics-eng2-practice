@@ -287,6 +287,32 @@ h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
   </div>
 </div></section>
 
+<!-- FUNDAMENTALS KIN -->
+<section class="slide" data-title="Fundamentals: Δx = v0·t + ½·a·t²" id="f-kin"><div class="wrap">
+  <span class="kicker t1">Fundamentals first · braking without going backward</span>
+  <h2>Δx = v<sub>0</sub>t + ½at²: the no-brake distance, plus (or minus) the extra.</h2>
+  <div class="story"><b>Think of it like this</b> You drive at 4 m/s. If you did not brake, in 2 s you would go 4 × 2 = <b>8 m</b>. Braking (a = −2 m/s²) steals ½(−2)(2²) = <b>−4 m</b> of that. So you still go <b>forward 8 − 4 = 4 m</b>. A negative ½at² is not "going backward". It is "a bit less far than with no brakes".</div>
+  <div class="ctrl"><label for="kV" class="small">v<sub>0</sub></label><input type="range" id="kV" min="0" max="10" step="0.5" value="4"><output id="kVo"></output></div>
+  <div class="ctrl"><label for="kA" class="small">a</label><input type="range" id="kA" min="-4" max="4" step="0.5" value="-2"><output id="kAo"></output></div>
+  <div class="ctrl"><button class="btn pri sm" id="kPlay">Play</button><label for="kT" class="small">t</label><input type="range" id="kT" min="0" max="2" step="0.01" value="2"><output id="kTo"></output></div>
+  <div class="svgbox"><div class="cap">the car (it only moves forward)</div><svg id="kTrack" viewBox="0 0 700 90"></svg></div>
+  <div class="split" style="margin-top:12px">
+    <div class="svgbox"><div class="cap">two pieces side by side, then the total</div><svg id="kBars" viewBox="0 0 460 260"></svg></div>
+    <div class="svgbox"><div class="cap">v-t: area = Δx (rectangle v<sub>0</sub>t, plus or minus the triangle)</div><svg id="kVt" viewBox="0 0 460 260"></svg></div>
+  </div>
+  <div class="msg" id="kMsg" style="margin-top:10px"></div>
+  <div class="check" data-ans="1">
+    <p class="q"><b>Check 1:</b> a car at 10 m/s brakes with a = −2 m/s² for 3 s. How far does it go?</p>
+    <div class="opts"><button data-fb="30 m is the no-brake distance only. Add the extra: ½(−2)(3²) = −9 m.">30 m</button><button data-fb="Yes. 10 × 3 = 30 m with no brakes, plus ½(−2)(3²) = −9 m. Total 21 m, still forward.">21 m</button><button data-fb="That added +9. With a = −2 the extra is negative: 30 − 9.">39 m</button><button data-fb="That is only the extra piece (and with the sign dropped). The car still goes 30 − 9 = 21 m forward.">9 m</button></div>
+    <div class="cfb"></div>
+  </div>
+  <div class="check" data-ans="1">
+    <p class="q"><b>Check 2:</b> a bike at 3 m/s speeds up with a = +1 m/s² for 4 s. How far does it go?</p>
+    <div class="opts"><button data-fb="12 m is v0·t only. Speeding up adds ½(1)(4²) = 8 m.">12 m</button><button data-fb="Yes. 3 × 4 = 12 m, plus ½(1)(4²) = 8 m. Total 20 m.">20 m</button><button data-fb="Check the extra: ½ × 1 × 4² = 8, not 4.">16 m</button><button data-fb="The extra is ½at² = 8 m: square the time first.">14 m</button></div>
+    <div class="cfb"></div>
+  </div>
+</div></section>
+
 <!-- FUNDAMENTALS 3 -->
 <section class="slide" data-title="Fundamentals 3: forces and which way they point" id="f-force"><div class="wrap">
   <span class="kicker t1">Fundamentals first · 3 of 4</span>
@@ -1664,6 +1690,44 @@ function hintBtns(slideId){document.querySelectorAll('#'+slideId+' .hintb').forE
   rubric('pdText','pdRub',[x=>/(twice|double|2 ?times|two times|more)/i.test(x)&&/(friction|thermal|work|energy|lost|loses|remov)/i.test(x),x=>/(interval ?2|drop|graph|slope|steep|E_?f|lower|longer)/i.test(x)],n=>{if(n===2)M.earn('d2',1);});
   $('pdModel').onclick=()=>{const b=$('pdModelBox');const on=b.style.display==='none';b.style.display=on?'':'none';b.innerHTML='<b>Less than.</b> Friction does work μ<sub>k</sub>mgd on the rough floor. Doubling d doubles the energy turned into thermal energy, so less energy is left to store in the spring (½kx<sub>max</sub>² is smaller). On the graph from (c), the drop in interval 2 would be <b>twice as big</b>, so E<sub>f</sub> is lower.';};
   window.__np={M};M.upd();
+})();
+
+/* f-kin */
+(function(){
+  let v0=4,a=-2,t=2,playing=false;
+  const tr=$('kTrack');const bars=$('kBars');const vt=$('kVt');
+  function tmax(){return a<0?Math.min(4,v0/(-a)):4;}
+  function draw(){
+    const TM=tmax();$("kT").max=TM.toFixed(2);if(t>TM)t=TM;
+    const nb=v0*t,ex=0.5*a*t*t,dx=nb+ex,v=v0+a*t;
+    $('kVo').textContent=v0.toFixed(1)+' m/s';$('kAo').textContent=(a>0?'+':'')+fmt(a,1)+' m/s²';$('kTo').textContent=t.toFixed(2)+' s';$('kT').value=t;
+    // track
+    while(tr.firstChild)tr.removeChild(tr.firstChild);
+    const R=Math.max(10,Math.ceil((Math.max(nb,dx)+2)/10)*10);const X=m=>30+m/R*640;
+    E('line',{x1:20,y1:66,x2:680,y2:66,stroke:C.mute,'stroke-width':2},tr);for(let m=0;m<=R;m+=R/10){E('line',{x1:X(m),y1:66,x2:X(m),y2:72,stroke:C.faint},tr);T(tr,X(m)-6,86,String(Math.round(m)),{fill:C.faint,'font-size':10});}
+    E('line',{x1:X(nb),y1:30,x2:X(nb),y2:66,stroke:C.cloud,'stroke-dasharray':'4 3'},tr);T(tr,X(nb)-30,24,'no brakes',{fill:C.cloud,'font-size':11});
+    const car=mkCar(tr);car.setAttribute('transform','translate('+X(dx)+',66)');T(tr,X(dx)-24,42,'Δx = '+dx.toFixed(1)+' m',{fill:C.lamp,'font-size':12,'font-weight':600});
+    // bars
+    while(bars.firstChild)bars.removeChild(bars.firstChild);const mid=150,BS=100/Math.max(10,Math.max(Math.abs(nb),Math.abs(ex),Math.abs(dx)));
+    E('line',{x1:20,y1:mid,x2:440,y2:mid,stroke:C.mute,'stroke-width':1.5},bars);
+    [[nb,'v₀·t','no-brake distance',C.cloud],[ex,'½at²','extra',ex<0?C.catch:C.live],[dx,'Δx','total',C.lamp]].forEach(([val,l1,l2,col],i)=>{const x=50+i*135,h=val*BS;E('rect',{x:x,y:h>=0?mid-h:mid,width:80,height:Math.abs(h),rx:4,fill:col,opacity:.85},bars);
+      T(bars,x+40,h>=0?mid-h-8:mid-h+18,(val>=0?'':'−')+Math.abs(val).toFixed(1)+' m',{fill:C.ink,'font-size':13,'text-anchor':'middle','font-weight':600});T(bars,x+40,248,l1,{fill:col,'font-size':13,'text-anchor':'middle'});T(bars,x+40,232,l2,{fill:C.faint,'font-size':10,'text-anchor':'middle'});
+      if(i<2)T(bars,x+107,mid+5,i===0?(ex<0?'−':'+'):'=',{fill:C.ink,'font-size':20,'text-anchor':'middle'});});
+    // v-t
+    while(vt.firstChild)vt.removeChild(vt.firstChild);const G={l:50,r:440,t:20,b:220};const vm=Math.max(4,v0+Math.max(0,a)*4)+1;const xs=q=>G.l+q/4*(G.r-G.l),ys=q=>G.b-q/vm*(G.b-G.t);
+    E('line',{x1:G.l,y1:G.b,x2:G.r,y2:G.b,stroke:C.mute,'stroke-width':1.5},vt);E('line',{x1:G.l,y1:G.t,x2:G.l,y2:G.b,stroke:C.mute,'stroke-width':1.5},vt);T(vt,G.l+6,G.t+10,'v (m/s)',{fill:C.ink,'font-size':12});T(vt,G.r-30,G.b-6,'t (s)',{fill:C.ink,'font-size':12});
+    for(let q=0;q<=4;q++)T(vt,xs(q)-3,G.b+16,String(q),{fill:C.faint,'font-size':11});
+    E('polygon',{points:xs(0)+','+ys(0)+' '+xs(0)+','+ys(v0)+' '+xs(t)+','+ys(v)+' '+xs(t)+','+ys(0),fill:'rgba(242,169,59,.35)'},vt);
+    E('rect',{x:xs(0),y:ys(v0),width:xs(t)-xs(0),height:ys(0)-ys(v0),fill:'none',stroke:C.cloud,'stroke-dasharray':'5 4','stroke-width':2},vt);
+    if(Math.abs(a)>0)E('polygon',{points:xs(0)+','+ys(v0)+' '+xs(t)+','+ys(v0)+' '+xs(t)+','+ys(v),fill:a<0?'rgba(239,91,75,.45)':'rgba(95,208,138,.45)'},vt);
+    E('line',{x1:xs(0),y1:ys(v0),x2:xs(t),y2:ys(v),stroke:C.ink,'stroke-width':2.5},vt);T(vt,G.l-8,ys(v0)+4,'v₀',{fill:C.ink,'font-size':12,'text-anchor':'end'});
+    const m=$('kMsg');m.className='msg '+(a<0?'warn':'');
+    m.innerHTML='Δx = v₀t + ½at² = ('+v0.toFixed(1)+')('+t.toFixed(2)+') + ½('+fmt(a,1)+')('+t.toFixed(2)+'²) = '+nb.toFixed(1)+' '+(ex<0?'−':'+')+' '+Math.abs(ex).toFixed(1)+' = <b>'+dx.toFixed(1)+' m</b>. Velocity now: '+v.toFixed(1)+' m/s.<br>'+(a<0?'<b>Negative a means slowing down, not going backward</b>, as long as v stays above 0. The red triangle is the distance the brakes "steal" from the blue rectangle.'+(t>=tmax()-0.001&&a<0&&v0/(-a)<=4?' Here v reaches 0 at t = '+(v0/(-a)).toFixed(1)+' s: the car stops (brakes do not push it backward), so the time slider ends there.':''):(a>0?'Positive a: the extra ½at² is added, so it goes farther than with no push.':'a = 0: no extra piece. Steady speed, so Δx = v₀t.'));}
+  $('kV').addEventListener('input',e=>{v0=+e.target.value;draw();});$('kA').addEventListener('input',e=>{a=+e.target.value;draw();});
+  $('kT').addEventListener('input',e=>{t=+e.target.value;playing=false;$('kPlay').textContent='Play';draw();});
+  $('kPlay').onclick=()=>{if(playing){playing=false;$('kPlay').textContent='Play';return;}if(t>=tmax()-0.001)t=0;playing=true;$('kPlay').textContent='Pause';if(reduce){t=tmax();playing=false;$('kPlay').textContent='Play';draw();}};
+  hooks['f-kin']={enter(){draw();},leave(){playing=false;$('kPlay').textContent='Play';},frame(dt){if(!playing)return;t=Math.min(tmax(),t+dt*0.8);if(t>=tmax()){playing=false;$('kPlay').textContent='Play';}draw();}};
+  draw();
 })();
 
 /* ---------------- KaTeX + start ---------------- */
