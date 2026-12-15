@@ -399,7 +399,7 @@ html.v3ok .v3wrap{display:block;position:sticky;top:-26px;z-index:6;margin:4px 0
 html.v3ok .v3wrap.nostick{position:relative;top:auto;z-index:1;margin:6px 0 12px}
 html.v3ok .v3wrap.v3off{display:none}
 .v3{position:relative;height:clamp(240px,44vh,430px);overflow:hidden;background:radial-gradient(90% 120% at 20% 0%,rgba(242,169,59,.10),transparent 60%),#0b0e14}
-.v3wrap.nostick .v3{height:clamp(220px,34vh,320px)}
+.v3wrap.nostick .v3{height:clamp(260px,40vh,360px)}
 .v3 canvas.v3c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .v3tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .v3tag{position:absolute;left:0;top:0;font:600 11.5px/1 var(--mono);letter-spacing:.02em;color:var(--ink);background:rgba(14,17,23,.8);border:1px solid var(--line);padding:5px 9px 5px 8px;border-radius:999px;white-space:nowrap;will-change:transform}
@@ -758,6 +758,7 @@ html.v3ok .slide:has(.v3wrap:not(.nostick)){scroll-padding-top:calc(clamp(240px,
 <section class="slide" data-title="Unit 4 · Circular motion: curve and loop lab" id="circ-lab"><div class="wrap">
   <span class="kicker" style="color:var(--catch)">Unit 4 of 6 · Circular motion · lab</span>
   <h2>Something real has to pull it to the center.</h2>
+  <div class="v3wrap" data-v3="circ-lab"><div class="v3"><div class="v3tags" aria-hidden="true"></div></div><div class="v3leg"></div></div>
   <div class="story"><b>Think of it like this</b> Swing a bucket on a rope. Your hand keeps pulling it <b>in</b>. Let go and the bucket flies off in a straight line along the edge of the circle, not outward. The pull toward the center is a job, and a real force has to do it: friction on a curve, gravity and the track on a loop, a rope on a bucket.</div>
   <div class="tabs" id="circMode"><button data-m="curve" class="on">Flat curve (friction)</button><button data-m="top">Top of a loop</button><button data-m="bot">Bottom of a dip</button></div>
   <div class="lab">
@@ -781,7 +782,7 @@ html.v3ok .slide:has(.v3wrap:not(.nostick)){scroll-padding-top:calc(clamp(240px,
   <ul class="trap"><li style="--i:0"><b>No "centrifugal force" on your FBD.</b> The centripetal force is not a new force. It is a job done by friction, tension, gravity or the normal force.</li><li style="--i:1"><b>Constant speed in a circle still accelerates.</b> a = v²/r points to the center. v points along the circle. Read radius vs diameter carefully.</li><li style="--i:2"><b>Squares.</b> v × 2 means a × 4. Distance × 2 means gravity ÷ 4. At the minimum speed at the top of a loop, F<sub>N</sub> = 0 and mg alone does the job.</li></ul>
   <div class="card" style="margin:14px 0 4px"><h3>Mini lab: gravity scaling</h3>
   <div class="story" style="margin:6px 0 10px"><b>Think of it like this</b> Gravity spreads out like light from a lamp. Twice as far away, the light covers 4 times the area, so each spot gets ¼ as much. That is why distance is <b>squared</b>.</div>
-  <div class="gmini"><div class="lab">
+  <div class="v3wrap nostick" data-v3="circ-check"><div class="v3"><div class="v3tags" aria-hidden="true"></div></div><div class="v3leg"></div></div><div class="gmini"><div class="lab">
     <div class="ctrl"><label class="small" for="gM1">mass 1 ×</label><input type="range" id="gM1" min="1" max="4" step="1" value="1"><output id="gM1o"></output></div>
     <div class="ctrl"><label class="small" for="gM2">mass 2 ×</label><input type="range" id="gM2" min="1" max="4" step="1" value="1"><output id="gM2o"></output></div>
     <div class="ctrl"><label class="small" for="gR">distance ×</label><input type="range" id="gR" min="1" max="4" step="1" value="1"><output id="gRo"></output></div>
@@ -831,6 +832,7 @@ html.v3ok .slide:has(.v3wrap:not(.nostick)){scroll-padding-top:calc(clamp(240px,
 <section class="slide" data-title="Unit 5 · Energy: pockets lab" id="energy-lab"><div class="wrap">
   <span class="kicker">Unit 5 of 6 · Work, energy, power, springs · lab</span>
   <h2>Follow the energy from tank to tank.</h2>
+  <div class="v3wrap" data-v3="energy-lab"><div class="v3"><div class="v3tags" aria-hidden="true"></div></div><div class="v3leg"></div></div>
   <div class="story"><b>Think of it like this</b> Energy is water in connected tanks. Up high, the water sits in the <b>height</b> tank (U<sub>g</sub>). As the block slides down, it flows into the <b>motion</b> tank (K). A spring is a <b>squeeze</b> tank (U<sub>s</sub>). Friction is a <b>leak</b> into a puddle on the floor (heat). The total only drops through the leak.</div>
   <div class="lab">
   <p class="draghint">Drag the block along the track, or press Play.</p>
@@ -900,6 +902,7 @@ html.v3ok .slide:has(.v3wrap:not(.nostick)){scroll-padding-top:calc(clamp(240px,
 <section class="slide" data-title="Unit 6 · Momentum: collision lab" id="mom-lab"><div class="wrap">
   <span class="kicker" style="color:#6fd3d3">Unit 6 of 6 · Momentum and collisions · lab</span>
   <h2>Momentum is passed around. The total stays.</h2>
+  <div class="v3wrap" data-v3="mom-lab"><div class="v3"><div class="v3tags" aria-hidden="true"></div></div><div class="v3leg"></div></div>
   <div class="story"><b>Think of it like this</b> Momentum is "how hard it is to stop". A slow truck and a fast baseball can be equally hard to stop. In a crash, the carts pass momentum to each other like a hot potato, but the <b>total</b> in the group never changes. Kinetic energy is different: in a sticky crash, some of it turns into dents, sound and heat.</div>
   <div class="tabs" id="momMode"><button data-m="stick" class="on">Sticky (they stick)</button><button data-m="el">Bouncy (elastic)</button></div>
   <div class="lab">
@@ -1802,7 +1805,7 @@ SCENES['force-elevator']=function(ctx){
   const sc=ctx.scene;sc.fog=new THREE.Fog(BG,12,30);lights(ctx,{hemi:1.5,moon:.5,fill:1.0});
   const K=.0024,frame=std({color:0xb9bec6,metalness:.8,roughness:.3}),dark=std({color:0x2a2f38,roughness:.6});
   const shaftTex=tex(512,1024,(x,w,h)=>{seed=9;x.fillStyle='#262b33';x.fillRect(0,0,w,h);for(let i=0;i<5000;i++){x.fillStyle=`rgba(${srnd(0,1)<.5?'255,255,255':'0,0,0'},${srnd(.03,.07)})`;x.fillRect(srnd(0,w),srnd(0,h),2,2);}
-    x.fillStyle='rgba(242,169,59,.55)';x.font='800 120px '+MONO;x.textAlign='center';for(let k=0;k<2;k++){x.fillText(String(4-k*2),w/2,h*(k/2)+300);}x.fillStyle='rgba(0,0,0,.5)';for(let k=0;k<2;k++)x.fillRect(0,h*k/2,w,26);},[1,1]);
+    x.fillStyle='rgba(242,169,59,.28)';x.font='800 96px '+MONO;x.textAlign='center';for(let k=0;k<2;k++){x.fillText(String(4-k*2),w/2,h*(k/2)+300);}x.fillStyle='rgba(0,0,0,.5)';for(let k=0;k<2;k++)x.fillRect(0,h*k/2,w,26);},[1,1]);
   shaftTex.wrapT=THREE.RepeatWrapping;
   const back=mesh(new THREE.PlaneGeometry(6,24),std({map:shaftTex,roughness:.95}),[0,2,-1.9],sc);back.castShadow=false;shaftTex.repeat.set(1,3);
   [-2.7,2.7].forEach(x=>{const w=mesh(new THREE.PlaneGeometry(4,24),std({color:0x1d2129,roughness:1,side:THREE.DoubleSide}),[x,2,0],sc);w.castShadow=w.receiveShadow=false;w.rotation.y=x<0?Math.PI/2:-Math.PI/2;});
@@ -1841,6 +1844,165 @@ SCENES['force-elevator']=function(ctx){
     if(aA.g.visible)pA.set('a = '+(S.a>0?'+':'')+fmt(S.a)+' m/s²',aA.tip());else pA.set('a = 0',new V(2.05,1.9,.9));
     pM.set(S.dir>0?'moving up':'moving down',new V(0,3.95,.6));
     ctx.check('scale = m(g + a)',FN,Math.round(Math.max(0,50*(9.8+S.a))),0);ctx.check('FN arrow',aN.g.visible?aN.len/K:0,Math.max(0,50*(9.8+S.a))*K<0.025?0:Math.max(0,50*(9.8+S.a)),1e-6);}};
+};
+
+
+/* ---------- Unit 4: round track, loop, dip ---------- */
+SCENES['circ-lab']=function(ctx){
+  room(ctx,{w:15,d:11,wallZ:-6.2,lamp:[-6.3,-4.6],lampTarget:[0,0,0],lampI:260,fog:[18,40]});
+  const sc=ctx.scene,R=4;
+  const trackTex=tex(1024,1024,(x,w,h)=>{x.clearRect(0,0,w,h);const c=w/2,k=c/4.75;x.fillStyle='#2b2f36';x.beginPath();x.arc(c,c,4.65*k,0,7);x.arc(c,c,3.35*k,0,7,true);x.fill();seed=4;for(let i=0;i<9000;i++){const a=srnd(0,7),r=srnd(3.35,4.65)*k;x.fillStyle=`rgba(255,255,255,${srnd(.02,.07)})`;x.fillRect(c+Math.cos(a)*r,c+Math.sin(a)*r,2,2);}
+    x.strokeStyle='#ece7dc';x.lineWidth=6;x.setLineDash([26,22]);x.beginPath();x.arc(c,c,R*k,0,7);x.stroke();x.setLineDash([]);x.strokeStyle='#d8d2c4';x.lineWidth=5;[4.62,3.38].forEach(r=>{x.beginPath();x.arc(c,c,r*k,0,7);x.stroke();});});
+  const curve=new THREE.Group(),top=new THREE.Group(),bot=new THREE.Group();sc.add(curve,top,bot);
+  const trk=new THREE.Mesh(new THREE.PlaneGeometry(9.5,9.5),new THREE.MeshStandardMaterial({map:trackTex,transparent:true,roughness:.8}));trk.rotation.x=-Math.PI/2;trk.position.y=.004;trk.receiveShadow=true;curve.add(trk);
+  const post=mesh(new THREE.ConeGeometry(.16,.5,16),std({color:0xece7dc,roughness:.4}),[0,.25,0],curve);ctx.solid('center post',post,'post');
+  const car=toyCar(ctx,0xd9534a,'car');sc.remove(car);curve.add(car);
+  const skidL=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V(),new V()]),new THREE.LineDashedMaterial({color:COL.red,dashSize:.2,gapSize:.15}));skidL.position.y=.02;curve.add(skidL);
+  // loop
+  const LC=new V(0,3.1,0),LR=2.5,rail=std({color:0xb9bec6,metalness:.8,roughness:.3});
+  [-.2,.2].forEach(z=>{const t=mesh(new THREE.TorusGeometry(LR,.05,10,96),rail,[0,LC.y,z],top);t.castShadow=false;});
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const tie=mesh(new THREE.BoxGeometry(.06,.06,.5),std({color:0x3a4150}),[Math.cos(a)*(LR+.09),LC.y+Math.sin(a)*(LR+.09),0],top);tie.rotation.z=a;}
+  const base=mesh(new THREE.BoxGeometry(1.2,.5,.9),std({map:woodTex(1,1),roughness:.6}),[0,.25,0],top);ctx.solid('loop base',base,'loopbase');
+  const cart=new THREE.Group();top.add(cart);const cartB=mesh(new RoundedBoxGeometry(.56,.26,.5,2,.05),std({color:0xd9534a,roughness:.4}),[0,0,0],cart);
+  const cw=new THREE.CylinderGeometry(.06,.06,.06,14);cw.rotateX(Math.PI/2);[[.18,.2],[-.18,.2],[.18,-.2],[-.18,-.2]].forEach(([x,z])=>mesh(cw,std({color:0x15171b}),[x,.19,z],cart));
+  const cy=LC.y+LR-.05-.12-.13;cart.position.set(0,cy,0);
+  const fallL=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:31},()=>new V())),new THREE.LineDashedMaterial({color:COL.red,dashSize:.12,gapSize:.1}));top.add(fallL);
+  // dip
+  const DC=new V(0,4.6,0),DR=4,a0=-Math.PI*5/6,a1=-Math.PI/6;
+  [-.29,.29].forEach(z=>{const t=mesh(new THREE.TorusGeometry(DR,.05,10,80,a1-a0),rail,[0,DC.y,z],bot);t.rotation.z=a0;t.castShadow=false;
+    [a0,a1].forEach(a=>{const px=Math.cos(a)*DR,py=DC.y+Math.sin(a)*DR;mesh(new THREE.CylinderGeometry(.05,.05,py-.05,10),std({color:0x3a4150}),[px,(py-.05)/2,z],bot);});});
+  const dbase=mesh(new THREE.BoxGeometry(.6,.55,.9),std({map:woodTex(1,1),roughness:.6}),[0,.275,0],bot);ctx.solid('dip base',dbase,'dipbase');
+  const dcar=toyCar(ctx,0xd9534a,'dcar');sc.remove(dcar);bot.add(dcar);dcar.position.set(0,DC.y-DR+.05,0);
+  const ctrM=new THREE.Mesh(new THREE.SphereGeometry(.07,16,10),basic(0xece7dc));sc.add(ctrM);
+  const aV=arrow(ctx,COL.vel),aF=arrow(ctx,COL.force),aF2=arrow(ctx,COL.force);
+  const pV=pill(ctx,COL.vel,null,'r'),pF=pill(ctx,COL.force,null,'r'),pF2=pill(ctx,COL.force,null,'l'),pC=pill(ctx,null,'dim'),pX=pill(ctx,COL.red,null,'b');
+  legend(ctx,[[COL.vel,'velocity v'],[COL.force,'force (the net force points to the center)']]);
+  ctx.sigObjs.push(car,cartB,aF.g,aV.g);
+  const VIEW={curve:{t:new V(0,0,.5),yaw:-8,pitch:36,w:9.4,h:6.0},top:{t:new V(0,3.15,0),yaw:-14,pitch:6,w:6.4,h:6.6},bot:{t:new V(0,2.5,0),yaw:-12,pitch:9,w:9.8,h:5.8}};
+  ctx.rate=1.6;setGoal(ctx,VIEW.curve);let mode=null;const P2=(x,y)=>new V((x-260)/130*R,0,(y-180)/130*R);
+  return {key:'circ',update(S){if(S.mode!==mode){mode=S.mode;curve.visible=mode==='curve';top.visible=mode==='top';bot.visible=mode==='bot';const g=VIEW[mode];ctx.goal.t.copy(g.t);Object.assign(ctx.goal,{yaw:g.yaw,pitch:g.pitch,w:g.w,h:g.h});}
+    aF2.g.visible=false;pF2.hide();pX.hide();
+    if(mode==='curve'){pF.side='r';let p,dir;if(S.skid){const k=S.skid;p=P2(k.x+k.ux*k.d,k.y+k.uy*k.d);dir=new V(k.ux,0,k.uy);const s0=P2(k.x,k.y);const pa=skidL.geometry.attributes.position;pa.setXYZ(0,s0.x,0,s0.z);pa.setXYZ(1,s0.x+dir.x*16,0,s0.z+dir.z*16);pa.needsUpdate=true;skidL.computeLineDistances();skidL.visible=true;}
+      else{p=new V(Math.cos(S.phi)*R,0,Math.sin(S.phi)*R);dir=new V(-Math.sin(S.phi),0,Math.cos(S.phi));skidL.visible=false;}
+      const over=Math.max(0,Math.abs(p.x)-7.3,Math.abs(p.z)-5.3);car.position.set(p.x,-over*over*2.5,p.z);car.visible=car.position.y>-4;car.rotation.y=Math.atan2(-dir.z,dir.x);car.userData.wheels.forEach(w=>w.rotation.z-=.0);
+      aV.set(car.position.clone().add(new V(0,.85,0)),dir.clone().multiplyScalar(S.v*.12));
+      if(!S.skid){const toC=new V(-p.x,0,-p.z).normalize();aF.set(car.position.clone().add(new V(0,.4,0)),toC.multiplyScalar(Math.min(3.6,S.need/5880*2.2)));pF.set('friction to center '+fmt(S.need,0)+' N (max '+fmt(S.fmax,0)+')',aF.tip(.6));}else{aF.g.visible=false;pF.hide();pX.set('too fast: slides off along the tangent',car.position.clone().add(new V(0,0,.4)));}
+      pV.set('v = '+fmt(S.v)+' m/s',aV.tip());pC.set('center',new V(0,.55,0));ctrM.visible=false;
+      if(!S.skid)ctx.check('net force = mv^2/r',aF.len/2.2*5880,Math.min(3.6,1000*S.v*S.v/40/5880*2.2)/2.2*5880,1e-6);}
+    else if(mode==='top'){pF.side='l';pF2.side='r';const red=!S.ok;cartB.material.color.set(red?0xef5b4b:0xd9534a);const c=cart.position.clone();
+      const k=.13;aF.set(c.clone().add(new V(-.14,0,0)),new V(0,-S.mg*k,0));if(S.FN>0.05){aF2.set(c.clone().add(new V(.14,0,0)),new V(0,-S.FN*k,0));pF2.set('FN = '+fmt(S.FN)+' N',aF2.tip());}
+      pF.set('mg = '+fmt(S.mg)+' N',aF.tip(.75));aV.set(c.clone().add(new V(.3,.0,.0)),new V(S.v*.2,0,0));pV.set('v = '+fmt(S.v)+' m/s',aV.tip());
+      ctrM.visible=true;ctrM.position.copy(LC);pC.set(red?'center: mg alone is more than mv²/r':'center: mg + FN = mv²/r = '+fmt(S.need)+' N',LC);
+      fallL.visible=red;if(red){const pa=fallL.geometry.attributes.position;for(let i=0;i<=30;i++){const t=i*.03;pa.setXYZ(i,S.v*t,cy-4.9*t*t,0);}pa.needsUpdate=true;fallL.computeLineDistances();pX.set('falls off the track',new V(S.v*.6,cy-1.9,0));}
+      ctx.check('mg + FN = mv^2/r',S.ok?(aF.len+(aF2.g.visible?aF2.len:0))/k:S.need,S.ok?S.v*S.v/2.5:S.need,1e-6);}
+    else{pF.side='l';const c=dcar.position.clone().add(new V(0,.35,0));const k=1.3/9800;aF.set(c.clone().add(new V(-.62,0,0)),new V(0,-S.mg*k,0));aF2.set(c.clone().add(new V(.62,0,0)),new V(0,Math.min(4,S.FN*k),0));
+      pF.set('mg = '+fmt(S.mg,0)+' N',aF.tip(.6));pF2.set('FN = '+fmt(S.FN,0)+' N',aF2.tip());pF2.side='r';aV.set(c.clone().add(new V(.1,.45,0)),new V(S.v*.09,0,0));pV.set('v = '+fmt(S.v)+' m/s',aV.tip());
+      ctrM.visible=true;ctrM.position.copy(DC);pC.set('center (above): FN − mg = mv²/r',DC);
+      ctx.check('FN = mg + mv^2/r',S.FN,1000*9.8+1000*S.v*S.v/20,1e-6);}}};
+};
+
+/* ---------- Unit 4b: planet and moon (gravity scaling) ---------- */
+SCENES['circ-check']=function(ctx){
+  const sc=ctx.scene;sc.background=tex(1024,512,(x,w,h)=>{x.fillStyle='#070910';x.fillRect(0,0,w,h);[[.25,.35,.55,'rgba(120,80,200,.30)'],[.7,.6,.5,'rgba(50,110,220,.26)'],[.85,.2,.35,'rgba(242,169,59,.10)'],[.45,.8,.4,'rgba(95,208,170,.10)']].forEach(([cx,cy,r,c])=>{const g=x.createRadialGradient(cx*w,cy*h,0,cx*w,cy*h,r*w);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});});lights(ctx,{hemi:.6,moon:0,fill:.5});const sun=new THREE.DirectionalLight(0xfff1dc,2.6);sun.position.set(-8,4,5);sc.add(sun);
+  seed=21;const sp=[];for(let i=0;i<700;i++){const a=srnd(0,6.283),b=srnd(-1,1),r=srnd(40,70);sp.push(Math.cos(a)*Math.sqrt(1-b*b)*r,b*r,Math.sin(a)*Math.sqrt(1-b*b)*r);}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfd8ff,size:1.6,sizeAttenuation:false,fog:false})));
+  const pTex=tex(512,256,(x,w,h)=>{seed=8;x.fillStyle='#2f5fa8';x.fillRect(0,0,w,h);for(let i=0;i<26;i++){x.fillStyle=`rgba(${srnd(0,1)<.5?'95,170,90':'120,150,80'},.9)`;x.beginPath();x.ellipse(srnd(0,w),srnd(30,h-30),srnd(14,60),srnd(8,30),srnd(0,3),0,7);x.fill();}x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<40;i++){x.fillRect(srnd(0,w),srnd(0,h),srnd(20,70),srnd(2,6));}});
+  const mTex=tex(256,128,(x,w,h)=>{seed=13;x.fillStyle='#a9a49a';x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle=`rgba(60,55,50,${srnd(.15,.4)})`;x.beginPath();x.arc(srnd(0,w),srnd(0,h),srnd(2,10),0,7);x.fill();}});
+  const planet=mesh(new THREE.SphereGeometry(1,48,32),std({map:pTex,roughness:.7}),[0,0,0],sc),moon=mesh(new THREE.SphereGeometry(1,32,20),std({map:mTex,roughness:.9}),[0,0,0],sc);
+  const orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:129},(_,i)=>new V(Math.cos(i/128*6.2832),0,Math.sin(i/128*6.2832)))),new THREE.LineDashedMaterial({color:0x9aa3b1,dashSize:.04,gapSize:.03,transparent:true,opacity:.6}));orbit.computeLineDistances();sc.add(orbit);
+  const fOn=arrow(ctx,COL.force),fPl=arrow(ctx,COL.force),aV=arrow(ctx,COL.vel);
+  const pF=pill(ctx,COL.force,null,'b',2),pF2=pill(ctx,COL.force,null,null,2);
+  legend(ctx,[[COL.force,'gravity force (same size on both: third law)'],[COL.vel,'moon velocity']]);
+  ctx.sigObjs.push(planet,moon);ctx.con('planet x moon',()=>planet.scale.x+moon.scale.x-planet.position.distanceTo(moon.position));
+  ctx.rate=1.6;setGoal(ctx,{t:new V(0,0,0),yaw:0,pitch:24,w:7.5,h:4.2});let ang=0.6;
+  return {key:'grav',update(S,dt){const rp=.75*Math.cbrt(S.m1),rm=.3*Math.cbrt(S.m2),ro=2.5*S.r;planet.scale.setScalar(rp);moon.scale.setScalar(rm);orbit.scale.setScalar(ro);
+    const vv=.9*Math.sqrt(S.m1/S.r);ang+=(reduce?0.25:1)*vv/ro*dt;moon.position.set(Math.cos(ang)*ro,0,Math.sin(ang)*ro);planet.rotation.y+=dt*.2;
+    const toP=moon.position.clone().negate().normalize(),Lf=Math.min(ro-rp-rm-.15,.25+.4*Math.sqrt(S.F));fOn.set(moon.position.clone().addScaledVector(toP,rm),toP.clone().multiplyScalar(Lf));fPl.set(toP.clone().multiplyScalar(-rp),toP.clone().multiplyScalar(-Lf));
+    const tg=new V(-Math.sin(ang),0,Math.cos(ang));aV.set(moon.position.clone().add(new V(0,rm+.05,0)),tg.multiplyScalar(vv));
+    const txt=S.F>=1?(Number.isInteger(S.F)?S.F+'F':fmt(S.F,2)+'F'):('F/'+(+(1/S.F).toFixed(2)));pF.set('force on the moon = '+txt,moon.position.clone().add(new V(0,-rm-.05,0)));pF2.set('same size force on the planet',new V(0,rp+.1,0));
+    ctx.goal.w=2*(ro+rm)+1.2;ctx.goal.h=(ro+rm)*.95+1.4;
+    ctx.check('F = m1 m2 / r^2',S.F,S.m1*S.m2/(S.r*S.r),1e-9);ctx.check('equal and opposite',fOn.len,fPl.len,1e-9);}};
+};
+
+
+/* ---------- Unit 5: skate ramp, rough patch, spring, floating energy bars ---------- */
+SCENES['energy-lab']=function(ctx){
+  room(ctx,{w:15,d:5.4,lamp:[5.4,-2.1],lampTarget:[-1,.4,0],lampI:260});
+  const sc=ctx.scene,KX=1.15,KY=.55,X=px=>(px-345)/100*KX,HW=.184,HH=.21,BD=.4;
+  const rampM=std({map:woodTex(1,1,'#c79a5c','#b3854a'),roughness:.45}),edge=std({color:0x8b8f96,metalness:.8,roughness:.3});
+  let ramp=null,plat=null,lastH=null,hW=2.2,x30=X(30),x190=X(190);
+  function build(h){hW=h*KY;[ramp,plat].forEach(m=>{if(m){m.parent.remove(m);m.geometry.dispose();}});ctx.solids=ctx.solids.filter(s=>s.owner!=='ramp');
+    const sh=new THREE.Shape();sh.moveTo(x30,0);sh.lineTo(x190,0);sh.lineTo(x30,hW);sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);ramp=mesh(g,rampM,null,sc);
+    plat=mesh(new THREE.BoxGeometry(.7,hW,1),rampM,[x30-.35,hW/2,0],sc);ctx.solid('ramp deck',plat,'ramp');}
+  const roughTex=sandTex(.3,2);const rough=new THREE.Mesh(new THREE.PlaneGeometry(X(430)-X(230),.8),new THREE.MeshStandardMaterial({map:roughTex,roughness:1}));rough.rotation.x=-Math.PI/2;rough.position.set((X(230)+X(430))/2,.002,0);rough.receiveShadow=true;sc.add(rough);
+  const wallB=mesh(new THREE.BoxGeometry(.3,1,1),std({color:0x3a4150,roughness:.6}),[X(660)+.15,.5,0],sc);ctx.solid('spring wall',wallB,'wall');
+  const pts=[];for(let i=0;i<=400;i++){const s=i/400,a=s*9*Math.PI*2;pts.push(new V(s,Math.sin(a)*.15,Math.cos(a)*.15));}
+  const hg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),500,.028,8);hg.computeBoundingBox();{const b=hg.boundingBox;hg.translate(-b.min.x,0,0);hg.scale(1/(b.max.x-b.min.x),1,1);}
+  const spring=mesh(hg,std({color:0xc38bff,metalness:.5,roughness:.3,emissive:0x3a1d5a,emissiveIntensity:.4}),[0,HH,0],sc);ctx.solid('spring',spring,'spring');
+  const plateG=new THREE.CylinderGeometry(.2,.2,.04,24);plateG.rotateZ(Math.PI/2);const plate=mesh(plateG,edge,[0,HH,0],sc);ctx.solid('spring plate',plate,'spring');
+  const block=mesh(new RoundedBoxGeometry(2*HW,2*HH,BD,2,.03),std({color:0xd9534a,roughness:.4}),[0,0,0],sc);ctx.solid('block',block,'block');
+  ctx.con('block above the ramp',()=>{if(block.position.x-HW*1.5>x190)return 0;block.updateMatrixWorld();let worst=0;for(const sx of[-1,1]){const p=new V(sx*HW,-HH,0).applyMatrix4(block.matrixWorld);if(p.x>x30&&p.x<x190){const s=hW*(1-(p.x-x30)/(x190-x30));worst=Math.max(worst,s-p.y);}}return worst;});
+  const BARS=[['K','K',COL.K],['Ug','Ug',COL.Ug],['Us','Us',COL.Us],['Eth','heat',COL.heat],['E','total',COL.total]];const HB=2.3,B0=.75,bx0=-.6,bz=-1.55;
+  const bars=BARS.map(([k,lab,c],i)=>{const x=bx0+i*.62;const glass=new THREE.Mesh(new THREE.BoxGeometry(.4,HB+.1,.4),new THREE.MeshStandardMaterial({color:0xbfd6ff,transparent:true,opacity:.07,roughness:.05,depthWrite:false}));glass.position.set(x,B0+(HB+.1)/2,bz);sc.add(glass);
+    const ed=new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry),new THREE.LineBasicMaterial({color:0x5a6a85,transparent:true,opacity:.6}));ed.position.copy(glass.position);sc.add(ed);
+    const fill=new THREE.Mesh(new THREE.BoxGeometry(.32,1,.32),basic(c,{transparent:true,opacity:.92}));fill.position.set(x,B0,bz);sc.add(fill);return {k,lab,c,fill,x,p:pill(ctx,c,null,null,2)};});
+  const level=new THREE.Mesh(new THREE.BoxGeometry(.62*4+.5,.012,.012),basic(0xece7dc,{transparent:true,opacity:.7}));sc.add(level);
+  const pR=pill(ctx,null,'dim'),pS=pill(ctx,null,'dim'),pV=pill(ctx,COL.vel,null,'r');const aV=arrow(ctx,COL.vel,{r:.04});
+  legend(ctx,[[COL.K,'K motion'],[COL.Ug,'Ug height'],[COL.Us,'Us spring'],[COL.heat,'heat (friction)'],[COL.total,'total stays level'],[COL.vel,'velocity']]);
+  ctx.sigObjs.push(block,spring,bars[0].fill,bars[3].fill);
+  ctx.rate=1.8;setGoal(ctx,{t:new V(-.1,1.55,0),yaw:-6,pitch:14,w:8.8,h:4.1});ctx.nwk=.9;
+  const surf=x=>x<x30?hW:x<x190?hW*(1-(x-x30)/(x190-x30)):0;
+  return {key:'en',update(S){if(S.h!==lastH){lastH=S.h;build(S.h);}
+    const cx=X(S.xp),th=Math.atan2(hW,x190-x30);const f=Math.min(smooth(x30-HW*.2,x30+HW*1.6,cx),1-smooth(x190-HW*1.6,x190+HW*.2,cx));const phi=th*f;
+    const c=Math.cos(phi),s=Math.sin(phi);let y=-1e9;for(const sx of[-1,1]){const ox=sx*HW*c-HH*s,oy=-sx*HW*s-HH*c;y=Math.max(y,surf(cx+ox)-oy+.003);}{const t=(x30-(cx-HH*s))/c;if(Math.abs(t)<=HW)y=Math.max(y,hW+.003+HH*c+t*s);}
+    block.position.set(cx,y,0);block.rotation.z=-phi;
+    const free=X(Math.max(S.SP,S.xp)+16),wallX=X(S.WALL);plate.position.x=free+.02;spring.position.x=free+.04;spring.scale.x=Math.max(.05,wallX-free-.04);
+    bars.forEach(b=>{const v=Math.max(0,S[b.k]);const hh=Math.max(.001,v/(S.m*9.8*5)*HB);b.fill.scale.y=hh;b.fill.position.y=B0+hh/2;b.p.set(b.lab+' '+fmt(v)+' J',new V(b.x,B0+hh+.08,bz));});
+    const tot=S.E/(S.m*9.8*5)*HB;level.position.set(bx0+.62*2,B0+tot,bz+.21);
+    pR.set('rough 2.0 m · μk = '+S.mu.toFixed(2),new V((X(230)+X(430))/2,0,.55));pS.set('spring k = 800 N/m',new V(X(600),.5,0));
+    if(S.v>0.05){aV.set(block.position.clone().add(new V(0,.42,0)),new V(Math.cos(phi),-Math.sin(phi),0).multiplyScalar(Math.min(1.6,S.v*.16)));pV.set('v = '+fmt(S.v,2)+' m/s',aV.tip());}else{aV.g.visible=false;pV.hide();}
+    ctx.check('K + Ug + Us + heat = total',S.K+S.Ug+S.Us+S.Eth,S.E,1e-6);const xc=(free-X(S.SP+16))/KX;ctx.check('Us = 1/2 k x^2 (from the spring length)',S.Us,0.5*800*xc*xc,1e-6);
+    ctx.check('total = mgh',S.E,S.m*9.8*S.h,1e-9);}};
+};
+
+
+/* ---------- Unit 6: two gliders on an air track ---------- */
+SCENES['mom-lab']=function(ctx){
+  room(ctx,{w:15,d:5,lamp:[5.5,-1.9],lampTarget:[-.5,.3,0],lampI:260});
+  const sc=ctx.scene,F=.55/40,X=px=>(px-340)*F,TY=.42;
+  const holes=tex(1024,64,(x,w,h)=>{x.fillStyle='#c9cdd3';x.fillRect(0,0,w,h);x.fillStyle='#5a6270';for(let i=8;i<w;i+=16){x.beginPath();x.arc(i,h/2,3,0,7);x.fill();}},[6,1]);
+  const alu=std({color:0xc9cdd3,metalness:.75,roughness:.3});
+  const track=mesh(new THREE.BoxGeometry(9.8,.22,.36),[alu,alu,std({map:holes,metalness:.6,roughness:.35}),alu,alu,alu],[0,TY-.11,0],sc);ctx.solid('air track',track,'track');
+  [-4.6,4.6].forEach(x=>{const f=mesh(new THREE.BoxGeometry(.4,TY-.22,.6),std({color:0x2a2f38,roughness:.6}),[x,(TY-.22)/2,0],sc);ctx.solid('foot',f,'track');const s=mesh(new THREE.BoxGeometry(.12,.3,.36),std({color:0x2a2f38}),[x+(x<0?-.06:.06)+(x<0?-.0:0),TY+.15,0],sc);s.position.x=x<0?-4.84:4.84;ctx.solid('end stop',s,'track');});
+  const letter=(t,c)=>tex(256,128,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle='rgba(14,17,23,.85)';x.font='800 92px '+MONO;x.textAlign='center';x.fillText(t,w/2,98);});
+  function glider(col,hex,name){const g=new THREE.Group();sc.add(g);const m=std({color:hex,roughness:.4});
+    const topP=mesh(new THREE.BoxGeometry(1,.06,.56),std({color:0x8b8f96,metalness:.7,roughness:.35}),[0,TY+.05,0],g);
+    const sk=[-.255,.255].map(z=>mesh(new THREE.BoxGeometry(1,.2,.03),std({color:0x8b8f96,metalness:.7,roughness:.35}),[0,TY-.04,z],g));
+    const lt=letter(name,col);const body=mesh(new THREE.BoxGeometry(1,.34,.4),[m,m,m,m,std({map:lt,roughness:.45}),m],[0,TY+.25,0],g);
+    const pad=new THREE.Mesh(new THREE.PlaneGeometry(.3,.26),std({color:0x2a2a2a,roughness:1}));g.add(pad);
+    [topP,body,...sk].forEach(p=>ctx.solid(name+' glider',p,name));return {g,parts:[topP,body,...sk],pad};}
+  const A=glider(COL.K,0xf2a93b,'A'),B=glider(COL.Ug,0x7fb2ff,'B');
+  const pA=arrow(ctx,COL.mom),pB=arrow(ctx,COL.mom);const lA=pill(ctx,COL.mom,null,'l',2),lB=pill(ctx,COL.mom,null,'r',2);
+  const tz=-1.2,ty1=1.75,ty2=1.35,x0b=-2.4,SP=.16,SK=.05;
+  const pBar=mesh(new THREE.BoxGeometry(1,.16,.16),basic(COL.mom),[0,ty1,tz],sc),kBar=mesh(new THREE.BoxGeometry(1,.16,.16),basic(COL.Us),[0,ty2,tz],sc);
+  const kGhost=new THREE.Mesh(new THREE.BoxGeometry(1,.16,.16),new THREE.MeshBasicMaterial({color:new THREE.Color(COL.red),transparent:true,opacity:.28,toneMapped:false}));sc.add(kGhost);
+  const lP=pill(ctx,COL.mom,null,'l',2),lK=pill(ctx,COL.Us,null,'l',2),lMode=pill(ctx,null,'dim','b');
+  legend(ctx,[[COL.mom,'momentum p = mv'],[COL.Us,'kinetic energy'],[COL.red,'KE lost in a sticky crash']]);
+  ctx.sigObjs.push(A.g,B.g,pBar,kBar);
+  ctx.rate=1.8;setGoal(ctx,{t:new V(0,.95,0),yaw:-8,pitch:16,w:9.4,h:3.2});ctx.nwk=.85;
+  return {key:'mom',update(S){const w1=S.w1*F,w2=S.w2*F;
+    const place=(G,xL,w,face)=>{G.g.position.x=xL+w/2;G.parts.forEach(p=>p.scale.x=w);G.pad.position.set(face*(w/2+.002),TY+.25,0);G.pad.rotation.y=face*Math.PI/2;G.pad.material.color.set(S.mode==='stick'?0x2a2a2a:0xc38bff);};
+    place(A,X(S.x1r)-w1,w1,1);place(B,X(S.x2l),w2,-1);
+    const p1=S.m1*S.u1,p2=S.m2*S.u2;pA.set(new V(A.g.position.x,TY+.72,0),new V(p1*SP,0,0));pB.set(new V(B.g.position.x,TY+1.0,0),new V(p2*SP,0,0));
+    lA.set('pA = '+fmt(p1)+' kg·m/s',new V(A.g.position.x-.1,TY+.72,0));lB.set('pB = '+fmt(p2)+' kg·m/s',new V(B.g.position.x+Math.max(.1,p2*SP)+.05,TY+1.0,0));
+    const ptot=S.m1*S.v1+S.m2*S.v2,Kb=.5*S.m1*S.v1*S.v1+.5*S.m2*S.v2*S.v2,Kn=.5*S.m1*S.u1*S.u1+.5*S.m2*S.u2*S.u2;
+    const LP=Math.max(.02,Math.abs(ptot)*.14);pBar.scale.x=LP;pBar.position.x=x0b+LP/2;const LK=Math.max(.02,Kn*SK),LKb=Math.max(.02,Kb*SK);kBar.scale.x=LK;kBar.position.x=x0b+LK/2;
+    kGhost.visible=Kb-Kn>.01;kGhost.scale.x=Math.max(.001,LKb-LK);kGhost.position.set(x0b+LK+(LKb-LK)/2,ty2,tz);
+    lP.set('total p = '+fmt(m1v1(S),1)+' kg·m/s (never changes)',new V(x0b,ty1,tz));lK.set('KE = '+fmt(Kn)+' J'+(Kb-Kn>.01?' ('+fmt(Kb-Kn)+' J lost)':''),new V(x0b,ty2,tz));
+    lMode.set(S.mode==='stick'?'sticky: they lock together':'bouncy: elastic',new V(0,0,.6));
+    const now=p1+p2;ctx.check('total p now = p before',S.aft?now:ptot,ptot,1e-9);if(S.mode==='el'&&S.aft)ctx.check('elastic: KE kept',Kn,Kb,1e-9);
+    ctx.check('glider A position',X(S.x1r),A.g.position.x+w1/2,1e-9);if(S.x2l<S.x1r-1e-6)ctx.check('gliders never overlap',S.x1r,S.x2l,0);}};
+  function m1v1(S){return S.m1*S.v1+S.m2*S.v2;}
 };
 
 
