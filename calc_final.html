@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Calculus BC: final check</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d1f24;--mute:#5a5f69;--line:#dcd8cf;--acc:#0f6b66;--acc2:#0b4f4b;--ok:#1e7b3a;--okbg:#e8f5ec;--bad:#b3261e;--badbg:#fbeae8;--amb:#d97706;--ambbg:#fff4e0;--story:#fff8c5;--storyb:#e9d66b;--blue:#2563eb;--red:#dc2626}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;margin:0}
+h1{font-size:1.8rem;letter-spacing:-.01em}
+.intro{margin:8px 0 0;font-size:1.02rem}
+.intro2{margin:6px 0 0;color:var(--mute);font-size:.95rem}
+#dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+#dots button{min-width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .85rem system-ui;cursor:pointer;padding:0 8px}
+#dots button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+#dots button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+#dots button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.card{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.04)}
+.card.show{display:block}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chead h2{font-size:1.25rem}
+.chead .unit{display:block;font:500 .85rem system-ui;color:var(--mute);margin-top:2px}
+button{font:inherit}
+.btn{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px;transition:background .15s ease-out,transform .1s ease-out}
+.btn:hover{background:#eef6f5}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,#dots button:focus-visible,.choice:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.watchbtn{border-color:var(--amb);color:#8a4b00;background:var(--ambbg)}
+.watchbtn:hover{background:#ffe9c2}
+.qtext{margin:0 0 12px}
+.ask{display:block;border-left:5px solid var(--amb);background:var(--ambbg);color:#7a3e00;font-weight:700;padding:10px 12px;margin:12px 0 0;border-radius:0 6px 6px 0}
+.story{background:var(--story);border:1px solid var(--storyb);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:.97rem}
+.story b{color:#6b5400}
+.dt{border-collapse:collapse;margin:10px auto;font-size:.95rem;max-width:100%}
+.dt th,.dt td{border:1px solid #b9b4a8;padding:5px 9px;text-align:center}
+.dt th{background:#f1eee6;font-weight:600}
+.tw{overflow-x:auto;max-width:100%}
+.lab{border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0;background:#fbfbf9}
+.labt{font:700 .8rem system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.lab svg{display:block;width:100%;max-width:540px;margin:0 auto;height:auto;touch-action:manipulation;background:#fff;border:1px solid #ebe8e1;border-radius:6px}
+.lab .ctl{display:flex;align-items:center;gap:10px;margin:8px 0 0;flex-wrap:wrap}
+.lab .ctl label{font-size:.9rem;color:var(--mute);white-space:nowrap}
+.lab input[type=range]{flex:1;min-width:160px;height:34px;accent-color:var(--acc)}
+.lab .ro{font-size:.95rem;margin-top:6px;min-height:1.5em}
+.lab .hint{font-size:.85rem;color:var(--mute)}
+.lab .modes{display:flex;gap:6px;flex-wrap:wrap}
+.lab .modes button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:.9rem;min-height:34px}
+.lab .modes button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lab table.lt{border-collapse:collapse;font-size:.88rem;margin:6px auto 0}
+.lab table.lt th,.lab table.lt td{border:1px solid #d5d1c7;padding:3px 7px;text-align:center}
+.lab table.lt td.hl{background:#fff1c9}
+.choices{display:grid;gap:8px;margin:12px 0}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;cursor:pointer;min-height:48px;transition:border-color .15s ease-out,background .15s ease-out}
+.choice:hover{border-color:var(--acc)}
+.choice .lt{flex:0 0 28px;height:28px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.choice.sel{border-color:var(--acc);background:#eef6f5}
+.choice.sel .lt{background:var(--acc);color:#fff;border-color:var(--acc)}
+.choice.right{border-color:var(--ok);background:var(--okbg)}
+.choice.wrong{border-color:var(--bad);background:var(--badbg)}
+.choice:disabled{cursor:default;color:inherit}
+.fb{margin:10px 0;padding:10px 12px;border-radius:8px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:1px solid var(--bad)}
+.how,.watch{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfa}
+.watch{border-color:var(--amb);background:#fffaf0}
+.watch h3,.how h3{font-size:1.05rem;margin-bottom:6px}
+.step{margin:8px 0;padding-left:10px;border-left:3px solid var(--line)}
+.step .m{overflow-x:auto;overflow-y:hidden}
+.wbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.wans{margin-top:8px;font-weight:700;color:var(--ok)}
+.katex{pointer-events:none}
+.katex-display{overflow-x:auto;overflow-y:hidden;margin:.5em 0}
+.navbtns{display:flex;justify-content:space-between;margin:16px 0 40px}
+.res table{width:100%;border-collapse:collapse;font-size:.93rem;margin:10px 0}
+.res th,.res td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.res .r1{color:var(--ok);font-weight:700}.res .r0{color:var(--bad);font-weight:700}.res .r2{color:var(--mute)}
+.res a{color:var(--acc)}
+.score{font:700 1.6rem Georgia,serif;margin:6px 0}
+.pts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fff;cursor:pointer}
+.pts input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--ok)}
+.pts label>div{min-width:0;flex:1}
+.pts .m{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>AP Calculus BC: final check</h1>
+<p class="intro">Final check: 21 questions, about 35 minutes. Lock one answer per question. At the end you get a list of what to practice.</p>
+<p class="intro2">Your final: 30 MC + 2 FRQ (2 parts each), no calculator. This check: 21 MC + 1 mini FRQ. No calculator here either; keep paper and pencil next to you.</p>
+</header>
+<nav id="dots" aria-label="Questions"></nav>
+<main id="stage"></main>
+<div class="navbtns"><button class="btn" id="prev">Back</button><button class="btn pri" id="next">Next</button></div>
+</div>
+<script>
+const DATA = [{"id": "u1q1", "unit": 1, "unitName": "Limits and continuity", "topic": "Limit from a table", "q": "The table shows values of \\(g(x)\\) for \\(x\\) near 3.<table class='dt'><tr><th>\\(x\\)<\/th><th>\\(g(x)\\)<\/th><\/tr><tr><td>2.9<\/td><td>4.8<\/td><\/tr><tr><td>2.99<\/td><td>4.98<\/td><\/tr><tr><td>2.999<\/td><td>4.998<\/td><\/tr><tr><td>3<\/td><td>1<\/td><\/tr><tr><td>3.001<\/td><td>5.002<\/td><\/tr><tr><td>3.01<\/td><td>5.02<\/td><\/tr><tr><td>3.1<\/td><td>5.2<\/td><\/tr><\/table><div class='ask'>Question: What is \\(\\displaystyle\\lim_{x\\to 3} g(x)\\)?<\/div>", "choices": ["\\(5\\)", "\\(1\\)", "The limit does not exist", "\\(3\\)"], "answer": 0, "why": ["", "1 is g(3), the value AT x = 3. A limit only cares about the values NEAR 3.", "Both sides head to the same number, 5, so the limit exists. A different value right at x = 3 does not break it.", "3 is where x is going. The limit is where the outputs g(x) are going."], "story": "Think of it like this: two friends walk toward the same door, one from the left and one from the right. If they both arrive at the same spot, that spot is the limit, even if somebody hung a weird sign on the door itself.", "lab": {"type": "limit", "params": {"f": "x<1 ? 2*x+1 : (x>1 ? x*x+2 : 0)", "a": 1, "xmin": -1, "xmax": 3, "ymin": -1, "ymax": 8, "demo": true}}, "watch": {"prob": "Let \\(h(x)=2x+1\\) for \\(x<1\\), \\(h(x)=x^2+2\\) for \\(x>1\\), and \\(h(1)=0\\). Find \\(\\displaystyle\\lim_{x\\to 1} h(x)\\).", "steps": [{"say": "Come from the left (x a little less than 1). Use the left piece.", "math": "\\lim_{x\\to 1^-}(2x+1)=2(1)+1=3"}, {"say": "Come from the right (x a little more than 1). Use the right piece.", "math": "\\lim_{x\\to 1^+}(x^2+2)=1+2=3"}, {"say": "Both sides agree, so the limit exists and equals that number.", "math": "\\lim_{x\\to 1}h(x)=3"}, {"say": "h(1) = 0 is only the value AT the point. It does not change the limit.", "math": null}], "ans": "The limit is \\(3\\)."}, "how": [{"say": "Read the left side of the table: 4.8, 4.98, 4.998. These get closer and closer to 5.", "math": null}, {"say": "Read the right side: 5.2, 5.02, 5.002. These also get closer to 5.", "math": null}, {"say": "Both sides agree, so the limit is 5.", "math": "\\lim_{x\\to 3}g(x)=5"}, {"say": "g(3) = 1 is a single point that sits off the path. The limit ignores it.", "math": null}]}, {"id": "u1q2", "unit": 1, "unitName": "Limits and continuity", "topic": "Limit by factoring (0/0)", "q": "Find the limit. \\[\\lim_{x\\to 3}\\frac{x^2-9}{x^2-x-6}\\]<div class='ask'>Question: What is the value of this limit?<\/div>", "choices": ["\\(\\dfrac{6}{5}\\)", "The limit does not exist", "\\(1\\)", "\\(0\\)"], "answer": 0, "why": ["", "Plugging in 3 gives 0/0. That does not mean 'no limit'. It means: factor, cancel, then plug in.", "Dividing the leading coefficients only works when x goes to infinity, not when x goes to 3.", "The top is 0 at x = 3, but so is the bottom. 0/0 is not 0; it means you have more work to do."], "story": "Think of it like this: 0/0 is a locked box, not an answer. Factoring is the key. Cancel the piece that makes both the top and the bottom zero, then plug in.", "lab": {"type": "limit", "params": {"f": "(x*x+2*x-3)/(x-1)", "a": 1, "xmin": -2, "xmax": 3, "ymin": -1, "ymax": 7, "demo": true}}, "watch": {"prob": "Find \\(\\displaystyle\\lim_{x\\to 1}\\frac{x^2+2x-3}{x-1}\\).", "steps": [{"say": "Try plugging in 1 first.", "math": "\\frac{1+2-3}{1-1}=\\frac{0}{0}"}, {"say": "0/0 means: factor. The top factors.", "math": "x^2+2x-3=(x+3)(x-1)"}, {"say": "Cancel the (x - 1) that is on the top and the bottom.", "math": "\\frac{(x+3)(x-1)}{x-1}=x+3"}, {"say": "Now plug in 1.", "math": "1+3=4"}], "ans": "The limit is \\(4\\)."}, "how": [{"say": "Plug in 3 first.", "math": "\\frac{9-9}{9-3-6}=\\frac{0}{0}"}, {"say": "Factor the top and the bottom.", "math": "\\frac{(x-3)(x+3)}{(x-3)(x+2)}"}, {"say": "Cancel (x - 3).", "math": "\\frac{x+3}{x+2}"}, {"say": "Plug in 3.", "math": "\\frac{3+3}{3+2}=\\frac{6}{5}"}]}, {"id": "u1q3", "unit": 1, "unitName": "Limits and continuity", "topic": "Continuity of a piecewise function", "q": "Let \\[f(x)=\\begin{cases}kx+1, & x\\le 2\\\\ x^2-k, & x>2\\end{cases}\\]<div class='ask'>Question: For what value of \\(k\\) is \\(f\\) continuous at \\(x=2\\)?<\/div>", "choices": ["\\(k=1\\)", "\\(k=\\tfrac{3}{2}\\)", "\\(k=3\\)", "\\(k=\\tfrac{5}{3}\\)"], "answer": 0, "why": ["", "You set 2k + 1 = 4 and dropped the k from the right piece. The right piece is x^2 - k, so at 2 it is 4 - k.", "Sign slip: the right piece at x = 2 is 4 - k, not 4 + k.", "Arithmetic slip: from 2k + 1 = 4 - k you get 3k = 3 (subtract the 1), not 3k = 5."], "story": "Think of it like this: two pieces of road must meet at x = 2 with no gap. Choose k so the left road ends at exactly the height where the right road starts.", "lab": {"type": "limit", "params": {"f": "x<=1 ? 4*x-1 : x*x+2", "a": 1, "xmin": -1, "xmax": 3, "ymin": -2, "ymax": 10, "demo": true}}, "watch": {"prob": "Let \\(f(x)=ax-1\\) for \\(x\\le 1\\) and \\(f(x)=x^2+2\\) for \\(x>1\\). Find \\(a\\) so \\(f\\) is continuous at \\(x=1\\).", "steps": [{"say": "Left piece at x = 1.", "math": "a(1)-1=a-1"}, {"say": "Right piece at x = 1.", "math": "1^2+2=3"}, {"say": "No gap means the two heights are equal.", "math": "a-1=3"}, {"say": "Solve.", "math": "a=4"}, {"say": "The lab shows this function with a = 4. Slide closer: both sides reach 3.", "math": null}], "ans": "\\(a=4\\)"}, "how": [{"say": "Left piece at x = 2.", "math": "k(2)+1=2k+1"}, {"say": "Right piece at x = 2.", "math": "2^2-k=4-k"}, {"say": "Set them equal so there is no gap.", "math": "2k+1=4-k"}, {"say": "Add k to both sides and subtract 1.", "math": "3k=3"}, {"say": "Divide by 3. Check: both pieces give 3 at x = 2.", "math": "k=1"}]}, {"id": "u2q1", "unit": 2, "unitName": "Derivative definition and basic rules", "topic": "Limit definition of the derivative", "q": "Look at this limit. \\[\\lim_{h\\to 0}\\frac{(2+h)^3-8}{h}\\]<div class='ask'>Question: What is its value?<\/div>", "choices": ["\\(12\\)", "\\(8\\)", "\\(6\\)", "The limit does not exist"], "answer": 0, "why": ["", "8 is 2^3, the height f(2). This limit is the slope f'(2), not the height.", "You used 3x at x = 2. The derivative of x^3 is 3x^2, so it is 3(2^2) = 12.", "h = 0 gives 0/0, which means 'do more work'. This is the definition of a derivative, so the limit exists."], "story": "Think of it like this: (f(2 + h) - f(2)) / h is the slope between two points on the curve. As h shrinks, the two points squeeze together, and you get the slope at one point: the derivative.", "lab": {"type": "tangent", "params": {"f": "x*x", "xmin": -1, "xmax": 4, "ymin": -2, "ymax": 14, "x0": 1, "demo": true}}, "watch": {"prob": "Find \\(\\displaystyle\\lim_{h\\to 0}\\frac{(3+h)^2-9}{h}\\).", "steps": [{"say": "Match the pattern of the derivative definition.", "math": "f'(a)=\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}"}, {"say": "Here f(x) = x^2 and a = 3, because f(3) = 9.", "math": "f(x)=x^2,\\ a=3"}, {"say": "So the limit is just f'(3). Take the derivative.", "math": "f'(x)=2x"}, {"say": "Plug in 3. In the lab, slide to x = 3 and read the slope.", "math": "f'(3)=6"}], "ans": "The limit is \\(6\\)."}, "how": [{"say": "Match the pattern f(a + h) - f(a) over h.", "math": "f(x)=x^3,\\ a=2,\\ f(2)=8"}, {"say": "So the limit is f'(2).", "math": "\\lim_{h\\to 0}\\frac{(2+h)^3-8}{h}=f'(2)"}, {"say": "Power rule.", "math": "f'(x)=3x^2"}, {"say": "Plug in 2.", "math": "f'(2)=3(4)=12"}]}, {"id": "u2q2", "unit": 2, "unitName": "Derivative definition and basic rules", "topic": "Quotient rule", "q": "Let \\(h(x)=\\dfrac{x^2}{x+1}\\).<div class='ask'>Question: What is \\(h'(1)\\)?<\/div>", "choices": ["\\(\\tfrac{3}{4}\\)", "\\(2\\)", "\\(-\\tfrac{3}{4}\\)", "\\(\\tfrac{5}{4}\\)"], "answer": 0, "why": ["", "You did (top)' over (bottom)' = 2x / 1. The quotient rule is not 'derivative over derivative'.", "The order flipped. It is low times d(high) minus high times d(low): (x + 1)(2x) - x^2(1).", "The quotient rule has a minus sign in the top, not a plus."], "story": "Think of it like this: say the chant 'low d-high minus high d-low, over the square of what's below'. Saying it in that order keeps the minus sign in the right place.", "lab": {"type": "tangent", "params": {"f": "3*x/(x+2)", "xmin": -1, "xmax": 4, "ymin": -3, "ymax": 3, "x0": 2, "demo": true}}, "watch": {"prob": "Let \\(k(x)=\\dfrac{3x}{x+2}\\). Find \\(k'(0)\\).", "steps": [{"say": "Name the parts. High = 3x, low = x + 2.", "math": "d(\\text{high})=3,\\quad d(\\text{low})=1"}, {"say": "Low d-high minus high d-low, over low squared.", "math": "k'(x)=\\frac{(x+2)(3)-(3x)(1)}{(x+2)^2}"}, {"say": "Clean up the top.", "math": "k'(x)=\\frac{6}{(x+2)^2}"}, {"say": "Plug in 0. Check in the lab at x = 0.", "math": "k'(0)=\\frac{6}{4}=\\frac{3}{2}"}], "ans": "\\(k'(0)=\\tfrac{3}{2}\\)"}, "how": [{"say": "High = x^2, low = x + 1.", "math": "d(\\text{high})=2x,\\quad d(\\text{low})=1"}, {"say": "Low d-high minus high d-low, over low squared.", "math": "h'(x)=\\frac{(x+1)(2x)-x^2(1)}{(x+1)^2}"}, {"say": "Clean up the top.", "math": "h'(x)=\\frac{x^2+2x}{(x+1)^2}"}, {"say": "Plug in 1.", "math": "h'(1)=\\frac{1+2}{4}=\\frac{3}{4}"}]}, {"id": "u2q3", "unit": 2, "unitName": "Derivative definition and basic rules", "topic": "Tangent line equation", "q": "Let \\(f(x)=x^3-2x+1\\).<div class='ask'>Question: Which is an equation of the line tangent to the graph of \\(f\\) at \\(x=2\\)?<\/div>", "choices": ["\\(y=10x-15\\)", "\\(y=10x+5\\)", "\\(y-10=5(x-2)\\)", "\\(y-5=-\\tfrac{1}{10}(x-2)\\)"], "answer": 0, "why": ["", "You used f(2) = 5 as the y-intercept. The point (2, 5) is not on the y-axis. Use y - 5 = 10(x - 2).", "Slope and height got swapped. The slope is f'(2) = 10 and the point is (2, f(2)) = (2, 5).", "-1/10 is the slope of the normal line (the perpendicular one). The tangent line uses f'(2) = 10 itself."], "story": "Think of it like this: a tangent line needs two things, a spot to stand on and a direction to lean. The spot is (2, f(2)). The lean is the slope f'(2).", "lab": {"type": "tangent", "params": {"f": "x*x+3*x", "xmin": -4, "xmax": 2, "ymin": -4, "ymax": 11, "x0": -1, "demo": true}}, "watch": {"prob": "Find the tangent line to \\(f(x)=x^2+3x\\) at \\(x=1\\).", "steps": [{"say": "Point: plug 1 into f.", "math": "f(1)=1+3=4\\ \\Rightarrow\\ (1,4)"}, {"say": "Slope: take the derivative and plug in 1.", "math": "f'(x)=2x+3,\\quad f'(1)=5"}, {"say": "Point-slope form.", "math": "y-4=5(x-1)"}, {"say": "Solve for y if you want slope-intercept form.", "math": "y=5x-1"}], "ans": "\\(y=5x-1\\)"}, "how": [{"say": "Point: plug 2 into f.", "math": "f(2)=8-4+1=5\\ \\Rightarrow\\ (2,5)"}, {"say": "Slope: derivative at 2.", "math": "f'(x)=3x^2-2,\\quad f'(2)=12-2=10"}, {"say": "Point-slope form.", "math": "y-5=10(x-2)"}, {"say": "Distribute and add 5.", "math": "y=10x-20+5=10x-15"}]}, {"id": "u3q1", "unit": 3, "unitName": "Chain rule, implicit and inverse derivatives", "topic": "Chain rule", "q": "Let \\(y=\\sqrt{x^2+9}\\).<div class='ask'>Question: What is \\(\\dfrac{dy}{dx}\\) at \\(x=4\\)?<\/div>", "choices": ["\\(\\tfrac{4}{5}\\)", "\\(\\tfrac{1}{10}\\)", "\\(\\tfrac{8}{5}\\)", "\\(5\\)"], "answer": 0, "why": ["", "You did the outside layer, 1 / (2 sqrt(x^2 + 9)), but forgot to multiply by the inside derivative, 2x.", "You multiplied by 2x but dropped the 1/2 from the square root's power rule.", "5 is y at x = 4, the height, not the slope."], "story": "Think of it like this: a gift inside a box inside a bag. You open the outside layer (the square root), then the inside layer (x^2 + 9), and you multiply the two efforts together.", "lab": {"type": "tangent", "params": {"f": "sqrt(2*x+1)", "xmin": 0, "xmax": 8, "ymin": 0, "ymax": 5, "x0": 1, "demo": true}}, "watch": {"prob": "Let \\(y=\\sqrt{2x+1}\\). Find \\(\\dfrac{dy}{dx}\\) at \\(x=4\\).", "steps": [{"say": "Outside layer: the square root of u. Its derivative is 1 over 2 sqrt(u).", "math": "\\frac{d}{du}\\sqrt{u}=\\frac{1}{2\\sqrt{u}}"}, {"say": "Inside layer: u = 2x + 1. Its derivative is 2.", "math": "u'=2"}, {"say": "Multiply outside times inside.", "math": "\\frac{dy}{dx}=\\frac{1}{2\\sqrt{2x+1}}\\cdot 2=\\frac{1}{\\sqrt{2x+1}}"}, {"say": "Plug in 4. Check it in the lab at x = 4.", "math": "\\frac{1}{\\sqrt{9}}=\\frac{1}{3}"}], "ans": "\\(\\tfrac{1}{3}\\)"}, "how": [{"say": "Outside layer: square root of u.", "math": "\\frac{1}{2\\sqrt{x^2+9}}"}, {"say": "Inside layer: u = x^2 + 9.", "math": "u'=2x"}, {"say": "Multiply them.", "math": "\\frac{dy}{dx}=\\frac{2x}{2\\sqrt{x^2+9}}=\\frac{x}{\\sqrt{x^2+9}}"}, {"say": "Plug in 4.", "math": "\\frac{4}{\\sqrt{25}}=\\frac{4}{5}"}]}, {"id": "u3q2", "unit": 3, "unitName": "Chain rule, implicit and inverse derivatives", "topic": "Implicit differentiation", "q": "The curve \\(x^2+xy+y^2=7\\) passes through the point \\((1,2)\\).<div class='ask'>Question: What is \\(\\dfrac{dy}{dx}\\) at the point \\((1,2)\\)?<\/div>", "choices": ["\\(-\\tfrac{4}{5}\\)", "\\(-\\tfrac{2}{5}\\)", "\\(\\tfrac{4}{5}\\)", "\\(-8\\)"], "answer": 0, "why": ["", "The xy term needs the product rule. Its derivative is y + x(dy/dx), not just dy/dx.", "Sign slip. When 2x + y moves to the other side it becomes negative.", "y^2 gives 2y(dy/dx). You forgot the dy/dx on that term."], "story": "Think of it like this: y is a shadow that follows x. Every time you take the derivative of a piece that has y in it, the shadow adds a dy/dx tag.", "lab": {"type": "slopefield", "params": {"dydx": "-x/y", "xmin": -6, "xmax": 6, "ymin": -6, "ymax": 6, "demo": true}}, "watch": {"prob": "Find \\(\\dfrac{dy}{dx}\\) for \\(x^2+y^2=25\\) at the point \\((3,4)\\).", "steps": [{"say": "Take d/dx of every term. y^2 gets a dy/dx tag.", "math": "2x+2y\\frac{dy}{dx}=0"}, {"say": "Move 2x to the other side.", "math": "2y\\frac{dy}{dx}=-2x"}, {"say": "Divide by 2y.", "math": "\\frac{dy}{dx}=-\\frac{x}{y}"}, {"say": "Plug in (3, 4). In the lab, tap (3, 4): the curve through it is this circle.", "math": "\\frac{dy}{dx}=-\\frac{3}{4}"}], "ans": "\\(-\\tfrac{3}{4}\\)"}, "how": [{"say": "Take d/dx of every term. xy needs the product rule; y^2 gets a dy/dx tag.", "math": "2x+\\left(y+x\\frac{dy}{dx}\\right)+2y\\frac{dy}{dx}=0"}, {"say": "Keep the dy/dx terms on the left, move the rest.", "math": "\\frac{dy}{dx}(x+2y)=-(2x+y)"}, {"say": "Divide.", "math": "\\frac{dy}{dx}=-\\frac{2x+y}{x+2y}"}, {"say": "Plug in (1, 2).", "math": "-\\frac{2+2}{1+4}=-\\frac{4}{5}"}]}, {"id": "u3q3", "unit": 3, "unitName": "Chain rule, implicit and inverse derivatives", "topic": "Derivative of an inverse function", "q": "The function \\(f\\) is differentiable and one-to-one, and \\(g\\) is the inverse of \\(f\\). Some values are in the table.<table class='dt'><tr><th>\\(x\\)<\/th><td>1<\/td><td>2<\/td><td>3<\/td><td>5<\/td><\/tr><tr><th>\\(f(x)\\)<\/th><td>3<\/td><td>5<\/td><td>6<\/td><td>8<\/td><\/tr><tr><th>\\(f'(x)\\)<\/th><td>4<\/td><td>3<\/td><td>2<\/td><td>7<\/td><\/tr><\/table><div class='ask'>Question: What is \\(g'(5)\\)?<\/div>", "choices": ["\\(\\tfrac{1}{3}\\)", "\\(3\\)", "\\(\\tfrac{1}{7}\\)", "\\(\\tfrac{1}{5}\\)"], "answer": 0, "why": ["", "3 is f'(2). The inverse slope is the flip of it: 1 / f'(2).", "You plugged 5 straight into f'. First find g(5), the x where f(x) = 5. That is x = 2.", "5 is an output of f, not a slope. The bottom of the fraction must be f'(2) = 3."], "story": "Think of it like this: g undoes f, like walking back down the same hill. If f climbs 3 up for every 1 step over, then g, its mirror image, climbs only 1 up for every 3 over, so its slope is 1/3 of a climb per step.", "lab": {"type": "tangent", "params": {"f": "x*x*x+x", "xmin": -3, "xmax": 3, "ymin": -3, "ymax": 3, "x0": 0.5, "inverse": true, "demo": true}}, "watch": {"prob": "Let \\(f(x)=x^3+x\\) and let \\(g\\) be the inverse of \\(f\\). Find \\(g'(2)\\).", "steps": [{"say": "The rule: the inverse slope is 1 over f' at the matching x.", "math": "g'(a)=\\frac{1}{f'(g(a))}"}, {"say": "Find g(2): which x makes f(x) = 2? Try x = 1.", "math": "f(1)=1+1=2\\ \\Rightarrow\\ g(2)=1"}, {"say": "Slope of f there.", "math": "f'(x)=3x^2+1,\\quad f'(1)=4"}, {"say": "Flip it. In the lab, slide to x = 1: the mirror slope is 1/4.", "math": "g'(2)=\\frac{1}{4}"}], "ans": "\\(g'(2)=\\tfrac{1}{4}\\)"}, "how": [{"say": "The rule.", "math": "g'(5)=\\frac{1}{f'(g(5))}"}, {"say": "Find g(5): look in the f(x) row for 5. It is under x = 2.", "math": "f(2)=5\\ \\Rightarrow\\ g(5)=2"}, {"say": "Read f'(2) from the table.", "math": "f'(2)=3"}, {"say": "Flip it.", "math": "g'(5)=\\frac{1}{3}"}]}, {"id": "u4q1", "unit": 4, "unitName": "Contextual applications", "topic": "Related rates", "q": "A 13 ft ladder leans against a wall. The bottom slides away from the wall at 2 ft/s. Let \\(x\\) be the distance from the wall to the bottom and \\(y\\) the height of the top.<div class='ask'>Question: When the bottom is 5 ft from the wall, what is \\(\\frac{dy}{dt}\\), the rate the top moves?<\/div>", "choices": ["\\(-\\frac{5}{6}\\) ft/s", "\\(\\frac{5}{6}\\) ft/s", "\\(-\\frac{24}{5}\\) ft/s", "\\(-2\\) ft/s"], "answer": 0, "why": ["", "The top slides DOWN, so y is shrinking and dy/dt must be negative.", "You swapped x and y: the formula is dy/dt = -(x/y)(dx/dt) with x = 5 and y = 12.", "The top does not move at the same speed as the bottom; use the Pythagorean equation to link the rates."], "story": "Think of it like this: the ladder is a fixed-length stick. When the bottom slides out, the top has to drop, and the triangle x, y, 13 tells you exactly how fast.", "lab": {"type": "table", "params": {"rows": [["bottom x (ft)", 3, 5, 12], ["top y (ft)", "√160", 12, 5], ["ladder (ft)", 13, 13, 13]]}}, "watch": {"prob": "Oil spills in a circle. The radius grows at 2 m/min. How fast is the area growing when \\(r = 5\\) m?", "steps": [{"say": "Write the equation that links area and radius.", "math": "A = \\pi r^2"}, {"say": "Differentiate both sides with respect to time.", "math": "\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}"}, {"say": "Plug in the numbers at that moment only now.", "math": "\\frac{dA}{dt} = 2\\pi(5)(2) = 20\\pi"}], "ans": "\\(20\\pi\\) m\\(^2\\)/min"}, "how": [{"say": "The ladder, wall and ground make a right triangle.", "math": "x^2 + y^2 = 169"}, {"say": "Find y at this moment.", "math": "y = \\sqrt{169 - 25} = 12"}, {"say": "Differentiate with respect to t.", "math": "2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0"}, {"say": "Plug in x = 5, y = 12, dx/dt = 2 and solve.", "math": "2(5)(2) + 2(12)\\frac{dy}{dt} = 0 \\Rightarrow \\frac{dy}{dt} = -\\frac{20}{24} = -\\frac{5}{6}"}, {"say": "Negative means the top slides down at 5/6 ft/s.", "math": null}]}, {"id": "u4q2", "unit": 4, "unitName": "Contextual applications", "topic": "Particle motion (speeding up)", "q": "A particle moves on a line with velocity \\(v(t) = t^2 - 6t + 8\\) for \\(0 \\le t \\le 5\\).<div class='ask'>Question: On which interval(s) is the particle speeding up?<\/div>", "choices": ["\\((3, 5)\\) only", "\\((2, 3)\\) and \\((4, 5)\\)", "\\((0, 2)\\) and \\((4, 5)\\)", "\\((2, 4)\\) only"], "answer": 1, "why": ["That is only where a(t) > 0; speeding up needs v and a to have the SAME sign.", "", "That is where v(t) > 0 (moving right), not where speed grows.", "That is where v(t) < 0 (moving left); on (3, 4) a > 0 while v < 0, so it slows down there."], "story": "Think of it like this: if you push a cart in the direction it already rolls, it speeds up. Push against it and it slows. Velocity is the roll, acceleration is the push.", "lab": {"type": "motion", "params": {"v": "t*t-6*t+8", "tmin": 0, "tmax": 5, "vmin": -2, "vmax": 8}}, "watch": {"prob": "\\(v(t) = t^2 - 4t + 3\\) for \\(0 \\le t \\le 5\\). When is the particle speeding up?", "steps": [{"say": "Factor v to find where it changes sign.", "math": "v(t) = (t-1)(t-3)"}, {"say": "Find a(t) and where it is zero.", "math": "a(t) = 2t - 4 = 0 \\Rightarrow t = 2"}, {"say": "Make a sign chart for v and a.", "math": "\\begin{array}{c|cccc} & (0,1) & (1,2) & (2,3) & (3,5) \\\\ \\hline v & + & - & - & + \\\\ a & - & - & + & + \\end{array}"}, {"say": "Keep the intervals where the signs match.", "math": "(1,2) \\text{ and } (3,5)"}], "ans": "Speeding up on \\((1, 2)\\) and \\((3, 5)\\)"}, "how": [{"say": "Factor v to see where it is positive or negative.", "math": "v(t) = (t-2)(t-4)"}, {"say": "Differentiate to get acceleration.", "math": "a(t) = 2t - 6, \\; a = 0 \\text{ at } t = 3"}, {"say": "Sign chart with cut points 2, 3 and 4.", "math": "\\begin{array}{c|cccc} & (0,2) & (2,3) & (3,4) & (4,5) \\\\ \\hline v & + & - & - & + \\\\ a & - & - & + & + \\end{array}"}, {"say": "Speeding up where v and a have the same sign.", "math": "(2,3) \\text{ and } (4,5)"}]}, {"id": "u4q3", "unit": 4, "unitName": "Contextual applications", "topic": "L'Hopital's rule", "q": "Evaluate the limit.<div style='text-align:center'>\\(\\displaystyle \\lim_{x \\to 0} \\frac{e^{2x} - 1 - 2x}{x^2}\\)<\/div><div class='ask'>Question: What is the value of the limit?<\/div>", "choices": ["\\(4\\)", "\\(0\\)", "\\(2\\)", "Does not exist"], "answer": 2, "why": ["You got 4e^(2x) on top but forgot the bottom: the second derivative of x^2 is 2, so it is 4/2.", "The top going to 0 is not enough; the bottom also goes to 0, so 0/0 needs more work.", "", "0/0 is indeterminate, not 'does not exist'; L'Hopital's rule can still find the value."], "story": "Think of it like this: 0/0 is a tie where top and bottom both vanish. L'Hopital asks who is shrinking faster by comparing their speeds (derivatives). If it is still a tie, compare again.", "lab": {"type": "limit", "params": {"f": "(Math.exp(2*x)-1-2*x)/(x*x)", "a": 0, "xmin": -1, "xmax": 1, "ymin": 0, "ymax": 5}}, "watch": {"prob": "Evaluate \\(\\displaystyle \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}\\).", "steps": [{"say": "Plug in 0 first: it gives 0/0, so L'Hopital applies.", "math": "\\frac{1 - 1}{0} = \\frac{0}{0}"}, {"say": "Take the derivative of top and bottom separately.", "math": "\\lim_{x \\to 0} \\frac{\\sin x}{2x}"}, {"say": "Still 0/0, so do it once more.", "math": "\\lim_{x \\to 0} \\frac{\\cos x}{2} = \\frac{1}{2}"}], "ans": "\\(\\frac{1}{2}\\)"}, "how": [{"say": "Plug in 0: top is 1 - 1 - 0 = 0 and bottom is 0. That is 0/0.", "math": "\\frac{0}{0}"}, {"say": "Differentiate top and bottom separately (not the quotient rule).", "math": "\\lim_{x \\to 0} \\frac{2e^{2x} - 2}{2x}"}, {"say": "Plug in 0 again: still 0/0, so apply L'Hopital again.", "math": "\\lim_{x \\to 0} \\frac{4e^{2x}}{2}"}, {"say": "Now plug in 0.", "math": "\\frac{4(1)}{2} = 2"}]}, {"id": "u5q1", "unit": 5, "unitName": "Analytical applications", "topic": "Mean Value Theorem", "q": "Let \\(f(x) = x^3 - 3x\\) on \\([0, 3]\\). f is a polynomial, so it is continuous on \\([0, 3]\\) and differentiable on \\((0, 3)\\).<div class='ask'>Question: What value of \\(c\\) in \\((0, 3)\\) satisfies the Mean Value Theorem?<\/div>", "choices": ["\\(\\pm\\sqrt{3}\\)", "\\(\\sqrt{7}\\)", "\\(\\frac{3}{2}\\)", "\\(\\sqrt{3}\\)"], "answer": 3, "why": ["-√3 is not inside (0, 3), so it must be thrown out.", "You set f'(c) = 18, the change in f, but forgot to divide by the change in x (3).", "The MVT point is not just the midpoint; you must solve f'(c) = average slope.", ""], "story": "Think of it like this: if your average speed on a trip was 60 mph, at some moment the speedometer read exactly 60. MVT finds that moment.", "lab": {"type": "tangent", "params": {"f": "x*x*x-3*x", "xmin": -1, "xmax": 3.5, "ymin": -3, "ymax": 20, "x0": 0.5}}, "watch": {"prob": "Find \\(c\\) that satisfies the MVT for \\(g(x) = x^2 + 2x\\) on \\([1, 4]\\).", "steps": [{"say": "Find the average slope from x = 1 to x = 4.", "math": "\\frac{g(4) - g(1)}{4 - 1} = \\frac{24 - 3}{3} = 7"}, {"say": "Take the derivative.", "math": "g'(x) = 2x + 2"}, {"say": "Set the derivative equal to the average slope and solve.", "math": "2c + 2 = 7 \\Rightarrow c = \\frac{5}{2}"}, {"say": "Check that c is inside (1, 4). It is.", "math": null}], "ans": "\\(c = \\frac{5}{2}\\)"}, "how": [{"say": "Average slope over [0, 3].", "math": "\\frac{f(3) - f(0)}{3 - 0} = \\frac{18 - 0}{3} = 6"}, {"say": "Derivative of f.", "math": "f'(x) = 3x^2 - 3"}, {"say": "Set them equal and solve.", "math": "3c^2 - 3 = 6 \\Rightarrow c^2 = 3 \\Rightarrow c = \\pm\\sqrt{3}"}, {"say": "Only the one inside (0, 3) counts.", "math": "c = \\sqrt{3} \\approx 1.73"}]}, {"id": "u5q2", "unit": 5, "unitName": "Analytical applications", "topic": "Extrema from f'", "q": "The DERIVATIVE of f is \\(f'(x) = (x + 2)(x - 1)^2\\). The lab draws this \\(f'\\) curve, not f.<div class='ask'>Question: Where does f have a relative minimum?<\/div>", "choices": ["At \\(x = -2\\) only", "At \\(x = -2\\) and \\(x = 1\\)", "At \\(x = 1\\) only", "Nowhere; f has a relative maximum at \\(x = -2\\)"], "answer": 0, "why": ["", "f' = 0 at x = 1, but f' is positive on both sides, so f keeps rising and there is no extremum there.", "At x = 1 f' touches 0 without changing sign; the sign change from - to + is at x = -2.", "You flipped the rule: f' going from - to + means f goes down then up, which is a minimum."], "story": "Think of it like this: f' tells you if you are walking downhill (negative) or uphill (positive). A valley bottom is where you switch from downhill to uphill.", "lab": {"type": "accum", "params": {"f": "(x+2)*(x-1)*(x-1)", "a": -2.5, "xmin": -2.5, "xmax": 2.3, "ymin": -7, "ymax": 8}}, "watch": {"prob": "\\(g'(x) = (1 - x)(x + 3)^2\\). Where does g have a relative maximum?", "steps": [{"say": "Set g' = 0 to find the critical points.", "math": "x = 1, \\; x = -3"}, {"say": "Check the sign of g' around x = -3. The squared part stays positive, so no sign change.", "math": "g'(-4) = 5 > 0, \\; g'(0) = 9 > 0"}, {"say": "Check the sign of g' around x = 1. It goes from + to -.", "math": "g'(0) = 9 > 0, \\; g'(2) = -25 < 0"}, {"say": "Plus to minus means up then down: a relative maximum.", "math": "x = 1"}], "ans": "Relative maximum at \\(x = 1\\) only"}, "how": [{"say": "Critical points are where f' = 0.", "math": "x = -2, \\; x = 1"}, {"say": "Sign of f' on each piece.", "math": "\\begin{array}{c|ccc} & x<-2 & -2<x<1 & x>1 \\\\ \\hline f' & - & + & + \\end{array}"}, {"say": "At x = -2, f' goes from - to +, so f has a relative minimum.", "math": null}, {"say": "At x = 1, f' stays +, so f just keeps increasing. No extremum.", "math": "\\text{rel. min at } x = -2 \\text{ only}"}]}, {"id": "u5q3", "unit": 5, "unitName": "Analytical applications", "topic": "Absolute extrema (candidates test)", "q": "Let \\(f(x) = 2x^3 - 3x^2 - 12x + 5\\) on the closed interval \\([-2, 4]\\).<div class='ask'>Question: What is the absolute maximum VALUE of f on \\([-2, 4]\\)?<\/div>", "choices": ["\\(12\\)", "\\(37\\)", "\\(4\\)", "\\(-15\\)"], "answer": 1, "why": ["12 is only a relative max at x = -1; you forgot to test the endpoints, and f(4) = 37 is bigger.", "", "4 is the x-value where the max happens; the question asks for the value f(4).", "-15 is the absolute minimum (the lowest value), not the maximum."], "story": "Think of it like this: to find the tallest point on a hike from mile -2 to mile 4, check every hilltop AND the start and finish. The finish can be the highest spot.", "lab": {"type": "tangent", "params": {"f": "2*x*x*x-3*x*x-12*x+5", "xmin": -2, "xmax": 4, "ymin": -20, "ymax": 40, "x0": 0}}, "watch": {"prob": "Find the absolute max and min of \\(h(x) = x^3 - 12x\\) on \\([-3, 5]\\).", "steps": [{"say": "Find the critical points from h' = 0.", "math": "h'(x) = 3x^2 - 12 = 0 \\Rightarrow x = \\pm 2"}, {"say": "List the candidates: both critical points and both endpoints.", "math": "x = -3, -2, 2, 5"}, {"say": "Plug each candidate into h.", "math": "h(-3) = 9, \\; h(-2) = 16, \\; h(2) = -16, \\; h(5) = 65"}, {"say": "Pick the biggest and smallest output.", "math": "\\max = 65 \\text{ at } x = 5, \\; \\min = -16 \\text{ at } x = 2"}], "ans": "Absolute max \\(65\\), absolute min \\(-16\\)"}, "how": [{"say": "Differentiate and factor.", "math": "f'(x) = 6x^2 - 6x - 12 = 6(x - 2)(x + 1)"}, {"say": "Critical points inside [-2, 4].", "math": "x = -1, \\; x = 2"}, {"say": "Plug in critical points AND endpoints.", "math": "f(-2) = 1, \\; f(-1) = 12, \\; f(2) = -15, \\; f(4) = 37"}, {"say": "The biggest output is the absolute max value.", "math": "37 \\text{ at } x = 4"}]}, {"id": "u6q1", "unit": 6, "unitName": "Integration and accumulation of change", "topic": "Trapezoid sum from a table (unequal widths)", "q": "Water flows into a tank at rate \\(r(t)\\) liters per minute. Some readings are in the table.<br><table class='dt'><tr><td>\\(t\\) (min)<\/td><td>0<\/td><td>2<\/td><td>5<\/td><td>7<\/td><td>12<\/td><\/tr><tr><td>\\(r(t)\\) (L/min)<\/td><td>10<\/td><td>14<\/td><td>13<\/td><td>9<\/td><td>6<\/td><\/tr><\/table><div class='ask'>Question: Use a trapezoidal sum with the 4 intervals in the table to estimate \\(\\int_0^{12} r(t)\\,dt\\).<\/div>", "choices": ["\\(124\\)", "\\(115\\)", "\\(133\\)", "\\(132\\)"], "answer": 0, "why": ["", "That is the right Riemann sum: you used only the right end of each interval, not the average of both ends.", "That is the left Riemann sum: you used only the left end of each interval, not the average of both ends.", "You used the equal-width trapezoid formula with width 3, but the widths here are 2, 3, 2 and 5."], "story": "Think of it like this: each strip is a little ramp, not a box. Its area is its width times the average of its two heights, and here every strip has its own width.", "lab": {"type": "table", "params": {"rows": [["t (min)", 0, 2, 5, 7, 12], ["r(t) (L/min)", 10, 14, 13, 9, 6]]}}, "watch": {"prob": "Use a trapezoidal sum with the intervals in the table to estimate \\(\\int_0^{6} f(x)\\,dx\\).<br><table class='dt'><tr><td>\\(x\\)<\/td><td>0<\/td><td>1<\/td><td>4<\/td><td>6<\/td><\/tr><tr><td>\\(f(x)\\)<\/td><td>2<\/td><td>5<\/td><td>3<\/td><td>7<\/td><\/tr><\/table>", "steps": [{"say": "First find the width of each interval. They are not equal.", "math": "1-0=1,\\quad 4-1=3,\\quad 6-4=2"}, {"say": "Each trapezoid is width times the average of its two heights.", "math": "1\\cdot\\frac{2+5}{2}=3.5,\\quad 3\\cdot\\frac{5+3}{2}=12,\\quad 2\\cdot\\frac{3+7}{2}=10"}, {"say": "Add the three trapezoids.", "math": "3.5+12+10=25.5"}], "ans": "\\(25.5\\)"}, "how": [{"say": "Find the four widths from the t row.", "math": "2,\\ 3,\\ 2,\\ 5"}, {"say": "Each trapezoid is width times the average of its two ends.", "math": "2\\cdot\\frac{10+14}{2}=24,\\quad 3\\cdot\\frac{14+13}{2}=40.5,\\quad 2\\cdot\\frac{13+9}{2}=22,\\quad 5\\cdot\\frac{9+6}{2}=37.5"}, {"say": "Add them up.", "math": "24+40.5+22+37.5=124"}, {"say": "Check: the trapezoid sum is the average of the left sum and the right sum.", "math": "\\frac{133+115}{2}=124"}]}, {"id": "u6q2", "unit": 6, "unitName": "Integration and accumulation of change", "topic": "FTC part 1 with chain rule", "q": "Let \\(g(x)=\\displaystyle\\int_1^{x^2}\\sqrt{1+t^3}\\,dt\\).<div class='ask'>Question: What is \\(g'(x)\\)?<\/div>", "choices": ["\\(\\sqrt{1+x^6}\\)", "\\(2x\\sqrt{1+x^6}\\)", "\\(\\sqrt{1+x^3}\\)", "\\(2x\\sqrt{1+x^6}-\\sqrt{2}\\)"], "answer": 1, "why": ["You plugged in \\(x^2\\) but forgot the chain rule: you must also multiply by the derivative of \\(x^2\\), which is \\(2x\\).", "", "You plugged in \\(x\\) instead of the top limit \\(x^2\\), and you also skipped the chain rule.", "The bottom limit is a constant, so it adds nothing to the derivative. Do not subtract \\(f(1)\\) here."], "story": "Think of it like this: the area grows as fast as the height of the curve at the moving edge. But the edge is at \\(x^2\\), which runs \\(2x\\) times faster than \\(x\\), so the area grows \\(2x\\) times faster too.", "lab": {"type": "accum", "params": {"f": "Math.sqrt(1+x*x*x)", "a": 1, "xmin": 0, "xmax": 2, "ymin": -2, "ymax": 4}}, "watch": {"prob": "Find \\(\\dfrac{d}{dx}\\displaystyle\\int_2^{x^3}\\frac{1}{1+t^2}\\,dt\\).", "steps": [{"say": "Plug the top limit into the function inside.", "math": "\\frac{1}{1+(x^3)^2}=\\frac{1}{1+x^6}"}, {"say": "Multiply by the derivative of the top limit. That is the chain rule.", "math": "\\frac{d}{dx}\\,x^3=3x^2"}, {"say": "Put them together. The constant bottom limit adds nothing.", "math": "\\frac{3x^2}{1+x^6}"}], "ans": "\\(\\dfrac{3x^2}{1+x^6}\\)"}, "how": [{"say": "FTC part 1: plug the top limit into the inside function.", "math": "\\sqrt{1+(x^2)^3}=\\sqrt{1+x^6}"}, {"say": "Chain rule: multiply by the derivative of the top limit.", "math": "\\frac{d}{dx}\\,x^2=2x"}, {"say": "The bottom limit 1 is a constant, so it adds nothing.", "math": "g'(x)=2x\\sqrt{1+x^6}"}]}, {"id": "u6q3", "unit": 6, "unitName": "Integration and accumulation of change", "topic": "Net change from a rate (FTC part 2)", "q": "A tank holds 50 gallons of water at time \\(t=0\\). Water flows in at the rate \\(r(t)=t^2-4t+10\\) gallons per minute.<div class='ask'>Question: How many gallons are in the tank at \\(t=3\\) minutes?<\/div>", "choices": ["\\(21\\)", "\\(57\\)", "\\(52\\)", "\\(71\\)"], "answer": 3, "why": ["\\(21\\) is only the water that flowed in. You forgot the 50 gallons that were already in the tank.", "You plugged \\(t=3\\) into the rate. The rate tells how fast water comes in at one moment, not how much came in.", "You took the derivative of the rate. To get the amount you need the integral, not the derivative.", ""], "story": "Think of it like this: amount now = amount at the start + everything that flowed in. The area under the rate graph is what flowed in.", "lab": {"type": "accum", "params": {"f": "x*x-4*x+10", "a": 0, "xmin": 0, "xmax": 5, "ymin": 0, "ymax": 16}}, "watch": {"prob": "A pool has 20 liters at \\(t=0\\). Water flows in at \\(r(t)=2t+1\\) liters per minute. How much is in the pool at \\(t=4\\)?", "steps": [{"say": "Start amount plus the integral of the rate.", "math": "V(4)=20+\\int_0^4 (2t+1)\\,dt"}, {"say": "Find an antiderivative and plug in the limits.", "math": "\\left[t^2+t\\right]_0^4=(16+4)-0=20"}, {"say": "Add the start amount.", "math": "V(4)=20+20=40"}], "ans": "\\(40\\) liters"}, "how": [{"say": "Amount at 3 equals the start amount plus the integral of the rate.", "math": "A(3)=50+\\int_0^3 (t^2-4t+10)\\,dt"}, {"say": "Find an antiderivative.", "math": "\\frac{t^3}{3}-2t^2+10t"}, {"say": "Plug in 3, then subtract the value at 0.", "math": "(9-18+30)-0=21"}, {"say": "Add the 50 gallons that were already there.", "math": "A(3)=50+21=71"}]}, {"id": "u6q4", "unit": 6, "unitName": "Integration and accumulation of change", "topic": "u-substitution with changed limits", "q": "Evaluate \\(\\displaystyle\\int_0^{2} x\\,(x^2+1)^2\\,dx\\).<div class='ask'>Question: What is the value of the integral?<\/div>", "choices": ["\\(\\dfrac{4}{3}\\)", "\\(\\dfrac{62}{3}\\)", "\\(\\dfrac{124}{3}\\)", "\\(62\\)"], "answer": 1, "why": ["You switched to \\(u\\) but kept the old limits 0 and 2. The new limits are \\(u=0^2+1=1\\) and \\(u=2^2+1=5\\).", "", "You forgot the \\(\\tfrac12\\). Since \\(du=2x\\,dx\\), only half of \\(du\\) is \\(x\\,dx\\).", "You raised the power to 3 but forgot to divide by 3."], "story": "Think of it like this: \\(u\\)-sub is changing to a new ruler. When you measure in \\(u\\), the start and end marks must be read in \\(u\\) too.", "lab": {"type": "accum", "params": {"f": "x*(x*x+1)*(x*x+1)", "a": 0, "xmin": 0, "xmax": 2.2, "ymin": -2, "ymax": 55}}, "watch": {"prob": "Evaluate \\(\\displaystyle\\int_0^{1} x^2\\,(x^3+1)^2\\,dx\\).", "steps": [{"say": "Pick the inside part as \\(u\\) and find \\(du\\).", "math": "u=x^3+1,\\quad du=3x^2\\,dx,\\quad x^2\\,dx=\\tfrac13\\,du"}, {"say": "Change the limits to \\(u\\) values.", "math": "x=0\\Rightarrow u=1,\\quad x=1\\Rightarrow u=2"}, {"say": "Integrate in \\(u\\) with the new limits.", "math": "\\frac13\\int_1^2 u^2\\,du=\\frac13\\cdot\\frac{u^3}{3}\\Big|_1^2=\\frac19(8-1)=\\frac79"}], "ans": "\\(\\dfrac{7}{9}\\)"}, "how": [{"say": "Let \\(u\\) be the inside part.", "math": "u=x^2+1,\\quad du=2x\\,dx,\\quad x\\,dx=\\tfrac12\\,du"}, {"say": "Change the limits to \\(u\\) values.", "math": "x=0\\Rightarrow u=1,\\quad x=2\\Rightarrow u=5"}, {"say": "Rewrite the integral in \\(u\\).", "math": "\\frac12\\int_1^5 u^2\\,du"}, {"say": "Integrate and plug in the new limits.", "math": "\\frac12\\cdot\\frac{u^3}{3}\\Big|_1^5=\\frac16(125-1)=\\frac{124}{6}=\\frac{62}{3}"}]}, {"id": "u7q1", "unit": 7, "unitName": "Differential equations", "topic": "Slope field matching", "q": "A slope field has these features: every segment on the line \\(y=x\\) is horizontal, segments above that line have positive slope, and segments below that line have negative slope. The lab shows this field.<div class='ask'>Question: Which differential equation could this slope field belong to?<\/div>", "choices": ["\\(\\dfrac{dy}{dx}=x-y\\)", "\\(\\dfrac{dy}{dx}=x+y\\)", "\\(\\dfrac{dy}{dx}=y-x\\)", "\\(\\dfrac{dy}{dx}=xy\\)"], "answer": 2, "why": ["This one is flat on \\(y=x\\), but above the line \\(y>x\\) makes \\(x-y\\) negative. The signs are flipped.", "This one is flat on the line \\(y=-x\\), not on \\(y=x\\).", "", "This one is flat on the two axes (\\(x=0\\) or \\(y=0\\)), not on the line \\(y=x\\)."], "story": "Think of it like this: test a few points like a detective. Plug in a point on the line, one above and one below, and see which equation gives flat, uphill and downhill.", "lab": {"type": "slopefield", "params": {"dydx": "y-x", "xmin": -3, "xmax": 3, "ymin": -3, "ymax": 3}}, "watch": {"prob": "A slope field is flat on both axes, has positive slope in quadrants I and III, and negative slope in quadrants II and IV. Which equation fits: \\(y'=xy\\), \\(y'=x+y\\), or \\(y'=x-y\\)?", "steps": [{"say": "Flat on both axes means the slope is 0 when \\(x=0\\) or \\(y=0\\). Only a product does that.", "math": "x\\cdot 0=0,\\quad 0\\cdot y=0"}, {"say": "Check quadrant I at \\((1,1)\\) and quadrant III at \\((-1,-1)\\).", "math": "1\\cdot1=1>0,\\quad (-1)(-1)=1>0"}, {"say": "Check quadrant IV at \\((1,-1)\\).", "math": "1\\cdot(-1)=-1<0"}], "ans": "\\(y'=xy\\)"}, "how": [{"say": "On the line \\(y=x\\), the slope must be 0. Plug in \\((1,1)\\).", "math": "x-y=0,\\quad y-x=0,\\quad x+y=2,\\quad xy=1"}, {"say": "Only \\(x-y\\) and \\(y-x\\) are left. Test a point above the line, like \\((0,2)\\).", "math": "x-y=-2,\\quad y-x=2"}, {"say": "Above the line the slope must be positive, so \\(y-x\\) wins. Check below at \\((0,-2)\\).", "math": "y-x=-2<0"}, {"say": "All three features match.", "math": "\\frac{dy}{dx}=y-x"}]}, {"id": "u7q2", "unit": 7, "unitName": "Differential equations", "topic": "Separation of variables with initial condition", "q": "The function \\(y=f(x)\\) solves \\(\\dfrac{dy}{dx}=2xy\\) with \\(f(0)=3\\) (and \\(y>0\\)).<div class='ask'>Question: What is \\(f(1)\\)?<\/div>", "choices": ["\\(e+2\\)", "\\(e\\)", "\\(3e\\)", "\\(e^4\\)"], "answer": 2, "why": ["You wrote \\(y=e^{x^2}+C\\). But \\(e^{x^2+C}=e^C\\cdot e^{x^2}\\), so the constant multiplies, it does not add.", "You dropped the constant and never used the starting value \\(f(0)=3\\).", "", "You put 3 in for \\(C\\) in \\(\\ln y=x^2+C\\). At \\(x=0\\) it should be \\(\\ln 3=C\\), not \\(3=C\\)."], "story": "Think of it like this: sort the \\(y\\) things to one side and the \\(x\\) things to the other, integrate both sides, then use the starting value to find the one right curve.", "lab": {"type": "slopefield", "params": {"dydx": "2*x*y", "xmin": -1.5, "xmax": 1.5, "ymin": -1, "ymax": 10}}, "watch": {"prob": "Solve \\(\\dfrac{dy}{dx}=3x^2y\\) with \\(y(0)=2\\) (and \\(y>0\\)). Find \\(y(1)\\).", "steps": [{"say": "Move the \\(y\\) to the left side and the \\(dx\\) to the right side.", "math": "\\frac{1}{y}\\,dy=3x^2\\,dx"}, {"say": "Integrate both sides. One \\(+C\\) is enough.", "math": "\\ln y=x^3+C"}, {"say": "Use the starting value right away.", "math": "\\ln 2=0+C\\ \\Rightarrow\\ C=\\ln 2"}, {"say": "Solve for \\(y\\). The \\(e^{\\ln 2}\\) becomes a factor of 2.", "math": "y=e^{x^3+\\ln 2}=2e^{x^3}"}, {"say": "Plug in \\(x=1\\).", "math": "y(1)=2e"}], "ans": "\\(2e\\)"}, "how": [{"say": "Separate: all \\(y\\) on the left, all \\(x\\) on the right.", "math": "\\frac{1}{y}\\,dy=2x\\,dx"}, {"say": "Integrate both sides.", "math": "\\ln y=x^2+C"}, {"say": "Use \\(f(0)=3\\) to find \\(C\\).", "math": "\\ln 3=0+C\\ \\Rightarrow\\ C=\\ln 3"}, {"say": "Solve for \\(y\\).", "math": "y=e^{x^2+\\ln 3}=3e^{x^2}"}, {"say": "Plug in \\(x=1\\).", "math": "f(1)=3e^{1}=3e"}]}];
+const FRQ = {"id": "frq", "topic": "Mini FRQ: rate table (Riemann sum and rate of change, with units)", "q": "Water is pumped into a tank at a rate of \\(R(t)\\) gallons per hour, where \\(t\\) is in hours. \\(R\\) is differentiable. Some values are in the table.<table class='dt'><tr><th>\\(t\\) (hours)<\/th><td>0<\/td><td>2<\/td><td>4<\/td><td>8<\/td><\/tr><tr><th>\\(R(t)\\) (gal/hr)<\/th><td>20<\/td><td>24<\/td><td>30<\/td><td>26<\/td><\/tr><\/table><div class='ask'>Question: (a) Use a left Riemann sum with the three subintervals shown in the table to approximate \\(\\displaystyle\\int_0^8 R(t)\\,dt\\). Show the setup and give units.<br>(b) Use the data in the table to estimate \\(R'(3)\\). Show the work and give units.<\/div>", "story": "Think of it like this: a rate times a time gives an amount, like 20 gallons per hour for 2 hours is 40 gallons. Add those pieces and you get the total water. The rate of change of the rate is a slope: rise over run from the table.", "lab": {"type": "tablesum", "params": {"t": [0, 3, 5, 9], "v": [12, 18, 15, 11], "modes": ["left", "right", "trap"], "unit": "cars", "demo": true}}, "watch": {"prob": "Cars pass a gate at a rate of \\(C(t)\\) cars per minute.<table class='dt'><tr><th>\\(t\\) (min)<\/th><td>0<\/td><td>3<\/td><td>5<\/td><td>9<\/td><\/tr><tr><th>\\(C(t)\\) (cars/min)<\/th><td>12<\/td><td>18<\/td><td>15<\/td><td>11<\/td><\/tr><\/table>(a) Use a right Riemann sum with the three subintervals to approximate \\(\\displaystyle\\int_0^9 C(t)\\,dt\\). (b) Estimate \\(C'(4)\\).", "steps": [{"say": "(a) Widths come from the t row. They are NOT all equal: 3, 2 and 4.", "math": "\\Delta t = 3,\\ 2,\\ 4"}, {"say": "Right sum: each width times the height at the RIGHT end of that piece.", "math": "3(18)+2(15)+4(11)"}, {"say": "Add it up. A rate in cars per minute times minutes gives cars.", "math": "54+30+44=128\\text{ cars}"}, {"say": "(b) t = 4 sits between t = 3 and t = 5. Use the slope between those two table points.", "math": "\\frac{C(5)-C(3)}{5-3}=\\frac{15-18}{2}"}, {"say": "Units of C' are cars per minute, per minute.", "math": "C'(4)\\approx -\\tfrac{3}{2}\\text{ cars/min per min}"}], "ans": "(a) 128 cars. (b) \\(-\\tfrac{3}{2}\\) cars per minute per minute."}, "points": [{"part": "(a)", "say": "Setup point: a left sum with the uneven widths 2, 2, 4 and the LEFT heights 20, 24, 30.", "math": "2(20)+2(24)+4(30)"}, {"part": "(a)", "say": "Answer point: the value with units.", "math": "40+48+120=208\\text{ gallons}"}, {"part": "(b)", "say": "Setup point: t = 3 is between 2 and 4, so use the difference quotient from those two table values.", "math": "\\frac{R(4)-R(2)}{4-2}=\\frac{30-24}{2}"}, {"part": "(b)", "say": "Answer point: the value with units.", "math": "R'(3)\\approx 3\\text{ gal/hr per hr}"}]};
+const KEY = 'calc-final-v1';
+const NS = 'http://www.w3.org/2000/svg';
+let st = {ans:{}, frq:{}, frqShown:false, cur:0};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') st = Object.assign(st, s); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+const N = DATA.length, IFRQ = N, IRES = N + 1;
+const $ = (s, r) => (r || document).querySelector(s);
+function el(tag, attrs, html){ const e = document.createElement(tag); if (attrs) for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; }
+function sv(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function tex(node){ if (window.renderMathInElement) { try { renderMathInElement(node, {delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}], throwOnError:false}); } catch (e) { console.error('katex', e); } } }
+function texInto(div, m){ if (window.katex) { try { katex.render(m, div, {displayMode:true, throwOnError:false}); return; } catch (e) { console.error('katex', e); } } div.textContent = m; }
+function fm(v, d){ if (d == null) d = 3; if (!isFinite(v)) return 'undefined'; let r = +(+v).toFixed(d); if (Object.is(r, -0) || Math.abs(r) < 1e-12) r = 0; return String(r); }
+function compile(expr, v){ const src = String(expr).replace(/\^/g, '**'); try { const f = new Function(v, 'with(Math){return (' + src + ');}'); return z => { try { const y = f(z); return typeof y === 'number' ? y : NaN; } catch (e) { return NaN; } }; } catch (e) { console.error('Bad lab expression', expr, e); return () => NaN; } }
+function niceStep(r){ const raw = r / 6, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+let clipN = 0;
+function plot(svg, P, W, H){
+  const L = 34, R = 10, T = 10, B = 24;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const X = x => L + (x - P.xmin) / (P.xmax - P.xmin) * (W - L - R);
+  const Y = y => T + (P.ymax - y) / (P.ymax - P.ymin) * (H - T - B);
+  const ix = px => P.xmin + (px - L) / (W - L - R) * (P.xmax - P.xmin);
+  const iy = py => P.ymax - (py - T) / (H - T - B) * (P.ymax - P.ymin);
+  const g = sv('g', {}, svg);
+  const sx = niceStep(P.xmax - P.xmin), sy = niceStep(P.ymax - P.ymin);
+  for (let x = Math.ceil(P.xmin / sx) * sx; x <= P.xmax + 1e-9; x += sx) { sv('line', {x1:X(x), x2:X(x), y1:T, y2:H - B, stroke:'#eee'}, g); sv('text', {x:X(x), y:H - B + 14, 'font-size':10, 'text-anchor':'middle', fill:'#666'}, g).textContent = fm(x, 2); }
+  for (let y = Math.ceil(P.ymin / sy) * sy; y <= P.ymax + 1e-9; y += sy) { sv('line', {x1:L, x2:W - R, y1:Y(y), y2:Y(y), stroke:'#eee'}, g); sv('text', {x:L - 4, y:Y(y) + 3, 'font-size':10, 'text-anchor':'end', fill:'#666'}, g).textContent = fm(y, 2); }
+  if (P.ymin <= 0 && P.ymax >= 0) sv('line', {x1:L, x2:W - R, y1:Y(0), y2:Y(0), stroke:'#555', 'stroke-width':1.2}, g);
+  if (P.xmin <= 0 && P.xmax >= 0) sv('line', {x1:X(0), x2:X(0), y1:T, y2:H - B, stroke:'#555', 'stroke-width':1.2}, g);
+  const id = 'clp' + (++clipN);
+  const cp = sv('clipPath', {id}, svg); sv('rect', {x:L, y:T, width:W - L - R, height:H - T - B}, cp);
+  const layer = sv('g', {'clip-path':'url(#' + id + ')'}, svg);
+  return {X, Y, ix, iy, layer, L, R, T, B, W, H};
+}
+function curvePath(f, P, A, x0, x1, skip){
+  const n = 400, span = P.ymax - P.ymin; let d = '', prev = null;
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + (x1 - x0) * i / n;
+    if (skip && skip(x)) { prev = null; continue; }
+    let y = f(x);
+    if (!isFinite(y)) { prev = null; continue; }
+    if (prev !== null && Math.abs(y - prev) > span * 0.6) prev = null;
+    const yc = Math.max(P.ymin - span, Math.min(P.ymax + span, y));
+    d += (prev === null ? 'M' : 'L') + A.X(x).toFixed(1) + ' ' + A.Y(yc).toFixed(1);
+    prev = y;
+  }
+  return d;
+}
+function slider(ctl, label, min, max, step, val){ const lb = el('label', null, label); const s = el('input', {type:'range', min, max, step, value:val, 'aria-label':label}); ctl.appendChild(lb); ctl.appendChild(s); return s; }
+function sstep(r){ return r <= 10 ? 0.01 : r <= 40 ? 0.05 : 0.1; }
+function deriv(f, x){ const e = 1e-5; return (f(x + e) - f(x - e)) / (2 * e); }
+function simpson(f, a, b){ if (a === b) return 0; const n = 400, h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; }
+function niceExpr(e){ return String(e).replace(/Math\./g, '').replace(/\*\*/g, '^').replace(/\*/g, '·'); }
+
+const LABS = {
+  tangent(P, box, locked){
+    const f = compile(P.f, 'x'), svg = sv('svg', {}); box.appendChild(svg);
+    const ctl = el('div', {class:'ctl'}); box.appendChild(ctl);
+    const s = slider(ctl, 'move x', P.xmin, P.xmax, sstep(P.xmax - P.xmin), P.x0 != null ? P.x0 : (P.xmin + P.xmax) / 2);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    function draw(){
+      svg.innerHTML = ''; const A = plot(svg, P, 360, 240), x = +s.value, y = f(x), m = deriv(f, x);
+      if (P.inverse) { sv('line', {x1:A.X(Math.max(P.xmin, P.ymin)), y1:A.Y(Math.max(P.xmin, P.ymin)), x2:A.X(Math.min(P.xmax, P.ymax)), y2:A.Y(Math.min(P.xmax, P.ymax)), stroke:'#999', 'stroke-dasharray':'4 4'}, A.layer);
+        let d = '', on = false; for (let i = 0; i <= 400; i++) { const tt = P.xmin + (P.xmax - P.xmin) * i / 400, v = f(tt); if (isFinite(v) && v >= P.xmin - 1 && v <= P.xmax + 1) { d += (on ? 'L' : 'M') + A.X(v).toFixed(1) + ' ' + A.Y(tt).toFixed(1); on = true; } else on = false; }
+        sv('path', {d, fill:'none', stroke:'#b45309', 'stroke-width':2.2, 'stroke-dasharray':'6 3'}, A.layer); }
+      sv('path', {d:curvePath(f, P, A, P.xmin, P.xmax), fill:'none', stroke:'#1d4ed8', 'stroke-width':2.5}, A.layer);
+      if (isFinite(y) && isFinite(m)) {
+        sv('line', {x1:A.X(P.xmin), y1:A.Y(y + m * (P.xmin - x)), x2:A.X(P.xmax), y2:A.Y(y + m * (P.xmax - x)), stroke:'#dc2626', 'stroke-width':2}, A.layer);
+        sv('circle', {cx:A.X(x), cy:A.Y(y), r:5, fill:'#dc2626'}, A.layer);
+        if (P.inverse && Math.abs(m) > 1e-9) { sv('line', {x1:A.X(y + (P.ymin - x) * m), y1:A.Y(P.ymin), x2:A.X(y + (P.ymax - x) * m), y2:A.Y(P.ymax), stroke:'#b45309', 'stroke-width':2}, A.layer); sv('circle', {cx:A.X(y), cy:A.Y(x), r:5, fill:'#b45309'}, A.layer); }
+        const open = P.demo || locked();
+        let t = 'x = ' + fm(x, 2) + (open ? ', f(x) = ' + fm(y) : '') + ', slope of the red tangent line = <b>' + fm(m) + '</b>';
+        if (P.inverse) t += '<br>Mirror point (' + fm(y) + ', ' + fm(x) + ') on the inverse (orange). Its slope = 1 / ' + fm(m) + ' = <b>' + (Math.abs(m) > 1e-9 ? fm(1 / m) : 'undefined') + '</b>';
+        if (!open) t += '<br><span class="hint">The height f(x) shows after you lock.</span>';
+        ro.innerHTML = t;
+      } else ro.textContent = 'x = ' + fm(x, 2) + ': the function is not defined here.';
+    }
+    s.addEventListener('input', draw); draw(); return draw;
+  },
+  riemann(P, box){
+    const f = compile(P.f, 'x'), svg = sv('svg', {}); box.appendChild(svg);
+    const modes = P.modes || ['left', 'right', 'mid', 'trap']; let mode = modes[0];
+    const mb = el('div', {class:'modes'}); box.appendChild(mb);
+    const names = {left:'Left', right:'Right', mid:'Midpoint', trap:'Trapezoid'};
+    modes.forEach(m => { const b = el('button', {type:'button'}, names[m] || m); b.onclick = () => { mode = m; draw(); }; b.dataset.m = m; mb.appendChild(b); });
+    const ctl = el('div', {class:'ctl'}); box.appendChild(ctl);
+    const s = slider(ctl, 'n pieces', 1, Math.min(40, Math.max(12, (P.n || 4) * 3)), 1, P.n || 4);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    const V = Object.assign({xmin:P.a, xmax:P.b}, P);
+    function draw(){
+      [...mb.children].forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      svg.innerHTML = ''; const A = plot(svg, V, 360, 240), n = +s.value, dx = (P.b - P.a) / n; let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const x0 = P.a + i * dx, x1 = x0 + dx;
+        if (mode === 'trap') { const y0 = f(x0), y1 = f(x1); sum += (y0 + y1) / 2 * dx; sv('polygon', {points:[[x0, 0], [x0, y0], [x1, y1], [x1, 0]].map(p => A.X(p[0]) + ',' + A.Y(p[1])).join(' '), fill:'rgba(37,99,235,.18)', stroke:'#2563eb'}, A.layer); }
+        else { const xs = mode === 'left' ? x0 : mode === 'right' ? x1 : (x0 + x1) / 2, h = f(xs); sum += h * dx; sv('rect', {x:A.X(x0), y:Math.min(A.Y(h), A.Y(0)), width:A.X(x1) - A.X(x0), height:Math.abs(A.Y(h) - A.Y(0)), fill:h >= 0 ? 'rgba(37,99,235,.18)' : 'rgba(220,38,38,.18)', stroke:h >= 0 ? '#2563eb' : '#dc2626'}, A.layer); }
+      }
+      sv('path', {d:curvePath(f, V, A, V.xmin, V.xmax), fill:'none', stroke:'#111', 'stroke-width':2.2}, A.layer);
+      ro.innerHTML = names[mode] + ' sum with n = ' + n + ', width = ' + fm(dx) + ': <b>' + fm(sum) + '</b>';
+    }
+    s.addEventListener('input', draw); draw(); return draw;
+  },
+  accum(P, box, locked){
+    const f = compile(P.f, 'x'), svg = sv('svg', {}); box.appendChild(svg);
+    const ctl = el('div', {class:'ctl'}); box.appendChild(ctl);
+    const s = slider(ctl, 'move x', P.xmin, P.xmax, sstep(P.xmax - P.xmin), P.x0 != null ? P.x0 : P.a + (P.xmax - P.a) * 0.5);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    function draw(){
+      svg.innerHTML = ''; const A = plot(svg, P, 360, 240), x = +s.value, lo = Math.min(P.a, x), hi = Math.max(P.a, x), n = 200;
+      if (hi > lo) for (const sg of [1, -1]) {
+        let pts = A.X(lo) + ',' + A.Y(0);
+        for (let i = 0; i <= n; i++) { const t = lo + (hi - lo) * i / n, v = f(t), c = isFinite(v) ? (sg > 0 ? Math.max(v, 0) : Math.min(v, 0)) : 0; pts += ' ' + A.X(t).toFixed(1) + ',' + A.Y(c).toFixed(1); }
+        pts += ' ' + A.X(hi) + ',' + A.Y(0);
+        sv('polygon', {points:pts, fill:sg > 0 ? 'rgba(37,99,235,.28)' : 'rgba(220,38,38,.28)'}, A.layer);
+      }
+      sv('path', {d:curvePath(f, P, A, P.xmin, P.xmax), fill:'none', stroke:'#111', 'stroke-width':2.2}, A.layer);
+      sv('line', {x1:A.X(P.a), x2:A.X(P.a), y1:A.Y(P.ymin), y2:A.Y(P.ymax), stroke:'#888', 'stroke-dasharray':'3 3'}, A.layer);
+      sv('line', {x1:A.X(x), x2:A.X(x), y1:A.Y(P.ymin), y2:A.Y(P.ymax), stroke:'#0f6b66', 'stroke-width':2}, A.layer);
+      const open = P.demo || locked();
+      let t = 'Start a = ' + fm(P.a) + ', x = ' + fm(x, 2) + '. Blue area counts plus, red area counts minus.';
+      t += open ? '<br>Area so far: F(x) = <b>' + fm(simpson(f, P.a, x)) + '</b>' : '<br><span class="hint">The area number F(x) shows after you lock. Watch how the shading grows.</span>';
+      ro.innerHTML = t;
+    }
+    s.addEventListener('input', draw); draw(); return draw;
+  },
+  motion(P, box, locked){
+    const v = compile(P.v, 't'), svg = sv('svg', {}); box.appendChild(svg);
+    const nl = sv('svg', {}); box.appendChild(nl); nl.style.marginTop = '6px';
+    const ctl = el('div', {class:'ctl'}); box.appendChild(ctl);
+    const s = slider(ctl, 'time t', P.tmin, P.tmax, sstep(P.tmax - P.tmin), P.tmin);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    const s0 = P.s0 || 0, pos = t => s0 + simpson(v, P.tmin, t);
+    let smin = Infinity, smax = -Infinity; for (let i = 0; i <= 100; i++) { const p = pos(P.tmin + (P.tmax - P.tmin) * i / 100); smin = Math.min(smin, p); smax = Math.max(smax, p); }
+    if (smax - smin < 1e-6) { smin -= 1; smax += 1; } const pad = (smax - smin) * 0.08; smin -= pad; smax += pad;
+    const V = {xmin:P.tmin, xmax:P.tmax, ymin:P.vmin, ymax:P.vmax};
+    function draw(){
+      svg.innerHTML = ''; const A = plot(svg, V, 360, 200), t = +s.value, vt = v(t), at = deriv(v, t), open = P.demo || locked();
+      sv('path', {d:curvePath(v, V, A, P.tmin, P.tmax), fill:'none', stroke:'#1d4ed8', 'stroke-width':2.5}, A.layer);
+      sv('text', {x:A.W - A.R - 4, y:A.T + 12, 'font-size':11, 'text-anchor':'end', fill:'#1d4ed8'}, svg).textContent = 'v(t) graph';
+      sv('circle', {cx:A.X(t), cy:A.Y(vt), r:5, fill:'#dc2626'}, A.layer);
+      nl.innerHTML = ''; nl.setAttribute('viewBox', '0 0 360 60'); const W = 360, Lx = 20, Rx = 340, NX = p => Lx + (p - smin) / (smax - smin) * (Rx - Lx);
+      sv('line', {x1:Lx, x2:Rx, y1:34, y2:34, stroke:'#555', 'stroke-width':1.5}, nl);
+      const sp = niceStep(smax - smin); for (let p = Math.ceil(smin / sp) * sp; p <= smax; p += sp) { sv('line', {x1:NX(p), x2:NX(p), y1:30, y2:38, stroke:'#555'}, nl); sv('text', {x:NX(p), y:52, 'font-size':10, 'text-anchor':'middle', fill:'#666'}, nl).textContent = fm(p, 2); }
+      sv('text', {x:Lx, y:12, 'font-size':11, fill:'#444'}, nl).textContent = 'position on the line';
+      const px = NX(pos(t)); sv('circle', {cx:px, cy:34, r:7, fill:'#dc2626'}, nl);
+      if (Math.abs(vt) > 1e-6) { const dir = vt > 0 ? 1 : -1; sv('path', {d:'M' + px + ' 20 l' + 14 * dir + ' 0 m0 0 l' + (-5 * dir) + ' -4 m' + 5 * dir + ' 4 l' + (-5 * dir) + ' 4', stroke:'#dc2626', 'stroke-width':2, fill:'none'}, nl); }
+      let txt = 't = ' + fm(t, 2) + ', v(t) = ' + fm(vt);
+      if (open) { const sa = Math.abs(vt) < 1e-6 ? 'momentarily at rest' : Math.abs(at) < 1e-6 ? 'a = 0, speed not changing right now' : (vt * at > 0 ? 'v and a have the same sign: <b>speeding up</b>' : 'v and a have opposite signs: <b>slowing down</b>'); txt += ', a(t) = ' + fm(at) + '<br>' + sa; }
+      else txt += '<br><span class="hint">Acceleration and "speeding up or slowing down" show after you lock. Watch the dot.</span>';
+      ro.innerHTML = txt;
+    }
+    s.addEventListener('input', draw); draw(); return draw;
+  },
+  slopefield(P, box, locked){
+    const F = (() => { try { const fn = new Function('x', 'y', 'with(Math){return (' + String(P.dydx).replace(/\^/g, '**') + ');}'); return (x, y) => { try { const r = fn(x, y); return typeof r === 'number' ? r : NaN; } catch (e) { return NaN; } }; } catch (e) { console.error('Bad dydx', P.dydx); return () => NaN; } })();
+    const svg = sv('svg', {}); box.appendChild(svg);
+    const bar = el('div', {class:'ctl'}); const clr = el('button', {type:'button', class:'btn'}, 'Clear curves'); bar.appendChild(clr); box.appendChild(bar);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    const curves = []; let last = null;
+    function trace(x0, y0){ const out = []; const h = (P.xmax - P.xmin) / 300; for (const dir of [1, -1]) { let x = x0, y = y0; const seg = [[x, y]]; for (let i = 0; i < 700; i++) { const k1 = F(x, y), k2 = F(x + dir * h / 2, y + dir * h / 2 * k1), k3 = F(x + dir * h / 2, y + dir * h / 2 * k2), k4 = F(x + dir * h, y + dir * h * k3); const k = (k1 + 2 * k2 + 2 * k3 + k4) / 6; if (!isFinite(k) || Math.abs(k) > 200) break; x += dir * h; y += dir * h * k; if (x < P.xmin || x > P.xmax || y < P.ymin - 1 || y > P.ymax + 1) break; seg.push([x, y]); } out.push(seg); } return out; }
+    function draw(){
+      svg.innerHTML = ''; const A = plot(svg, P, 360, 260), nx = 15, ny = 11, len = 9;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+        const x = P.xmin + (P.xmax - P.xmin) * (i + 0.5) / nx, y = P.ymin + (P.ymax - P.ymin) * (j + 0.5) / ny, m = F(x, y);
+        if (!isFinite(m)) continue;
+        const sx = (A.X(1) - A.X(0)), sy = (A.Y(0) - A.Y(1)), ang = Math.atan2(m * sy, sx), dx = Math.cos(ang) * len, dy = Math.sin(ang) * len;
+        sv('line', {x1:A.X(x) - dx, y1:A.Y(y) + dy, x2:A.X(x) + dx, y2:A.Y(y) - dy, stroke:'#64748b', 'stroke-width':1.4}, A.layer);
+      }
+      curves.forEach(c => c.forEach(seg => { if (seg.length > 1) sv('path', {d:seg.map((p, i) => (i ? 'L' : 'M') + A.X(p[0]).toFixed(1) + ' ' + A.Y(p[1]).toFixed(1)).join(''), fill:'none', stroke:'#dc2626', 'stroke-width':2.2}, A.layer); }));
+      if (last) sv('circle', {cx:A.X(last[0]), cy:A.Y(last[1]), r:5, fill:'#dc2626'}, A.layer);
+      svg._A = A;
+      const open = P.demo || locked();
+      let t = last ? 'Curve through (' + fm(last[0], 2) + ', ' + fm(last[1], 2) + ').' : 'Tap anywhere in the field to draw a solution curve through that point.';
+      if (open) t += '<br>This field is dy/dx = <b>' + niceExpr(P.dydx) + '</b>' + (last ? ', slope at that point = ' + fm(F(last[0], last[1])) : '');
+      else t += '<br><span class="hint">The equation of this field shows after you lock.</span>';
+      ro.innerHTML = t;
+    }
+    svg.addEventListener('pointerdown', ev => { const A = svg._A; if (!A) return; const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const m = svg.getScreenCTM(); if (!m) return; const q = pt.matrixTransform(m.inverse()); const x = A.ix(q.x), y = A.iy(q.y); if (x < P.xmin || x > P.xmax || y < P.ymin || y > P.ymax) return; last = [x, y]; curves.push(trace(x, y)); if (curves.length > 6) curves.shift(); draw(); });
+    clr.onclick = () => { curves.length = 0; last = null; draw(); };
+    draw(); return draw;
+  },
+  limit(P, box, locked){
+    const f = compile(P.f, 'x'), svg = sv('svg', {}); box.appendChild(svg);
+    const ds = [1, 0.5, 0.1, 0.05, 0.01, 0.001, 0.0001];
+    const ctl = el('div', {class:'ctl'}); box.appendChild(ctl);
+    const s = slider(ctl, 'move closer to x = ' + fm(P.a), 0, ds.length - 1, 1, 0);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    function draw(){
+      svg.innerHTML = ''; const A = plot(svg, P, 360, 240), k = +s.value, d = ds[k], open = P.demo || locked();
+      const skip = open ? (x => Math.abs(x - P.a) < 1e-9) : (x => Math.abs(x - P.a) < 0.5);
+      sv('path', {d:curvePath(f, P, A, P.xmin, P.xmax, skip), fill:'none', stroke:'#1d4ed8', 'stroke-width':2.5}, A.layer);
+      if (!open) sv('rect', {x:A.X(P.a - 0.5), y:A.T, width:A.X(P.a + 0.5) - A.X(P.a - 0.5), height:A.H - A.T - A.B, fill:'rgba(148,163,184,.25)'}, A.layer);
+      sv('line', {x1:A.X(P.a), x2:A.X(P.a), y1:A.Y(P.ymin), y2:A.Y(P.ymax), stroke:'#888', 'stroke-dasharray':'4 4'}, A.layer);
+      if (open) { const e = 1e-7, yl = f(P.a - e), yr = f(P.a + e), sp = P.ymax - P.ymin; for (const yy of (isFinite(yl) && isFinite(yr) && Math.abs(yl - yr) < 1e-3 * sp) ? [(yl + yr) / 2] : [yl, yr]) if (isFinite(yy)) sv('circle', {cx:A.X(P.a), cy:A.Y(yy), r:5, fill:'#fff', stroke:'#1d4ed8', 'stroke-width':2}, A.layer); }
+      const fa = f(P.a); if (open && isFinite(fa)) sv('circle', {cx:A.X(P.a), cy:A.Y(fa), r:4.5, fill:'#111'}, A.layer);
+      const show = dd => open || dd >= 0.5;
+      for (const xx of [P.a - d, P.a + d]) { const yy = f(xx); if (show(d) && isFinite(yy)) sv('circle', {cx:A.X(xx), cy:A.Y(yy), r:5, fill:'#dc2626'}, A.layer); sv('line', {x1:A.X(xx), x2:A.X(xx), y1:A.Y(P.ymin), y2:A.Y(P.ymax), stroke:'#dc2626', 'stroke-opacity':.4}, A.layer); }
+      let rows = '<tr><th>x left</th><th>f(x)</th><th>x right</th><th>f(x)</th></tr>';
+      for (let i = 0; i <= k; i++) { const dd = ds[i], xl = P.a - dd, xr = P.a + dd; rows += '<tr><td>' + fm(xl, 4) + '</td><td>' + (show(dd) ? fm(f(xl), 4) : '?') + '</td><td>' + fm(xr, 4) + '</td><td>' + (show(dd) ? fm(f(xr), 4) : '?') + '</td></tr>'; }
+      ro.innerHTML = '<div class="tw"><table class="lt">' + rows + '</table></div>' + (open ? (isFinite(fa) ? '<div class="hint">The black dot is the actual value f(' + fm(P.a) + ') = ' + fm(fa) + '.</div>' : '<div class="hint">f(' + fm(P.a) + ') itself is not defined.</div>') : '<div class="hint">Closer values appear after you lock.</div>');
+    }
+    s.addEventListener('input', draw); draw(); return draw;
+  },
+  table(P, box){
+    const rows = P.rows || []; const t = el('table', {class:'lt'});
+    rows.forEach((r, i) => { const tr = el('tr'); r.forEach((c, j) => { const td = el(j === 0 ? 'th' : 'td', null, String(c)); td.dataset.c = j; tr.appendChild(td); }); t.appendChild(tr); });
+    const w = el('div', {class:'tw'}); w.appendChild(t); box.appendChild(w);
+    const ro = el('div', {class:'ro hint'}, 'Tap a column to highlight it.'); box.appendChild(ro);
+    t.addEventListener('click', e => { const c = e.target.closest('td'); if (!c) return; const j = c.dataset.c; t.querySelectorAll('td').forEach(x => x.classList.toggle('hl', x.dataset.c === j)); ro.textContent = 'Column ' + j + ' highlighted: read the values straight down.'; });
+    tex(box); return () => {};
+  },
+  tablesum(P, box){
+    const T = P.t, Vv = P.v, svg = sv('svg', {}); box.appendChild(svg);
+    const modes = P.modes || ['left', 'right', 'trap']; let mode = modes[0];
+    const names = {left:'Left', right:'Right', trap:'Trapezoid'};
+    const mb = el('div', {class:'modes'}); box.appendChild(mb);
+    modes.forEach(m => { const b = el('button', {type:'button'}, names[m]); b.dataset.m = m; b.onclick = () => { mode = m; draw(); }; mb.appendChild(b); });
+    const ctl = el('div', {class:'ctl'}); box.appendChild(ctl);
+    const s = slider(ctl, 'pieces added', 1, T.length - 1, 1, 1);
+    const ro = el('div', {class:'ro'}); box.appendChild(ro);
+    const ymax = Math.max(...Vv) * 1.2, V = {xmin:T[0], xmax:T[T.length - 1], ymin:0, ymax};
+    function draw(){
+      [...mb.children].forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      svg.innerHTML = ''; const A = plot(svg, V, 360, 220), k = +s.value; let sum = 0; const parts = [];
+      for (let i = 0; i < k; i++) { const w = T[i + 1] - T[i]; let area;
+        if (mode === 'trap') { area = (Vv[i] + Vv[i + 1]) / 2 * w; parts.push(w + '·(' + Vv[i] + '+' + Vv[i + 1] + ')/2'); sv('polygon', {points:[[T[i], 0], [T[i], Vv[i]], [T[i + 1], Vv[i + 1]], [T[i + 1], 0]].map(p => A.X(p[0]) + ',' + A.Y(p[1])).join(' '), fill:'rgba(37,99,235,.2)', stroke:'#2563eb'}, A.layer); }
+        else { const h = mode === 'left' ? Vv[i] : Vv[i + 1]; area = h * w; parts.push(w + '·' + h); sv('rect', {x:A.X(T[i]), y:A.Y(h), width:A.X(T[i + 1]) - A.X(T[i]), height:A.Y(0) - A.Y(h), fill:'rgba(37,99,235,.2)', stroke:'#2563eb'}, A.layer); }
+        sum += area; }
+      sv('polyline', {points:T.map((t, i) => A.X(t) + ',' + A.Y(Vv[i])).join(' '), fill:'none', stroke:'#94a3b8', 'stroke-dasharray':'4 3'}, A.layer);
+      T.forEach((t, i) => sv('circle', {cx:A.X(t), cy:A.Y(Vv[i]), r:4.5, fill:'#111'}, A.layer));
+      ro.innerHTML = names[mode] + ' sum, ' + k + ' of ' + (T.length - 1) + ' pieces: ' + parts.join(' + ') + ' = <b>' + fm(sum) + (P.unit ? ' ' + P.unit : '') + '</b>';
+    }
+    s.addEventListener('input', draw); draw(); return draw;
+  }
+};
+
+function buildLab(card, lab, locked){
+  const box = el('div', {class:'lab'});
+  box.appendChild(el('div', {class:'labt'}, (lab.params && lab.params.demo) ? 'Lab: try the Watch me example' : 'Lab: explore'));
+  const fn = LABS[lab.type];
+  let redraw = () => {};
+  if (fn) { try { redraw = fn(lab.params || {}, box, locked) || redraw; } catch (e) { console.error('lab failed', lab.type, e); } }
+  else console.error('unknown lab type', lab.type);
+  card.appendChild(box);
+  return redraw;
+}
+function buildWatch(card, w){
+  const btn = el('button', {type:'button', class:'btn watchbtn'}, 'Watch me');
+  const pan = el('div', {class:'watch'}); pan.hidden = true;
+  pan.appendChild(el('h3', null, 'Watch me: a similar example'));
+  pan.appendChild(el('div', null, w.prob));
+  const steps = w.steps.map(s => { const d = el('div', {class:'step'}); d.appendChild(el('div', null, s.say)); if (s.math) { const m = el('div', {class:'m'}); texInto(m, s.math); d.appendChild(m); } d.hidden = true; pan.appendChild(d); return d; });
+  const ans = el('div', {class:'wans'}, 'Answer: ' + w.ans); ans.hidden = true; pan.appendChild(ans);
+  const bar = el('div', {class:'wbar'});
+  const nx = el('button', {type:'button', class:'btn pri'}, 'Next step'), so = el('button', {type:'button', class:'btn'}, 'Start over'), cl = el('button', {type:'button', class:'btn'}, 'Close');
+  bar.append(nx, so, cl); pan.appendChild(bar);
+  let k = 0;
+  function upd(){ steps.forEach((s, i) => s.hidden = i >= k); ans.hidden = k < steps.length; nx.disabled = k >= steps.length; nx.textContent = k === 0 ? 'Show step 1' : (k >= steps.length ? 'Done' : 'Next step'); }
+  nx.onclick = () => { if (k < steps.length) k++; upd(); };
+  so.onclick = () => { k = 0; upd(); };
+  cl.onclick = () => { pan.hidden = true; };
+  btn.onclick = () => { pan.hidden = false; if (k === 0) { k = 1; } upd(); pan.scrollIntoView({block:'nearest'}); };
+  upd(); tex(pan);
+  return {btn, pan};
+}
+function stepsHTML(list){ const f = document.createDocumentFragment(); list.forEach(s => { const d = el('div', {class:'step'}); d.appendChild(el('div', null, s.say)); if (s.math) { const m = el('div', {class:'m'}); texInto(m, s.math); d.appendChild(m); } f.appendChild(d); }); return f; }
+function storyHTML(s){ return s.replace(/^Think of it like this:/, '<b>Think of it like this:</b>'); }
+
+const cards = [];
+function buildQ(q, i){
+  const c = el('article', {class:'card', id:'card-' + q.id});
+  const head = el('div', {class:'chead'});
+  head.appendChild(el('h2', null, 'Question ' + (i + 1) + ' of ' + N + '<span class="unit">Unit ' + q.unit + ': ' + q.unitName + '</span>'));
+  const W = buildWatch(c, q.watch); head.appendChild(W.btn); c.appendChild(head); c.appendChild(W.pan);
+  c.appendChild(el('div', {class:'qtext'}, q.q));
+  c.appendChild(el('div', {class:'story'}, storyHTML(q.story)));
+  const isLocked = () => st.ans[q.id] != null;
+  const redraw = buildLab(c, q.lab, isLocked);
+  const ch = el('div', {class:'choices', role:'radiogroup'}); let sel = null;
+  const btns = q.choices.map((t, j) => { const b = el('button', {type:'button', class:'choice', role:'radio', 'aria-checked':'false'}, '<span class="lt">' + 'ABCD'[j] + '</span><span>' + t + '</span>'); b.onclick = () => { if (isLocked()) return; sel = j; btns.forEach((x, m) => { x.classList.toggle('sel', m === j); x.setAttribute('aria-checked', m === j ? 'true' : 'false'); }); lock.disabled = false; }; ch.appendChild(b); return b; });
+  c.appendChild(ch);
+  const lock = el('button', {type:'button', class:'btn pri lockbtn'}, 'Lock in my answer'); lock.disabled = true; c.appendChild(lock);
+  const fb = el('div', {class:'fb'}); c.appendChild(fb);
+  const hb = el('button', {type:'button', class:'btn howbtn'}, 'How?'); hb.hidden = true; c.appendChild(hb);
+  const how = el('div', {class:'how'}); how.hidden = true; c.appendChild(how);
+  hb.onclick = () => { how.hidden = !how.hidden; hb.textContent = how.hidden ? 'How?' : 'Hide How?'; };
+  function showLocked(){
+    const a = st.ans[q.id], ok = a === q.answer;
+    btns.forEach((b, m) => { b.disabled = true; b.classList.remove('sel'); if (m === q.answer) b.classList.add('right'); if (m === a && !ok) b.classList.add('wrong'); });
+    lock.hidden = true;
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = ok ? '<b>Right.</b> Nice work. Open How? if you want to check your steps.' : '<b>Not this one.</b> The right answer is ' + 'ABCD'[q.answer] + ': ' + q.choices[q.answer] + '.<br>Why yours is off: ' + (q.why[a] || '');
+    tex(fb);
+    how.innerHTML = ''; how.appendChild(el('h3', null, 'How?')); how.appendChild(stepsHTML(q.how));
+    hb.hidden = false;
+    redraw();
+  }
+  lock.onclick = () => { if (sel == null || isLocked()) return; st.ans[q.id] = sel; save(); showLocked(); paintDots(); };
+  tex(c);
+  if (isLocked()) showLocked();
+  return c;
+}
+function buildFRQ(){
+  const c = el('article', {class:'card', id:'card-frq'});
+  const head = el('div', {class:'chead'});
+  head.appendChild(el('h2', null, 'Mini FRQ<span class="unit">Write on paper first, like the real exam</span>'));
+  const W = buildWatch(c, FRQ.watch); head.appendChild(W.btn); c.appendChild(head); c.appendChild(W.pan);
+  c.appendChild(el('div', {class:'qtext'}, FRQ.q));
+  c.appendChild(el('div', {class:'story'}, storyHTML(FRQ.story)));
+  buildLab(c, FRQ.lab, () => st.frqShown);
+  c.appendChild(el('p', null, 'Write both parts on paper with units. Then press the button and tick each point you really earned.'));
+  const b = el('button', {type:'button', class:'btn pri showpts'}, 'Show the scoring points'); c.appendChild(b);
+  const pts = el('div', {class:'pts'}); c.appendChild(pts);
+  function show(){
+    b.hidden = true; pts.innerHTML = '<h3>Scoring points (1 point per line)</h3>';
+    FRQ.points.forEach((p, i) => { const lb = el('label'); const cb = el('input', {type:'checkbox'}); cb.checked = !!st.frq[i]; cb.onchange = () => { st.frq[i] = cb.checked; save(); paintDots(); }; const body = el('div'); body.appendChild(el('div', null, '<b>' + p.part + '</b> ' + p.say)); if (p.math) { const m = el('div', {class:'m'}); texInto(m, p.math); body.appendChild(m); } lb.append(cb, body); pts.appendChild(lb); });
+    pts.appendChild(el('p', {class:'hint'}, 'Tick a point only if your paper has it. Missing units means no answer point.'));
+  }
+  b.onclick = () => { st.frqShown = true; save(); show(); };
+  tex(c);
+  if (st.frqShown) show();
+  return c;
+}
+function buildRes(){ const c = el('article', {class:'card res', id:'card-res'}); return c; }
+function frqScore(){ return FRQ.points.reduce((s, p, i) => s + (st.frq[i] ? 1 : 0), 0); }
+function paintRes(){
+  const c = cards[IRES]; let right = 0, done = 0;
+  DATA.forEach(q => { const a = st.ans[q.id]; if (a != null) { done++; if (a === q.answer) right++; } });
+  let h = '<div class="chead"><h2>Results</h2></div><div class="score">' + right + ' / ' + N + ' right</div><div>' + done + ' of ' + N + ' answered. FRQ points ' + frqScore() + ' / ' + FRQ.points.length + (st.frqShown ? '' : ' (FRQ not checked yet)') + '.</div>';
+  h += '<table><tr><th>Unit</th><th>Skill</th><th>Result</th></tr>';
+  DATA.forEach((q, i) => { const a = st.ans[q.id], r = a == null ? '<span class="r2">not answered</span>' : a === q.answer ? '<span class="r1">right</span>' : '<span class="r0">wrong</span>'; h += '<tr><td>' + q.unit + '</td><td><a href="#card-' + q.id + '" data-go="' + i + '">Q' + (i + 1) + '. ' + q.topic + '</a></td><td>' + r + '</td></tr>'; });
+  h += '<tr><td>FRQ</td><td><a href="#card-frq" data-go="' + IFRQ + '">' + FRQ.topic + '</a></td><td>' + frqScore() + ' / ' + FRQ.points.length + ' points</td></tr></table>';
+  const miss = DATA.map((q, i) => [q, i]).filter(([q]) => st.ans[q.id] != null && st.ans[q.id] !== q.answer);
+  h += '<h3>Practice these first</h3>';
+  if (miss.length) h += '<ol>' + miss.map(([q, i]) => '<li><a href="#card-' + q.id + '" data-go="' + i + '">Unit ' + q.unit + ': ' + q.topic + '</a> (Q' + (i + 1) + ')</li>').join('') + (st.frqShown && frqScore() < FRQ.points.length ? '<li><a href="#card-frq" data-go="' + IFRQ + '">FRQ: ' + FRQ.topic + '</a></li>' : '') + '</ol>';
+  else if (st.frqShown && frqScore() < FRQ.points.length) h += '<ol><li><a href="#card-frq" data-go="' + IFRQ + '">FRQ: ' + FRQ.topic + '</a></li></ol>';
+  else h += '<p>Nothing missed so far.</p>';
+  const un = DATA.map((q, i) => [q, i]).filter(([q]) => st.ans[q.id] == null);
+  if (un.length) h += '<h3>Not answered yet</h3><p>' + un.map(([q, i]) => '<a href="#card-' + q.id + '" data-go="' + i + '">Q' + (i + 1) + '</a>').join(', ') + '</p>';
+  h += '<p><button type="button" class="btn" id="clearall">Clear all my answers</button></p>';
+  c.innerHTML = h;
+  c.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); go(+a.dataset.go); });
+  const cb = c.querySelector('#clearall'); let armed = false;
+  cb.onclick = () => { if (!armed) { armed = true; cb.textContent = 'Tap again to clear everything'; return; } localStorage.removeItem(KEY); location.reload(); };
+}
+function paintDots(){
+  const d = $('#dots'); d.innerHTML = '';
+  for (let i = 0; i <= IRES; i++) {
+    const b = el('button', {type:'button'}, i < N ? String(i + 1) : i === IFRQ ? 'FRQ' : 'Results');
+    if (i < N) { const q = DATA[i], a = st.ans[q.id]; if (a != null) b.classList.add(a === q.answer ? 'ok' : 'bad'); b.setAttribute('aria-label', 'Question ' + (i + 1)); }
+    if (i === st.cur) { b.classList.add('cur'); b.setAttribute('aria-current', 'step'); }
+    b.onclick = () => go(i); d.appendChild(b);
+  }
+}
+function go(i){
+  st.cur = Math.max(0, Math.min(IRES, i)); save();
+  cards.forEach((c, j) => c.classList.toggle('show', j === st.cur));
+  if (st.cur === IRES) paintRes();
+  $('#prev').disabled = st.cur === 0; $('#next').disabled = st.cur === IRES;
+  $('#next').textContent = st.cur === N - 1 ? 'Next: mini FRQ' : st.cur === IFRQ ? 'See my results' : 'Next';
+  paintDots(); window.scrollTo(0, 0);
+}
+function init(){
+  const stage = $('#stage');
+  DATA.forEach((q, i) => { let c; try { c = buildQ(q, i); } catch (e) { console.error('card failed', q.id, e); c = el('article', {class:'card'}, 'This card failed to load.'); } cards.push(c); stage.appendChild(c); });
+  const f = buildFRQ(); cards.push(f); stage.appendChild(f);
+  const r = buildRes(); cards.push(r); stage.appendChild(r);
+  $('#prev').onclick = () => go(st.cur - 1); $('#next').onclick = () => go(st.cur + 1);
+  go(typeof st.cur === 'number' ? st.cur : 0);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+</script>
+</body>
+</html>
