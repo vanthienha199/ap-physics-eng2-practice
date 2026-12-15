@@ -320,7 +320,7 @@ const LABS = {
       for (const xx of [P.a - d, P.a + d]) { const yy = f(xx); if (show(d) && isFinite(yy)) sv('circle', {cx:A.X(xx), cy:A.Y(yy), r:5, fill:'#ff6b5b'}, A.layer); sv('line', {x1:A.X(xx), x2:A.X(xx), y1:A.Y(P.ymin), y2:A.Y(P.ymax), stroke:'#ff6b5b', 'stroke-opacity':.4}, A.layer); }
       let rows = '<tr><th>x left</th><th>f(x)</th><th>x right</th><th>f(x)</th></tr>';
       for (let i = 0; i <= k; i++) { const dd = ds[i], xl = P.a - dd, xr = P.a + dd; rows += '<tr><td>' + fm(xl, 4) + '</td><td>' + (show(dd) ? fm(f(xl), 4) : '?') + '</td><td>' + fm(xr, 4) + '</td><td>' + (show(dd) ? fm(f(xr), 4) : '?') + '</td></tr>'; }
-      ro.innerHTML = '<div class="tw"><table class="lt">' + rows + '</table></div>' + (open ? (isFinite(fa) ? '<div class="hint">The black dot is the actual value f(' + fm(P.a) + ') = ' + fm(fa) + '.</div>' : '<div class="hint">f(' + fm(P.a) + ') itself is not defined.</div>') : '<div class="hint">Closer values appear after you lock.</div>');
+      ro.innerHTML = '<div class="tw"><table class="lt">' + rows + '</table></div>' + (open ? (isFinite(fa) ? '<div class="hint">The white dot is the actual value f(' + fm(P.a) + ') = ' + fm(fa) + '.</div>' : '<div class="hint">f(' + fm(P.a) + ') itself is not defined.</div>') : '<div class="hint">Closer values appear after you lock.</div>');
     }
     s.addEventListener('input', draw); draw(); return draw;
   },
