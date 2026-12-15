@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Physics 1 Final Review: Read the Words, Nail the Multiple Choice</title>
+<meta name="theme-color" content="#0e1117">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0e1117;--surface:#151a22;--raised:#1b212b;--line:#283140;
+  --ink:#ece7dc;--mute:#a9b1bd;--faint:#7a8391;
+  --lamp:#f2a93b;--cloud:#7fb2ff;--live:#5fd08a;--catch:#ef5b4b;--violet:#c38bff;
+  --display:Fraunces,ui-serif,Georgia,serif;
+  --body:"IBM Plex Sans",-apple-system,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:17px/1.6 var(--body);background:var(--bg);color:var(--ink);overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em}
+a{color:var(--lamp);font-weight:600}
+b,strong{color:#fff;font-weight:600}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.top{flex:none;display:flex;align-items:center;gap:14px;padding:10px 18px 9px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(14,17,23,.92);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.top .brand{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lamp);white-space:nowrap}
+.top .stitle{flex:1;min-width:0;font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .count{font:600 13px var(--mono);color:var(--ink);white-space:nowrap}
+.prog{position:absolute;left:0;bottom:-2px;height:3px;background:var(--lamp);box-shadow:0 0 10px var(--lamp);transition:width .35s var(--ease)}
+.stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:26px 22px 34px;visibility:hidden;opacity:0;transform:translateX(28px);transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s .35s;-webkit-overflow-scrolling:touch}
+.slide.back{transform:translateX(-28px)}
+.slide.on{visibility:visible;opacity:1;transform:none;transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s}
+.wrap{max-width:1140px;margin:0 auto}
+.bottom{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(14,17,23,.92);border-top:1px solid var(--line)}
+.btn{font:600 15px var(--body);border-radius:8px;border:1px solid var(--line);background:var(--raised);color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer;transition:transform .15s ease-out,background .15s ease-out,box-shadow .15s ease-out,border-color .15s;touch-action:manipulation}
+.btn:hover{transform:translateY(-1px);border-color:#3a4556}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--lamp);color:#17120a;border-color:var(--lamp);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 18px rgba(242,169,59,.25)}
+.btn.pri:hover{box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 10px 24px rgba(242,169,59,.35)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.sm{padding:6px 13px;font-size:14px;min-height:36px}
+.hint-keys{color:var(--faint);font:500 12px var(--mono);letter-spacing:.06em}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lamp);margin:0 0 14px;display:block}
+.kicker.t1{color:var(--live)}.kicker.t2{color:var(--cloud)}.kicker.t3{color:var(--lamp)}.kicker.t4{color:var(--violet)}
+h2{font:600 clamp(30px,4.4vw,52px)/1.04 var(--display);letter-spacing:-.025em;margin-bottom:12px;max-width:22ch;text-wrap:balance}
+h3{font:600 20px/1.25 var(--display);margin-bottom:6px}
+.lead{font-size:18px;color:var(--mute);max-width:66ch;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 24px 60px -30px rgba(0,0,0,.6)}
+.kid{background:rgba(242,169,59,.09);border:1px solid rgba(242,169,59,.3);border-radius:12px;padding:12px 16px;color:var(--ink);margin:0 0 18px;max-width:900px}
+.kid b{color:var(--lamp)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid2,.split{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.top .stitle{display:none}.hint-keys{display:none}}
+@media (max-width:520px){.top{gap:8px;padding-left:12px;padding-right:12px}.top .brand{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;letter-spacing:.06em}.top .btn.sm{padding:6px 10px}.grid3{grid-template-columns:1fr}.slide{padding:18px 13px 28px}body{font-size:16px}.lead{font-size:16.5px}}
+.recipe{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.recipe li{counter-increment:r;display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(10px)}
+.recipe li::before{content:counter(r);flex:none;width:28px;height:28px;border-radius:8px;background:var(--lamp);color:#17120a;font:800 15px var(--display);display:grid;place-items:center}
+.on .recipe li{animation:rise .45s var(--ease) forwards;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.lose{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lose li{position:relative;background:rgba(239,91,75,.08);border:1px solid rgba(239,91,75,.3);border-radius:12px;padding:10px 14px 10px 58px}
+.lose li::before{content:"\2212 1";position:absolute;left:12px;top:10px;font:800 14px var(--mono);color:#fff;background:var(--catch);border-radius:6px;padding:1px 7px;transform:rotate(-6deg)}
+.on .lose li::before{animation:stamp .5s var(--ease) both;animation-delay:calc(var(--i,0) * 160ms + 300ms)}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+.svgbox{background:#0b0e14;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.svgbox svg{display:block;width:100%;height:auto}
+.svgbox text{font-family:var(--mono)}
+.cap{font:600 11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin:9px 12px 0}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.ctrl input[type=range]{flex:1;min-width:160px;accent-color:var(--lamp);height:30px}
+.ctrl output{font:600 15px var(--mono);color:var(--lamp);min-width:76px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font:600 12.5px var(--mono);border:1px solid var(--line)}
+.p-live{color:var(--live);border-color:rgba(95,208,138,.4)}.p-lamp{color:var(--lamp);border-color:rgba(242,169,59,.4)}.p-cloud{color:var(--cloud);border-color:rgba(127,178,255,.4)}.p-catch{color:var(--catch);border-color:rgba(239,91,75,.4)}.p-violet{color:var(--violet);border-color:rgba(195,139,255,.4)}
+.msg{border-radius:10px;padding:10px 14px;font-weight:500;background:var(--raised);border:1px solid var(--line);min-height:46px;transition:background .25s ease-out,border-color .25s}
+.msg.good{background:rgba(95,208,138,.1);border-color:rgba(95,208,138,.45)}.msg.bad{background:rgba(239,91,75,.1);border-color:rgba(239,91,75,.45)}.msg.warn{background:rgba(242,169,59,.1);border-color:rgba(242,169,59,.45)}
+.hand{font-family:"Caveat",cursive;font-size:26px;line-height:1.25;color:#f6e7c8}
+.small{font-size:14.5px;color:var(--mute)}
+.ptbar{display:flex;height:60px;border-radius:10px;overflow:hidden;margin:14px 0 6px;background:var(--raised);border:1px solid var(--line)}
+.ptbar div{display:grid;place-items:center;color:#0e1117;font:800 15px var(--mono);width:0;transition:width .9s var(--ease);white-space:nowrap;overflow:hidden}
+.tcard{border-radius:14px;padding:16px;position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c)}
+.tcard .pts{position:absolute;right:14px;top:10px;font:800 30px var(--display);color:var(--c)}
+.tcard h3{padding-right:60px}
+.tcard p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.sheet{background:#10141b;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:340px;background-image:repeating-linear-gradient(transparent 0 33px,rgba(127,178,255,.08) 33px 34px)}
+.sheet .row{opacity:0;transform:translateX(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease);margin-bottom:8px}
+.sheet .row.in{opacity:1;transform:none}
+.meter{height:32px;border-radius:8px;background:var(--raised);border:1px solid var(--line);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#3fa86b,var(--live));box-shadow:0 0 18px rgba(95,208,138,.5);transition:width .6s var(--ease)}
+.meter b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--mono);color:#fff;text-shadow:0 1px 2px #000}
+.rub{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.rub li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);transition:background .3s ease-out,border-color .3s}
+.rub li .box{flex:none;width:24px;height:24px;border-radius:6px;background:var(--raised);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--live)}
+.rub li.got{background:rgba(95,208,138,.1);border-color:rgba(95,208,138,.45)}
+.plus1{position:absolute;font:800 22px var(--mono);color:var(--live);pointer-events:none;animation:floatup 1s var(--ease) forwards;text-shadow:0 0 10px rgba(95,208,138,.6)}
+@keyframes floatup{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-36px)}}
+.flip{perspective:900px;cursor:pointer;min-height:168px;border:none;background:none;padding:0;text-align:left;width:100%}
+.flip .in{position:relative;width:100%;height:100%;min-height:168px;transition:transform .5s var(--ease);transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:14px 16px;font-size:15.5px}
+.flip .fa{background:#1d1517;border:1px solid rgba(239,91,75,.4)}
+.flip .fb{background:#122019;border:1px solid rgba(95,208,138,.45);transform:rotateY(180deg)}
+.flip .tag{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.flip .fa .tag{color:var(--catch)}.flip .fb .tag{color:var(--live)}
+.flip h3{font-size:18px;margin:4px 0}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.lgrid{gap:8px}.lgrid .cap{font-size:10px;margin:6px 8px 0}}
+.eqpanel{padding:12px 14px;font:500 14.5px/1.6 var(--mono)}
+.eqpanel .ln{margin:3px 0;font-variant-numeric:tabular-nums}
+.eqpanel .v{font-weight:600;color:var(--lamp)}
+.sticky-ctrl{position:sticky;top:-26px;z-index:3;background:var(--bg);padding:6px 0;margin:0 0 6px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;padding:10px 12px 0;border-bottom:2px solid var(--mute);position:relative;background:repeating-linear-gradient(to top,transparent 0 46px,rgba(255,255,255,.05) 46px 47px)}
+.bars .b{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.bars .b i{display:block;width:100%;border-radius:6px 6px 0 0;transition:height .12s linear}
+.blbl{display:flex;gap:10px;padding:6px 12px 0}
+.blbl span{flex:1;text-align:center;font:600 13px var(--mono)}
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.mcards{grid-template-columns:1fr}}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;transition:border-color .2s ease-out,box-shadow .2s}
+.mc.good{border-color:var(--live);box-shadow:0 0 0 1px var(--live)}.mc.bad{border-color:var(--catch);box-shadow:0 0 0 1px var(--catch)}
+.mc .eq{font:600 17px var(--mono);margin-bottom:4px;color:var(--lamp)}
+.mc .fb{font-size:14.5px;margin-top:6px;min-height:20px}
+.mc .btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.try{background:#121826;border:1px solid rgba(127,178,255,.35);border-radius:14px;padding:16px 18px;margin-top:16px}
+.tryhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tryhead h3{margin:0;flex:1;color:var(--cloud)}
+.ring{--p:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--mono);background:conic-gradient(var(--lamp) calc(var(--p)*360deg),var(--line) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#121826}
+.ring span{position:relative}
+.ring.done{background:conic-gradient(var(--catch) 360deg,var(--line) 0)}
+.tsteps{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:8px}
+.tsteps li{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;animation:rise .4s var(--ease) forwards;opacity:0;transform:translateY(8px)}
+.tsteps li.show{display:block}
+.tsteps li b.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--cloud);color:#0e1117;margin-right:8px;font-size:13px}
+.tsteps li .pt{float:right;font:600 11.5px var(--mono);color:var(--live);border:1px solid rgba(95,208,138,.4);border-radius:99px;padding:2px 9px;margin-left:8px}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font:600 14px var(--body);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--raised);color:var(--ink);transition:transform .15s ease-out,box-shadow .15s ease-out}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.chip:hover{transform:translateY(-2px)}
+.chip.sel{box-shadow:0 0 0 2px var(--lamp)}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) scale(1.05);opacity:.92}
+#fbdSvg{touch-action:none;cursor:crosshair}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;background:var(--raised);cursor:pointer;min-height:38px}
+.tabs button.on{background:var(--lamp);color:#17120a;border-color:var(--lamp)}
+.checklist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 2px 4px rgba(0,0,0,.4),0 40px 90px -30px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.checklist::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,59,.22),transparent 70%);right:-90px;top:-120px}
+.checklist>*{position:relative;z-index:1}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px}
+@media (max-width:700px){.cl{grid-template-columns:1fr}}
+.cl h3{font-size:18px;margin:8px 0 4px}
+.cl ul{margin:0;padding-left:20px}
+.cl li{margin:3px 0}
+.cl li::marker{color:var(--lamp)}
+.menu{position:absolute;right:12px;top:54px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 70px -14px rgba(0,0,0,.7);padding:8px;max-height:72vh;overflow:auto;z-index:20;display:none;width:min(380px,92vw)}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:500}
+.menu button:hover,.menu button.cur{background:var(--raised);color:var(--lamp)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:0;min-height:430px;background:#07090e}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .hcap{position:relative;z-index:1;max-width:560px;margin:22px;background:rgba(14,17,23,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.hero h1{font:800 clamp(40px,6.4vw,84px)/.98 var(--display);letter-spacing:-.03em;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.three-box{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#07090e;aspect-ratio:16/10}
+.three-box canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.three-box .lbl3{position:absolute;font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:rgba(14,17,23,.75);border:1px solid var(--line);pointer-events:none}
+.katex{font-size:1.06em}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+#qCer .row{opacity:.18;transform:translateX(-8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+#qCer .row.in{opacity:1;transform:none}
+.lin td{padding:7px 6px;border-top:1px solid var(--line)}
+.watchb{background:rgba(127,178,255,.12);border-color:rgba(127,178,255,.55);color:var(--cloud)}
+.watchb::before{content:"\25B6";font-size:10px;margin-right:7px;vertical-align:1px}
+.phead{gap:8px;flex-wrap:wrap}.phead h3{flex:1;min-width:200px}
+.fx-h.phead{display:flex;align-items:center}
+.watchbox{grid-column:1/-1;background:#101a2b;border:1px solid rgba(127,178,255,.45);border-radius:12px;padding:12px 16px;margin:8px 0 12px;animation:rise .3s var(--ease) both}
+.watchbox .wtitle{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cloud);margin-bottom:6px}
+.watchbox .wcount{color:var(--faint);margin-left:8px}
+.wsteps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:16.5px}
+.wsteps li{animation:rise .35s var(--ease) both}
+.wsteps li::marker{color:var(--cloud);font-weight:700}
+.fixslot{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fixslot .fix{width:100%}
+.wpart{margin-top:16px}
+.mini{margin:10px 0 0;padding-left:20px;font-size:15px}
+.mini li{margin:4px 0}
+.mini li::marker{color:var(--c);font-weight:700}
+.fixes{display:grid;gap:12px;margin-top:16px}
+.fixrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:stretch}
+.fixrow .fx-h{grid-column:1/-1;font:600 18px var(--display);margin-top:4px}
+@media (max-width:720px){.fixrow{grid-template-columns:1fr}}
+.old,.fix{border-radius:12px;padding:12px 14px;font-size:15.5px}
+.old{background:rgba(239,91,75,.08);border:1px solid rgba(239,91,75,.4)}
+.fix{background:rgba(95,208,138,.08);border:1px solid rgba(95,208,138,.45)}
+.old .tag,.fix .tag{display:block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.old .tag{color:var(--catch)}.fix .tag{color:var(--live)}
+.story{background:linear-gradient(135deg,rgba(242,169,59,.12),rgba(242,169,59,.04));border:1px solid rgba(242,169,59,.35);border-radius:12px;padding:14px 18px;margin:0 0 14px;max-width:960px;font-size:17px}
+.story b:first-child{display:block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lamp);margin-bottom:4px}
+.gnote{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(127,178,255,.1);border:1px solid rgba(127,178,255,.4);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15.5px}
+.gnote b{font:700 13px var(--mono);color:#0e1117;background:var(--cloud);border-radius:6px;padding:2px 8px}
+.check{background:#121826;border:1px solid rgba(95,208,138,.35);border-radius:14px;padding:14px 18px;margin-top:16px}
+.check .q{margin:0 0 10px;font-size:17px}
+.check .opts{display:flex;flex-wrap:wrap;gap:8px}
+.check .opts button{min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--raised);cursor:pointer;font-weight:600;transition:transform .15s ease-out,border-color .15s,background .15s}
+.check .opts button:hover{transform:translateY(-2px);border-color:#3a4556}
+.check .opts button.good{background:rgba(95,208,138,.15);border-color:var(--live)}
+.check .opts button.bad{background:rgba(239,91,75,.12);border-color:var(--catch)}
+.cfb{margin-top:10px;min-height:0;font-size:16px}
+.cfb.good,.cfb.bad{border-radius:10px;padding:10px 14px;animation:rise .3s var(--ease) both}
+.cfb.good{background:rgba(95,208,138,.1);border:1px solid rgba(95,208,138,.45)}.cfb.bad{background:rgba(239,91,75,.1);border:1px solid rgba(239,91,75,.45)}
+.pieces{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pieces li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);opacity:.55;transition:opacity .3s,border-color .3s}
+.pieces li.now{opacity:1;border-color:var(--lamp)}.pieces li.done{opacity:1}
+.pieces .sw{flex:none;width:16px;height:16px;border-radius:4px}
+#ffScene g[data-o]:hover{filter:brightness(1.3)}
+@media (max-width:520px){#f-motion .lgrid{grid-template-columns:1fr}}
+.fbdhow{display:grid;gap:4px;background:rgba(242,169,59,.08);border:1px solid rgba(242,169,59,.35);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:6px}
+.fbdhow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--lamp);color:#17120a;margin-right:8px;font-size:13px}
+.chip.sel{background:var(--lamp);color:#17120a;border-color:var(--lamp);box-shadow:0 0 0 3px rgba(242,169,59,.45),0 8px 20px rgba(242,169,59,.35);transform:scale(1.06)}
+.chip.sel i{background:#17120a;box-shadow:none}
+#fbdSvg,#sfSvg{max-height:min(430px,56vh)}
+.svgbox.armed{border-color:var(--lamp);animation:armed 1.1s ease-in-out infinite}
+@keyframes armed{50%{box-shadow:0 0 0 4px rgba(242,169,59,.35)}}
+.solvebar{position:sticky;top:-26px;z-index:4;background:rgba(14,17,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.meter.big{height:40px}.meter.big b{font-size:17px}
+.segs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.segs span{font:600 12.5px var(--mono);padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:all .3s}
+.segs span.some{color:var(--lamp);border-color:rgba(242,169,59,.5)}.segs span.full{color:#0e1117;background:var(--live);border-color:var(--live)}
+.part{margin-top:14px;border-left:3px solid var(--lamp)}
+.phead{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+.phead h3{margin:0}
+.hintx{display:none;background:rgba(127,178,255,.08);border:1px solid rgba(127,178,255,.35);border-radius:10px;padding:10px 14px;margin:6px 0 10px;font-size:15px}
+.hintx.open{display:block;animation:rise .3s var(--ease) both}
+.eqbuild{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 22px var(--display);margin:10px 0}
+.slot{min-width:110px;min-height:52px;border-radius:10px;border:2px dashed #3a4556;background:#10141b;color:var(--faint);font:600 18px var(--mono);cursor:pointer;transition:border-color .2s,background .2s}
+.slot.full{border-style:solid;border-color:var(--lamp);color:var(--ink);background:rgba(242,169,59,.08)}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tile{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--raised);cursor:pointer;transition:transform .15s ease-out,border-color .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);border-color:#3a4556}.tile.sel{box-shadow:0 0 0 2px var(--lamp);border-color:var(--lamp)}
+.tile.good{border-color:var(--live);box-shadow:0 0 0 1px var(--live)}.tile.bad{border-color:var(--catch);box-shadow:0 0 0 1px var(--catch)}
+.tile.wide{padding:8px 16px}
+.numin{background:#10141b;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;font:600 17px var(--mono);color:var(--ink);width:140px}
+select.numin{width:auto}
+textarea{width:100%;background:#10141b;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:16px/1.55 var(--body);resize:vertical}
+textarea:focus{border-color:var(--lamp);outline:none}
+.solvego{font-size:18px;padding:14px 26px;margin-top:6px}
+
+.hero.dec{min-height:0;padding:0;background:radial-gradient(120% 140% at 85% 0%,rgba(242,169,59,.16),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(127,178,255,.12),transparent 60%),#07090e}
+.hero.dec .hcap{max-width:none;margin:0;background:none;border:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:28px 28px 8px}
+.decode{margin:0 28px 26px;background:rgba(14,17,23,.75);border:1px solid var(--line);border-radius:14px;padding:18px 20px 22px;font-size:19px;line-height:2.5;position:relative}
+.decode .dq{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:block;line-height:1.4;margin-bottom:6px}
+.kw{position:relative;border-radius:6px;padding:1px 4px;transition:background .3s,color .3s;white-space:nowrap}
+.kw::after{content:attr(data-tag);position:absolute;left:50%;top:100%;transform:translate(-50%,-4px) scale(.8);opacity:0;font:700 12.5px/1 var(--mono);color:#17120a;background:var(--lamp);padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.on .kw{animation:kwlit .45s var(--ease) forwards;animation-delay:calc(var(--i) * 1100ms + 700ms)}
+.on .kw::after{animation:kwtag .45s var(--ease) forwards;animation-delay:calc(var(--i) * 1100ms + 950ms)}
+@keyframes kwlit{to{background:rgba(242,169,59,.22);color:#fff;box-shadow:inset 0 -2px 0 var(--lamp)}}
+@keyframes kwtag{to{opacity:1;transform:translate(-50%,2px) scale(1)}}
+.decode.replay .kw,.decode.replay .kw::after{animation:none}
+.startgrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:980px){.startgrid{grid-template-columns:1fr}}
+.howto{margin:0;padding-left:20px}.howto li{margin:6px 0}.howto li::marker{color:var(--lamp);font-weight:700}
+.pgrow{margin:10px 0}.pgrow .lbl{display:flex;justify-content:space-between;font:600 13px var(--mono);color:var(--mute);margin-bottom:4px}
+.pgrow .meter{height:14px;border-radius:99px}
+.pgrow .meter i{border-radius:99px}
+.pgrow.c2 .meter i{background:linear-gradient(90deg,#3e6fb8,var(--cloud));box-shadow:0 0 14px rgba(127,178,255,.45)}
+.pgrow.c3 .meter i{background:linear-gradient(90deg,#b77a1f,var(--lamp));box-shadow:0 0 14px rgba(242,169,59,.45)}
+.ktools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.ktools .count2{font:600 13px var(--mono);color:var(--lamp);margin-left:auto}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.kcard{perspective:1000px;border:none;background:none;padding:0;text-align:left;cursor:pointer;width:100%;color:inherit;font:inherit}
+.kcard .in{display:grid;transition:transform .5s var(--ease);transform-style:preserve-3d;min-height:176px}
+.kcard.f .in{transform:rotateY(180deg)}
+.kcard .fa,.kcard .fb{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.kcard .fa{background:linear-gradient(160deg,#1d222c,#151a22);border:1px solid var(--line);justify-content:space-between}
+.kcard:hover .fa{border-color:#3a4556}
+.kcard .fb{background:#141d17;border:1px solid rgba(95,208,138,.45);transform:rotateY(180deg);font-size:15px;line-height:1.45}
+.kcard .ut{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--faint))}
+.kcard .kword{font:600 23px/1.15 var(--display);letter-spacing:-.01em;color:#fff}
+.kcard .tapn{font:500 11.5px var(--mono);color:var(--faint)}
+.kcard .keq{color:var(--lamp);font-size:16px}
+.kcard .kex{color:var(--mute);font-size:14px}
+.kcard .kex b{color:var(--live);font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+.kcard.seen .fa::after{content:"\2713 seen";position:absolute;right:12px;top:12px;font:600 10.5px var(--mono);color:var(--live)}
+.kcard .fa{position:relative}
+.kcard[hidden]{display:none}
+.trap{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.trap li{position:relative;background:rgba(239,91,75,.07);border:1px solid rgba(239,91,75,.32);border-radius:12px;padding:10px 14px 10px 84px;max-width:960px}
+.trap li::before{content:"TRAP " counter(tr);counter-increment:tr;position:absolute;left:12px;top:11px;font:800 11.5px var(--mono);letter-spacing:.06em;color:#fff;background:var(--catch);border-radius:6px;padding:2px 7px;transform:rotate(-5deg)}
+.trap{counter-reset:tr}
+.on .trap li::before{animation:stamp2 .5s var(--ease) both;animation-delay:calc(var(--i,0) * 160ms + 250ms)}
+@keyframes stamp2{0%{transform:scale(2) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-5deg);opacity:1}}
+.chk{background:#121826;border:1px solid rgba(127,178,255,.3);border-radius:14px;padding:14px 18px;margin-top:16px}
+.chk .phead h3{font-size:19px}
+.chk .qn{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cloud);margin-right:8px;vertical-align:2px}
+.chk .q{margin:4px 0 10px;font-size:17px}
+.chk .qfig{max-width:420px;margin:0 0 10px}
+.chk .qfig svg{display:block;width:100%;height:auto}
+.chk .qfig text{font-family:var(--mono)}
+.opts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raised);cursor:pointer;font:500 16px/1.4 var(--body);color:var(--ink);transition:transform .15s ease-out,border-color .15s,background .15s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:#3a4556}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt .L{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 13px var(--mono);background:#0e1117;border:1px solid var(--line);color:var(--mute)}
+.opt:disabled{cursor:default}
+.opt.good{background:rgba(95,208,138,.14);border-color:var(--live)}
+.opt.good .L{background:var(--live);color:#0e1117;border-color:var(--live)}
+.opt.bad{background:rgba(239,91,75,.12);border-color:var(--catch)}
+.opt.bad .L{background:var(--catch);color:#fff;border-color:var(--catch)}
+.opt.right{border:1px dashed var(--live)}
+.opt.right .L{color:var(--live);border-color:var(--live)}
+.opt.sel{border-color:var(--lamp);box-shadow:0 0 0 1px var(--lamp);background:rgba(242,169,59,.1)}
+.opt.sel .L{background:var(--lamp);color:#17120a;border-color:var(--lamp)}
+.lockn{font:600 12px var(--mono);color:var(--faint);margin:8px 0 0}
+.chk .fixslot{margin-top:10px}
+.fix .wm,.wsteps .wm{display:block;margin-top:4px}
+.wq{background:rgba(127,178,255,.08);border:1px dashed rgba(127,178,255,.45);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:16px}
+.wq b{color:var(--cloud)}
+.wsteps .wm{color:var(--lamp)}
+.labnav{display:flex;justify-content:flex-end;margin-top:16px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.presets button{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 13.5px var(--body);background:var(--raised);cursor:pointer;min-height:36px;transition:background .15s,border-color .15s}
+.presets button:hover{border-color:#3a4556}
+.presets button.on{background:var(--lamp);color:#17120a;border-color:var(--lamp)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.readout div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.readout span{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.readout b{font:600 18px var(--mono);color:var(--ink)}
+.readout .hl b{color:var(--lamp)}
+.lab svg{touch-action:none}
+.draghint{font:600 12px var(--mono);color:var(--lamp);letter-spacing:.04em}
+.ctrl label.small{min-width:68px}
+.mockbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 2px 4px rgba(0,0,0,.4),0 40px 90px -30px rgba(0,0,0,.6)}
+.mockbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:-26px;z-index:4;background:rgba(14,17,23,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.timer{font:700 24px var(--mono);color:var(--lamp);min-width:92px}
+.timer.low{color:var(--catch)}
+.mdots{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.mdots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--raised);font:600 12px var(--mono);color:var(--mute);cursor:pointer;padding:0}
+.mdots button.ans{background:rgba(127,178,255,.2);border-color:var(--cloud);color:#fff}
+.mdots button.cur{box-shadow:0 0 0 2px var(--lamp)}
+.mq .q{font-size:18px;margin:4px 0 12px}
+.mq .unitt{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.mnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.bigscore{font:800 clamp(56px,10vw,104px)/1 var(--display);letter-spacing:-.03em;color:var(--lamp)}
+.bigscore small{font-size:.4em;color:var(--mute);font-weight:600}
+.ubrk{display:grid;gap:8px;margin:14px 0}
+.ubrk .ur{display:grid;grid-template-columns:minmax(0,1.3fr) 70px minmax(0,1fr) auto;gap:10px;align-items:center;background:#10141b;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+@media (max-width:640px){.ubrk .ur{grid-template-columns:1fr 60px;}.ubrk .ur .meter{grid-column:1/-1}.ubrk .ur .btn{grid-column:1/-1}}
+.ubrk .meter{height:12px;border-radius:99px}
+.ubrk .ur.weak{border-color:rgba(239,91,75,.5)}
+.rev{display:grid;gap:8px;margin-top:12px}
+.rev .ri{background:#10141b;border:1px solid var(--line);border-left:4px solid var(--live);border-radius:10px;padding:10px 14px;font-size:15.5px}
+.rev .ri.x{border-left-color:var(--catch)}
+.rev .ri .k{font:600 12px var(--mono);color:var(--faint)}
+.night .cl{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.night .cl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.night .cl{grid-template-columns:1fr}}
+.night .cl li{margin:4px 0;font-size:15.5px}
+.ticks li{list-style:none;margin-left:-18px}
+.ticks li::before{content:"\2610";color:var(--lamp);margin-right:8px}
+.soon{border:1px dashed rgba(242,169,59,.5);border-radius:12px;padding:12px 16px;margin-top:14px;color:var(--mute)}
+.gmini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:720px){.gmini{grid-template-columns:1fr}}
+.gbar{height:26px;border-radius:8px;background:var(--raised);border:1px solid var(--line);overflow:hidden;position:relative;margin:6px 0}
+.gbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#3e6fb8,var(--cloud));transition:width .25s var(--ease)}
+.gbar b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px var(--mono);color:#fff;text-shadow:0 1px 2px #000}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+#projSvg,#incSvg{max-height:min(420px,58vh)}
+#enSvg{max-height:min(360px,52vh)}
+#kinX,#kinVt{max-height:300px}
+#kinTrack,#momSvg{max-height:150px}
+#elvSvg,#circSvg{max-height:min(440px,60vh)}
+@media (max-width:520px){
+#projSvg text{font-size:20px}#incSvg text{font-size:19px}#kinTrack text{font-size:18px}#enSvg text{font-size:20px}#momSvg text{font-size:19px}#momBars text{font-size:17px}#circSvg text{font-size:16px}#elvSvg text{font-size:14px}
+}
+.readout span{text-transform:none;letter-spacing:.02em;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">AP Physics 1 · Final Review</div>
+  <div class="stitle" id="stitle"></div>
+  <div class="count" id="count"></div>
+  <button class="btn sm" id="menuBtn" aria-expanded="false" aria-controls="menu">All slides</button>
+  <div class="prog" id="prog"></div>
+  <nav class="menu" id="menu" aria-label="Slide list"></nav>
+</header>
+<main class="stage" id="stage">
+<section class="slide" data-title="Start here: read the words" id="s-start"><div class="wrap">
+  <div class="hero dec">
+    <div class="hcap">
+      <span class="kicker">AP Physics 1 · fall final review · multiple choice</span>
+      <h1>Read the <em>words</em>. They tell you the physics.</h1>
+      <p class="small" style="font-size:17px;color:var(--ink);max-width:62ch">Most multiple choice questions hide the answer plan inside a few trigger words. Spot the words, and you know which equation to grab. Watch this question light up.</p>
+    </div>
+    <div class="decode" id="decode"><span class="dq">a question, decoded</span>A 2.0 kg cart is <span class="kw" style="--i:0" data-tag="v₀ = 0">released from rest</span> at the top of a <span class="kw" style="--i:1" data-tag="energy is conserved">frictionless</span> ramp. At the bottom it hits a cart at rest, and they <span class="kw" style="--i:2" data-tag="p kept, KE lost">stick together</span>. Find their speed. <button class="btn sm" id="decReplay" style="vertical-align:middle;margin-left:6px">Replay</button></div>
+  </div>
+  <div class="startgrid">
+    <div class="card"><span class="kicker">How to use this</span>
+      <ol class="howto">
+        <li><b>Keyword decoder.</b> Flip all the cards. This is the big idea.</li>
+        <li><b>Six units.</b> Each one has a story, a lab you can drag, the top 3 traps, and checks.</li>
+        <li><b>Checks.</b> Your first tap locks your answer. Stuck? Press <b>Watch me</b>: it solves a different problem of the same type, one step per click.</li>
+        <li><b>Timed mock.</b> 20 questions, 30 minutes. The score tells you which slide to go back to.</li>
+        <li><b>Night before.</b> Screenshot the checklist.</li>
+      </ol>
+      <div class="ctrl" style="margin-top:12px"><button class="btn pri" id="goKeys">Start: keyword decoder</button><button class="btn" id="goResume" hidden>Continue where you left off</button></div>
+    </div>
+    <div class="card"><span class="kicker t2">Your progress (saved on this device)</span>
+      <div class="pgrow"><div class="lbl"><span>Checks answered</span><span id="pgChk">0 / 0</span></div><div class="meter"><i id="pgChkI"></i></div></div>
+      <div class="pgrow c2"><div class="lbl"><span>Checks right on the first try</span><span id="pgOk">0</span></div><div class="meter"><i id="pgOkI"></i></div></div>
+      <div class="pgrow c3"><div class="lbl"><span>Keyword cards flipped</span><span id="pgKey">0 / 0</span></div><div class="meter"><i id="pgKeyI"></i></div></div>
+      <p class="small" id="pgMock" style="margin:10px 0 0">Mock: not taken yet.</p>
+      <div class="ctrl"><button class="btn sm" id="pgReset">Reset all progress</button></div>
+    </div>
+    <div class="card"><span class="kicker t1">How the final is scored</span>
+      <p style="margin:0 0 8px">Your practice final is <b>50 multiple choice</b> questions from the whole fall: energy 13, momentum 11, kinematics and projectiles 10, circular motion and gravity 8, forces 6.</p>
+      <p style="margin:0 0 8px">Each question is worth the same. A few say <b>"choose two"</b> or <b>"choose all that apply"</b>: on those, plan on needing every correct box.</p>
+      <p style="margin:0 0 8px">Pace: about <b>1.5 minutes</b> per question. If one takes longer, mark it, move on, come back.</p>
+      <p class="small" style="margin:0">Ask your teacher if a wrong answer costs points. If it does not, never leave a question blank.</p>
+    </div>
+  </div>
+  <div class="soon"><b>Coming later today:</b> Unit 4 circular motion and gravity, Unit 5 energy, Unit 6 momentum, the 20-question timed mock, and the night-before checklist. Start with the decoder and Units 1 to 3 now.</div>
+</div></section>
+<section class="slide" data-title="Keyword decoder: 30 trigger words" id="s-keys"><div class="wrap">
+  <span class="kicker">The big idea · keyword decoder</span>
+  <h2>Trigger words tell you what to do.</h2>
+  <div class="story"><b>Think of it like this</b> A recipe says "whisk" or "simmer", and you know the exact move. Physics questions work the same way. "From rest" means the starting speed is zero. "Sticks together" means use momentum, not energy. Learn the words and half the work is done before you touch the calculator.</div>
+  <div class="ktools"><div class="tabs" id="kTabs" style="margin:0"><button data-u="all" class="on">All</button><button data-u="kin">Kinematics</button><button data-u="proj">Projectiles</button><button data-u="force">Forces</button><button data-u="circ">Circular</button><button data-u="energy">Energy</button><button data-u="mom">Momentum</button></div>
+    <button class="btn sm" id="kUnflip">Flip all back</button><span class="count2" id="kCount">0 / 30 flipped</span></div>
+  <p class="small" style="margin:0 0 10px">Say what the word means out loud first. Then tap the card to check.</p>
+  <div class="kgrid" id="kGrid">
+<button class="kcard" data-k="0" data-u="kin" style="--c:var(--cloud)" aria-label="Keyword: constant velocity. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Kinematics</span><span class="kword">"constant velocity"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Not speeding up, not slowing, not turning. Forces balance.</span><span class="keq">\(a = 0,\ \Sigma F = 0\)</span><span class="kex"><b>e.g.</b>Box pushed at constant speed with 40 N: friction is exactly 40 N.</span></div></div></button>
+<button class="kcard" data-k="1" data-u="kin" style="--c:var(--cloud)" aria-label="Keyword: at rest / released from rest / dropped. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Kinematics</span><span class="kword">"at rest / released from rest / dropped"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The starting speed is zero.</span><span class="keq">\(v_0 = 0\)</span><span class="kex"><b>e.g.</b>Dropped for 2.0 s: falls \(\tfrac12(9.8)(2^2) = 19.6\ \text{m}\).</span></div></div></button>
+<button class="kcard" data-k="2" data-u="kin" style="--c:var(--cloud)" aria-label="Keyword: x-t slope. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Kinematics</span><span class="kword">"x-t slope"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The slope of a position graph is the velocity.</span><span class="keq">\(v = \dfrac{\Delta x}{\Delta t}\)</span><span class="kex"><b>e.g.</b>x goes from 2 m to 14 m in 4 s: v = 3 m/s.</span></div></div></button>
+<button class="kcard" data-k="3" data-u="kin" style="--c:var(--cloud)" aria-label="Keyword: v-t slope. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Kinematics</span><span class="kword">"v-t slope"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The slope of a velocity graph is the acceleration.</span><span class="keq">\(a = \dfrac{\Delta v}{\Delta t}\)</span><span class="kex"><b>e.g.</b>v goes from 2 to 10 m/s in 4 s: a = 2 m/s².</span></div></div></button>
+<button class="kcard" data-k="4" data-u="kin" style="--c:var(--cloud)" aria-label="Keyword: area under v-t. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Kinematics</span><span class="kword">"area under v-t"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The area under a velocity graph is the displacement.</span><span class="keq">\(\Delta x = \text{area}\)</span><span class="kex"><b>e.g.</b>5 m/s for 4 s: rectangle 5 × 4 = 20 m.</span></div></div></button>
+<button class="kcard" data-k="5" data-u="kin" style="--c:var(--cloud)" aria-label="Keyword: twice as long (from rest). Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Kinematics</span><span class="kword">"twice as long (from rest)"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Speed grows with t, distance grows with t².</span><span class="keq">\(v \propto t,\ \Delta x \propto t^2\)</span><span class="kex"><b>e.g.</b>Twice the time: 2 times the speed, 4 times the distance.</span></div></div></button>
+<button class="kcard" data-k="6" data-u="proj" style="--c:var(--violet)" aria-label="Keyword: top of the path. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Projectiles</span><span class="kword">"top of the path"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Vertical speed is zero for an instant. Gravity is still on.</span><span class="keq">\(v_y = 0,\ a = g\ \text{down}\)</span><span class="kex"><b>e.g.</b>Thrown up at 9.8 m/s: reaches the top after 1.0 s.</span></div></div></button>
+<button class="kcard" data-k="7" data-u="proj" style="--c:var(--violet)" aria-label="Keyword: horizontal throw / rolls off a table. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Projectiles</span><span class="kword">"horizontal throw / rolls off a table"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>No vertical speed at the start. Nothing speeds it up sideways.</span><span class="keq">\(v_{y0} = 0,\ a_x = 0\)</span><span class="kex"><b>e.g.</b>Off a 4.9 m table at 3 m/s: falls for 1.0 s, lands 3 m out.</span></div></div></button>
+<button class="kcard" data-k="8" data-u="proj" style="--c:var(--violet)" aria-label="Keyword: launched at an angle. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Projectiles</span><span class="kword">"launched at an angle"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Split the speed into a sideways part and an up part.</span><span class="keq">\(v_x = v\cos\theta,\ v_y = v\sin\theta\)</span><span class="kex"><b>e.g.</b>10 m/s at 30°: v<sub>x</sub> = 8.7 m/s, v<sub>y</sub> = 5.0 m/s.</span></div></div></button>
+<button class="kcard" data-k="9" data-u="force" style="--c:var(--live)" aria-label="Keyword: apparent weight / scale reading. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Forces</span><span class="kword">"apparent weight / scale reading"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The scale reads the normal force, not mg.</span><span class="keq">\(F_N = m(g + a),\ \text{up} = +\)</span><span class="kex"><b>e.g.</b>50 kg, elevator speeding up going up at 2 m/s²: 590 N.</span></div></div></button>
+<button class="kcard" data-k="10" data-u="force" style="--c:var(--live)" aria-label="Keyword: on an incline. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Forces</span><span class="kword">"on an incline"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Gravity splits: one part along the slope, one part into it.</span><span class="keq">\(mg\sin\theta \parallel,\ mg\cos\theta \perp\)</span><span class="kex"><b>e.g.</b>10 kg at 30°: 49 N along, 85 N into, so F<sub>N</sub> = 85 N.</span></div></div></button>
+<button class="kcard" data-k="11" data-u="force" style="--c:var(--live)" aria-label="Keyword: slides vs does not slide. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Forces</span><span class="kword">"slides vs does not slide"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Sliding: kinetic friction. Not sliding: static, only as much as needed.</span><span class="keq">\(f_k = \mu_k F_N,\ f_s \le \mu_s F_N\)</span><span class="kex"><b>e.g.</b>20 N push on a box that does not move: f<sub>s</sub> = 20 N.</span></div></div></button>
+<button class="kcard" data-k="12" data-u="force" style="--c:var(--live)" aria-label="Keyword: force by A on B (third law). Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Forces</span><span class="kword">"force by A on B (third law)"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The pair swaps the names. Same size, opposite way, different objects.</span><span class="keq">\(\vec F_{AB} = -\vec F_{BA}\)</span><span class="kex"><b>e.g.</b>Hammer on nail pairs with nail on hammer.</span></div></div></button>
+<button class="kcard" data-k="13" data-u="circ" style="--c:var(--catch)" aria-label="Keyword: uniform circular motion. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Circular + gravity</span><span class="kword">"uniform circular motion"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Speed is constant, but a points to the center and v points along the circle.</span><span class="keq">\(a = \dfrac{v^2}{r}\ \text{to center}\)</span><span class="kex"><b>e.g.</b>10 m/s on a 20 m radius: a = 5 m/s² to the center.</span></div></div></button>
+<button class="kcard" data-k="14" data-u="circ" style="--c:var(--catch)" aria-label="Keyword: minimum speed at the top of a loop. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Circular + gravity</span><span class="kword">"minimum speed at the top of a loop"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The track stops pushing. Gravity alone bends the path.</span><span class="keq">\(mg = \dfrac{mv^2}{r} \Rightarrow v = \sqrt{gr}\)</span><span class="kex"><b>e.g.</b>r = 2.5 m: v = 4.9 m/s.</span></div></div></button>
+<button class="kcard" data-k="15" data-u="circ" style="--c:var(--catch)" aria-label="Keyword: orbit / planet / 2r. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Circular + gravity</span><span class="kword">"orbit / planet / 2r"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Gravity weakens with the square of the distance.</span><span class="keq">\(F \propto \dfrac{1}{r^2},\ g = \dfrac{GM}{r^2}\)</span><span class="kex"><b>e.g.</b>Twice as far: one fourth the force.</span></div></div></button>
+<button class="kcard" data-k="16" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: frictionless. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"frictionless"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>No energy leaks to heat. Mechanical energy is conserved.</span><span class="keq">\(K_i + U_i = K_f + U_f\)</span><span class="kex"><b>e.g.</b>From rest down a 5.0 m hill: v = √(2 · 9.8 · 5.0) = 9.9 m/s.</span></div></div></button>
+<button class="kcard" data-k="17" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: work done by friction. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"work done by friction"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Friction takes energy out. Its work is negative.</span><span class="keq">\(W_f = -\mu_k F_N d\)</span><span class="kex"><b>e.g.</b>μ = 0.30, 10 kg, 5.0 m: W = −147 J.</span></div></div></button>
+<button class="kcard" data-k="18" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: power. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"power"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>How fast work is done.</span><span class="keq">\(P = \dfrac{W}{t} = Fv\)</span><span class="kex"><b>e.g.</b>600 J in 3.0 s: 200 W.</span></div></div></button>
+<button class="kcard" data-k="19" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: spring / Hooke. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"spring / Hooke"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>x is the stretch from the natural length.</span><span class="keq">\(F = kx,\ U_s = \tfrac12 kx^2\)</span><span class="kex"><b>e.g.</b>k = 200 N/m, x = 0.10 m: 20 N and 1.0 J.</span></div></div></button>
+<button class="kcard" data-k="20" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: maximum compression. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"maximum compression"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>For an instant the block stops: all K is in the spring. Two carts: equal speeds.</span><span class="keq">\(\tfrac12 mv^2 = \tfrac12 kx^2\)</span><span class="kex"><b>e.g.</b>2 kg at 3 m/s, k = 200 N/m: x = 0.30 m.</span></div></div></button>
+<button class="kcard" data-k="21" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: doubles the speed. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"doubles the speed"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>K goes with v².</span><span class="keq">\(K = \tfrac12 mv^2 \Rightarrow \times 4\)</span><span class="kex"><b>e.g.</b>10 J at 2 m/s becomes 40 J at 4 m/s.</span></div></div></button>
+<button class="kcard" data-k="22" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: twice the height (dropped). Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"twice the height (dropped)"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Speed goes with the square root of height.</span><span class="keq">\(v = \sqrt{2gh} \Rightarrow \times\sqrt2\)</span><span class="kex"><b>e.g.</b>5 m: 9.9 m/s. 10 m: 14 m/s.</span></div></div></button>
+<button class="kcard" data-k="23" data-u="energy" style="--c:var(--lamp)" aria-label="Keyword: angled pull does work. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Energy</span><span class="kword">"angled pull does work"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Only the part of the force along the motion counts.</span><span class="keq">\(W = Fd\cos\theta\)</span><span class="kex"><b>e.g.</b>50 N at 60° for 4 m: W = 100 J.</span></div></div></button>
+<button class="kcard" data-k="24" data-u="mom" style="--c:#6fd3d3" aria-label="Keyword: sticks together / combined / couple. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Momentum</span><span class="kword">"sticks together / combined / couple"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Momentum is conserved. Kinetic energy is lost.</span><span class="keq">\(m_1v_1 + m_2v_2 = (m_1 + m_2)v\)</span><span class="kex"><b>e.g.</b>2 kg at 3 m/s hits 1 kg at rest: 2 m/s together.</span></div></div></button>
+<button class="kcard" data-k="25" data-u="mom" style="--c:#6fd3d3" aria-label="Keyword: elastic. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Momentum</span><span class="kword">"elastic"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Momentum AND kinetic energy are conserved.</span><span class="keq">\(p\ \text{and}\ K\ \text{kept}\)</span><span class="kex"><b>e.g.</b>Equal masses, one at rest: they swap velocities.</span></div></div></button>
+<button class="kcard" data-k="26" data-u="mom" style="--c:#6fd3d3" aria-label="Keyword: explodes / recoil / push apart. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Momentum</span><span class="kword">"explodes / recoil / push apart"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Starts at rest, so total momentum stays zero.</span><span class="keq">\(m_1v_1 = -m_2v_2\)</span><span class="kex"><b>e.g.</b>40 kg skater at 3 m/s: the 60 kg one goes 2 m/s the other way.</span></div></div></button>
+<button class="kcard" data-k="27" data-u="mom" style="--c:#6fd3d3" aria-label="Keyword: impulse / force over time / area under F-t. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Momentum</span><span class="kword">"impulse / force over time / area under F-t"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Impulse changes momentum.</span><span class="keq">\(J = F\Delta t = \Delta p\)</span><span class="kex"><b>e.g.</b>50 N for 0.20 s: Δp = 10 kg·m/s.</span></div></div></button>
+<button class="kcard" data-k="28" data-u="mom" style="--c:#6fd3d3" aria-label="Keyword: bounces back / rebounds. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Momentum</span><span class="kword">"bounces back / rebounds"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>The velocity flips sign, so Δp is bigger than when it just stops.</span><span class="keq">\(\Delta p = m(v_f - v_i),\ v_f < 0\)</span><span class="kex"><b>e.g.</b>0.5 kg, 4 m/s in, 4 m/s out: |Δp| = 4 kg·m/s.</span></div></div></button>
+<button class="kcard" data-k="29" data-u="mom" style="--c:#6fd3d3" aria-label="Keyword: same KE vs same momentum. Tap to flip.">
+ <div class="in"><div class="fa"><span class="ut">Momentum</span><span class="kword">"same KE vs same momentum"</span><span class="tapn">tap to flip</span></div>
+ <div class="fb"><span class="ut">means</span><span>Same K: the lighter one is faster. Same p: the lighter one has more K.</span><span class="keq">\(K = \dfrac{p^2}{2m}\)</span><span class="kex"><b>e.g.</b>p = 20: 2 kg has 100 J, 10 kg has 20 J.</span></div></div></button>
+  </div>
+  <div class="labnav"><button class="btn pri gonext">Next: Unit 1, kinematics</button></div>
+</div></section>
+<section class="slide" data-title="Unit 1 · Kinematics: graphs lab" id="kin-lab"><div class="wrap">
+  <span class="kicker t2">Unit 1 of 6 · Kinematics and graphs · lab</span>
+  <h2>Three graphs, one walk.</h2>
+  <div class="story"><b>Think of it like this</b> You walk your dog down the street. <b>Position</b> is which house you are in front of. <b>Velocity</b> is how many houses per second, and which way. <b>Acceleration</b> is whether you are speeding up or slowing down. The graphs are just a diary of the walk. The <b>slope</b> of one graph is the <b>height</b> of the next one.</div>
+  <div class="presets" id="kinPre"><button data-v="2" data-a="0">Constant velocity</button><button data-v="0" data-a="1">From rest, speeding up</button><button data-v="5" data-a="-1">Slowing down</button><button data-v="4" data-a="-2" class="on">Turns around</button></div>
+  <div class="lab">
+  <div class="ctrl"><label class="small" for="kinV0">v₀</label><input type="range" id="kinV0" min="-4" max="6" step="0.5" value="4"><output id="kinV0o"></output></div>
+  <div class="ctrl"><label class="small" for="kinA">a</label><input type="range" id="kinA" min="-2" max="2" step="0.5" value="-2"><output id="kinAo"></output></div>
+  <div class="ctrl"><button class="btn pri sm" id="kinPlay">Play</button><label class="small" for="kinT">time</label><input type="range" id="kinT" min="0" max="6" step="0.01" value="0"><output id="kinTo"></output></div>
+  <div class="svgbox"><div class="cap">the walk (meters)</div><svg id="kinTrack" viewBox="0 0 600 90"></svg></div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="svgbox"><div class="cap">x vs t · dashed line = slope = velocity</div><svg id="kinX" viewBox="0 0 320 200"></svg></div>
+    <div class="svgbox"><div class="cap">v vs t · slope = a · shaded area = Δx</div><svg id="kinVt" viewBox="0 0 320 200"></svg></div>
+  </div>
+  <div class="readout" id="kinRead"></div>
+  <div class="msg" id="kinMsg"></div>
+  </div>
+  <div class="labnav"><button class="btn pri gonext">Next: traps and checks</button></div>
+</div></section>
+<section class="slide" data-title="Unit 1 · Kinematics: traps + checks" id="kin-check"><div class="wrap">
+  <span class="kicker">Unit 1 of 6 · Kinematics and graphs · traps + checks</span>
+  <h2>Slope, area, and the sign of a.</h2>
+  <div class="gnote"><b>g = 9.8 m/s²</b> Your teacher's multiple choice uses g = 9.8 m/s². So does every check here.</div>
+  <h3 style="margin:6px 0 8px">The top 3 traps</h3>
+  <ul class="trap"><li style="--i:0"><b>Height vs slope.</b> On an x-t graph, a high point means "far away", not "fast". Fast means <b>steep</b>.</li><li style="--i:1"><b>v = 0 does not mean a = 0.</b> At a turnaround the velocity is zero for an instant, but it is still changing, so a is not zero.</li><li style="--i:2"><b>Negative a is not always slowing down.</b> Slowing down means v and a point <b>opposite</b> ways. Negative v with negative a is speeding up.</li></ul>
+  
+  <div class="chk" id="q-k1" data-q="k1">
+  <div class="phead"><h3><span class="qn">Check 1</span>From rest: how far?</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A cart starts <b>from rest</b> and speeds up at 2.5 m/s² for 4.0 s. How far does it go?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">10 m</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">40 m</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">20 m</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">5 m</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>"From rest" means \(v_0 = 0\), so the first term of \(\Delta x = v_0 t + \tfrac12 a t^2\) is gone.<br>\(\Delta x = \tfrac12 (2.5)(4.0)^2 = \tfrac12(2.5)(16) = 20\ \text{m}\).</div></div>
+</div>
+<div class="chk" id="q-k2" data-q="k2">
+  <div class="phead"><h3><span class="qn">Check 2</span>When does it turn around?</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">The v-t graph shows an object moving along a line. At what time does it <b>change direction</b>?</p><div class="qfig svgbox"><svg viewBox="0 0 360 200" role="img"><line x1="46.0" y1="14" x2="46.0" y2="170" stroke="#1c232e"/><text x="46.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">0</text><line x1="121.0" y1="14" x2="121.0" y2="170" stroke="#1c232e"/><text x="121.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">1</text><line x1="196.0" y1="14" x2="196.0" y2="170" stroke="#1c232e"/><text x="196.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">2</text><line x1="271.0" y1="14" x2="271.0" y2="170" stroke="#1c232e"/><text x="271.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">3</text><line x1="346.0" y1="14" x2="346.0" y2="170" stroke="#1c232e"/><text x="346.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">4</text><line x1="46" y1="154.4" x2="346" y2="154.4" stroke="#1c232e"/><text x="40" y="158.4" fill="#7a8391" font-size="11" text-anchor="end">-2</text><line x1="46" y1="123.2" x2="346" y2="123.2" stroke="#1c232e"/><text x="40" y="127.2" fill="#7a8391" font-size="11" text-anchor="end">0</text><line x1="46" y1="92.0" x2="346" y2="92.0" stroke="#1c232e"/><text x="40" y="96.0" fill="#7a8391" font-size="11" text-anchor="end">2</text><line x1="46" y1="60.8" x2="346" y2="60.8" stroke="#1c232e"/><text x="40" y="64.8" fill="#7a8391" font-size="11" text-anchor="end">4</text><line x1="46" y1="29.6" x2="346" y2="29.6" stroke="#1c232e"/><text x="40" y="33.6" fill="#7a8391" font-size="11" text-anchor="end">6</text><line x1="46" y1="123.2" x2="346" y2="123.2" stroke="#a9b1bd" stroke-width="1.5"/><line x1="46" y1="14" x2="46" y2="170" stroke="#a9b1bd" stroke-width="1.5"/><text x="52" y="24" fill="#ece7dc" font-size="12">v (m/s)</text><text x="342" y="117.2" fill="#ece7dc" font-size="12" text-anchor="end">t (s)</text><polyline points="46.0,29.6 346.0,154.4" fill="none" stroke="#f2a93b" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">t = 0 s</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">t = 3 s</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">t = 4 s</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">t = 2 s</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>Direction changes when the velocity changes sign, so find where the line crosses \(v = 0\).<br>Slope \(= \dfrac{-2 - 6}{4} = -2\ \text{m/s}^2\). From \(v = 6 - 2t = 0\): \(t = 3\ \text{s}\).</div></div>
+</div>
+<div class="chk" id="q-k3" data-q="k3">
+  <div class="phead"><h3><span class="qn">Check 3</span>Area under v-t</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">Use the v-t graph. How far does the object travel from t = 0 to t = 5 s?</p><div class="qfig svgbox"><svg viewBox="0 0 360 200" role="img"><line x1="46.0" y1="14" x2="46.0" y2="170" stroke="#1c232e"/><text x="46.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">0</text><line x1="106.0" y1="14" x2="106.0" y2="170" stroke="#1c232e"/><text x="106.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">1</text><line x1="166.0" y1="14" x2="166.0" y2="170" stroke="#1c232e"/><text x="166.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">2</text><line x1="226.0" y1="14" x2="226.0" y2="170" stroke="#1c232e"/><text x="226.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">3</text><line x1="286.0" y1="14" x2="286.0" y2="170" stroke="#1c232e"/><text x="286.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">4</text><line x1="346.0" y1="14" x2="346.0" y2="170" stroke="#1c232e"/><text x="346.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">5</text><line x1="46" y1="170.0" x2="346" y2="170.0" stroke="#1c232e"/><text x="40" y="174.0" fill="#7a8391" font-size="11" text-anchor="end">0</text><line x1="46" y1="138.8" x2="346" y2="138.8" stroke="#1c232e"/><text x="40" y="142.8" fill="#7a8391" font-size="11" text-anchor="end">1</text><line x1="46" y1="107.6" x2="346" y2="107.6" stroke="#1c232e"/><text x="40" y="111.6" fill="#7a8391" font-size="11" text-anchor="end">2</text><line x1="46" y1="76.4" x2="346" y2="76.4" stroke="#1c232e"/><text x="40" y="80.4" fill="#7a8391" font-size="11" text-anchor="end">3</text><line x1="46" y1="45.2" x2="346" y2="45.2" stroke="#1c232e"/><text x="40" y="49.2" fill="#7a8391" font-size="11" text-anchor="end">4</text><line x1="46" y1="170.0" x2="346" y2="170.0" stroke="#a9b1bd" stroke-width="1.5"/><line x1="46" y1="14" x2="46" y2="170" stroke="#a9b1bd" stroke-width="1.5"/><text x="52" y="24" fill="#ece7dc" font-size="12">v (m/s)</text><text x="342" y="164.0" fill="#ece7dc" font-size="12" text-anchor="end">t (s)</text><polyline points="46.0,45.2 226.0,45.2 346.0,170.0" fill="none" stroke="#f2a93b" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">20 m</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">12 m</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">10 m</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">16 m</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>Distance = area under the v-t graph. Cut it into shapes.<br>Rectangle (0 to 3 s): \(4 \times 3 = 12\ \text{m}\). Triangle (3 to 5 s): \(\tfrac12 \times 2 \times 4 = 4\ \text{m}\). Total \(16\ \text{m}\).</div></div>
+</div>
+<div class="chk" id="q-k4" data-q="k4">
+  <div class="phead"><h3><span class="qn">Check 4</span>Reading an x-t line</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">The x-t graph is a <b>straight line sloping down</b>. What is the object doing?</p><div class="qfig svgbox"><svg viewBox="0 0 360 200" role="img"><line x1="46.0" y1="14" x2="46.0" y2="170" stroke="#1c232e"/><text x="46.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">0</text><line x1="106.0" y1="14" x2="106.0" y2="170" stroke="#1c232e"/><text x="106.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">1</text><line x1="166.0" y1="14" x2="166.0" y2="170" stroke="#1c232e"/><text x="166.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">2</text><line x1="226.0" y1="14" x2="226.0" y2="170" stroke="#1c232e"/><text x="226.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">3</text><line x1="286.0" y1="14" x2="286.0" y2="170" stroke="#1c232e"/><text x="286.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">4</text><line x1="346.0" y1="14" x2="346.0" y2="170" stroke="#1c232e"/><text x="346.0" y="186" fill="#7a8391" font-size="11" text-anchor="middle">5</text><line x1="46" y1="170.0" x2="346" y2="170.0" stroke="#1c232e"/><text x="40" y="174.0" fill="#7a8391" font-size="11" text-anchor="end">0</text><line x1="46" y1="118.0" x2="346" y2="118.0" stroke="#1c232e"/><text x="40" y="122.0" fill="#7a8391" font-size="11" text-anchor="end">4</text><line x1="46" y1="66.0" x2="346" y2="66.0" stroke="#1c232e"/><text x="40" y="70.0" fill="#7a8391" font-size="11" text-anchor="end">8</text><line x1="46" y1="14.0" x2="346" y2="14.0" stroke="#1c232e"/><text x="40" y="18.0" fill="#7a8391" font-size="11" text-anchor="end">12</text><line x1="46" y1="170.0" x2="346" y2="170.0" stroke="#a9b1bd" stroke-width="1.5"/><line x1="46" y1="14" x2="46" y2="170" stroke="#a9b1bd" stroke-width="1.5"/><text x="52" y="24" fill="#ece7dc" font-size="12">x (m)</text><text x="342" y="164.0" fill="#ece7dc" font-size="12" text-anchor="end">t (s)</text><polyline points="46.0,27.0 346.0,157.0" fill="none" stroke="#f2a93b" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">Moving in the −x direction at a constant speed</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">Slowing down</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">Speeding up in the −x direction</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">At rest, because x is getting smaller</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>On an x-t graph the <b>slope</b> is the velocity. A straight line has one slope, so the velocity never changes: \(a = 0\).<br>\(v = \dfrac{1 - 11}{5} = -2\ \text{m/s}\): constant speed 2 m/s in the −x direction.</div></div>
+</div>
+  <div class="ctrl" style="margin-top:14px"><button class="btn sm clearchk">Clear my answers on this slide</button></div>
+</div></section>
+<section class="slide" data-title="Unit 2 · Projectiles: launcher lab" id="proj-lab"><div class="wrap">
+  <span class="kicker t4">Unit 2 of 6 · Projectiles · lab</span>
+  <h2>Two stories, one clock.</h2>
+  <div class="story"><b>Think of it like this</b> Roll a ball off a table and drop another one at the same moment. They hit the floor together. Gravity only works on the <b>up-down</b> story. The <b>sideways</b> story is a car on cruise control: same speed the whole trip. The only thing the two stories share is the <b>time</b>.</div>
+  <div class="lab">
+  <p class="draghint">Drag the orange dot to aim, or use the sliders. Then press Launch.</p>
+  <div class="svgbox"><svg id="projSvg" viewBox="0 0 640 340"></svg></div>
+  <div class="ctrl"><button class="btn pri sm" id="projGo">Launch</button><label class="small" for="projAng">angle</label><input type="range" id="projAng" min="-30" max="80" step="1" value="40"><output id="projAngO"></output></div>
+  <div class="ctrl"><label class="small" for="projSpd">speed</label><input type="range" id="projSpd" min="5" max="25" step="0.5" value="15"><output id="projSpdO"></output></div>
+  <div class="ctrl"><label class="small" for="projH">cliff</label><input type="range" id="projH" min="0" max="30" step="1" value="0"><output id="projHO"></output></div>
+  <div class="readout" id="projRead"></div>
+  <div class="msg" id="projMsg"></div>
+  </div>
+  <div class="labnav"><button class="btn pri gonext">Next: traps and checks</button></div>
+</div></section>
+<section class="slide" data-title="Unit 2 · Projectiles: traps + checks" id="proj-check"><div class="wrap">
+  <span class="kicker">Unit 2 of 6 · Projectiles · traps + checks</span>
+  <h2>Split it, then solve two easy problems.</h2>
+  <div class="gnote"><b>g = 9.8 m/s²</b> Your teacher's multiple choice uses g = 9.8 m/s². So does every check here.</div>
+  <h3 style="margin:6px 0 8px">The top 3 traps</h3>
+  <ul class="trap"><li style="--i:0"><b>At the top, v is not zero.</b> Only v<sub>y</sub> is zero. v<sub>x</sub> keeps going, and a = g down the whole time.</li><li style="--i:1"><b>No g sideways.</b> a<sub>x</sub> = 0, so x = v<sub>x</sub>t. Never put 9.8 in the sideways equation.</li><li style="--i:2"><b>sin for up, cos for sideways</b> (angle measured from the ground). And for a horizontal throw, the fall time comes from the height only.</li></ul>
+  
+  <div class="chk" id="q-p1" data-q="p1">
+  <div class="phead"><h3><span class="qn">Check 1</span>Horizontal throw</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A ball rolls off a 1.225 m high table <b>horizontally</b> at 8.0 m/s. How far from the table does it land?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">2.0 m</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">2.8 m</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">9.8 m</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">4.0 m</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>"Horizontally" means \(v_{y0} = 0\). The fall time comes from the height only: \(h = \tfrac12 g t^2\).<br>\(t = \sqrt{\dfrac{2(1.225)}{9.8}} = 0.50\ \text{s}\). Sideways there is no acceleration: \(x = v_x t = 8.0 \times 0.50 = 4.0\ \text{m}\).</div></div>
+</div>
+<div class="chk" id="q-p2" data-q="p2">
+  <div class="phead"><h3><span class="qn">Check 2</span>Maximum height</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A ball is kicked at 14 m/s at 30° above the horizontal. What is its maximum height?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">2.5 m</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">10 m</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">7.5 m</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">5.0 m</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>At the top \(v_y = 0\). Use the vertical part only: \(v_{y0} = 14\sin 30^\circ = 7.0\ \text{m/s}\).<br>\(0 = v_{y0}^2 - 2gH \Rightarrow H = \dfrac{7.0^2}{2(9.8)} = 2.5\ \text{m}\).</div></div>
+</div>
+<div class="chk" id="q-p3" data-q="p3">
+  <div class="phead"><h3><span class="qn">Check 3</span>At the top of the path</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A ball is thrown at 40° above the horizontal. No air resistance. At the <b>very top</b> of its path:</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">v = 0 and a = 0</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">v = 0 and a = 9.8 m/s² down</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">v is horizontal (not zero) and a = 9.8 m/s² down</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">v is horizontal and a = 0</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>Top of the path means \(v_y = 0\) only. The sideways part never changes: \(v = v_x = v_0\cos 40^\circ\), pointing horizontally.<br>Gravity acts the whole flight: \(a = 9.8\ \text{m/s}^2\) down, even at the top.</div></div>
+</div>
+<div class="chk" id="q-p4" data-q="p4">
+  <div class="phead"><h3><span class="qn">Check 4</span>Range from ground level</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A ball is launched from level ground with v<sub>x</sub> = 6.0 m/s and v<sub>y</sub> = 9.8 m/s. How far away does it land?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">6.0 m</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">12 m</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">19.6 m</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">23 m</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>Time in the air comes from the vertical motion: up \(t = \dfrac{v_{y0}}{g} = 1.0\ \text{s}\), down the same, total \(2.0\ \text{s}\).<br>Sideways \(a_x = 0\): \(x = v_x t = 6.0 \times 2.0 = 12\ \text{m}\).</div></div>
+</div>
+  <div class="ctrl" style="margin-top:14px"><button class="btn sm clearchk">Clear my answers on this slide</button></div>
+</div></section>
+<section class="slide" data-title="Unit 3 · Forces: incline lab" id="force-incline"><div class="wrap">
+  <span class="kicker t1">Unit 3 of 6 · Forces · lab 1 of 2</span>
+  <h2>Tilt the ramp. Watch gravity split.</h2>
+  <div class="story"><b>Think of it like this</b> A tug-of-war. If both teams pull the same, the rope does not speed up, even if it is already sliding along slowly. Only an <b>unbalanced</b> pull changes the motion. On a ramp, gravity is split in two: one part pulls the box <b>down the ramp</b>, the other part pushes it <b>into the ramp</b>. Friction plays on the "down the ramp" team's opponents.</div>
+  <div class="lab">
+  <div class="ctrl"><label class="small" for="incTh">angle θ</label><input type="range" id="incTh" min="0" max="60" step="1" value="30"><output id="incThO"></output></div>
+  <div class="ctrl"><label class="small" for="incMu">μ</label><input type="range" id="incMu" min="0" max="1" step="0.05" value="0.3"><output id="incMuO"></output></div>
+  <div class="svgbox"><div class="cap" style="text-transform:none">5.0 kg box · in this lab μ<sub>s</sub> = μ<sub>k</sub> = μ</div><svg id="incSvg" viewBox="0 0 600 330"></svg></div>
+  <div class="ctrl"><button class="btn pri sm" id="incGo">Let go</button><button class="btn sm" id="incReset">Put it back</button></div>
+  <div class="readout" id="incRead"></div>
+  <div class="msg" id="incMsg"></div>
+  </div>
+  <div class="labnav"><button class="btn pri gonext">Next: the elevator lab</button></div>
+</div></section>
+<section class="slide" data-title="Unit 3 · Forces: elevator lab" id="force-elevator"><div class="wrap">
+  <span class="kicker t1">Unit 3 of 6 · Forces · lab 2 of 2</span>
+  <h2>The scale reads F<sub>N</sub>, not mg.</h2>
+  <div class="story"><b>Think of it like this</b> When an elevator starts going up, your knees bend a little: you feel heavier. The floor has to hold you up <b>and</b> speed you up, so it pushes harder. The scale only knows how hard the floor pushes. Only the <b>acceleration</b> matters, not which way you are moving.</div>
+  <div class="lab">
+  <div class="split">
+    <div class="svgbox"><svg id="elvSvg" viewBox="0 0 420 340"></svg></div>
+    <div>
+      <div class="tabs" id="elvDir"><button data-d="1" class="on">Moving up</button><button data-d="-1">Moving down</button></div>
+      <div class="ctrl"><label class="small" for="elvA">a (up +)</label><input type="range" id="elvA" min="-9.8" max="4" step="0.2" value="2"><output id="elvAo"></output></div>
+      <div class="readout" id="elvRead"></div>
+      <div class="msg" id="elvMsg"></div>
+    </div>
+  </div>
+  </div>
+  <div class="labnav"><button class="btn pri gonext">Next: traps and checks</button></div>
+</div></section>
+<section class="slide" data-title="Unit 3 · Forces: traps + checks" id="force-check"><div class="wrap">
+  <span class="kicker">Unit 3 of 6 · Forces · traps + checks</span>
+  <h2>Draw the forces, then ΣF = ma.</h2>
+  <div class="gnote"><b>g = 9.8 m/s²</b> Your teacher's multiple choice uses g = 9.8 m/s². So does every check here.</div>
+  <h3 style="margin:6px 0 8px">The top 3 traps</h3>
+  <ul class="trap"><li style="--i:0"><b>F<sub>N</sub> is not always mg.</b> On an incline F<sub>N</sub> = mg cos θ. In an elevator F<sub>N</sub> = m(g + a).</li><li style="--i:1"><b>Moving does not need a net force.</b> Constant velocity means ΣF = 0. A force is needed to <b>change</b> the motion.</li><li style="--i:2"><b>Static friction is only as big as it needs to be.</b> μ<sub>s</sub>F<sub>N</sub> is the maximum. Once it slides, use μ<sub>k</sub>. And third-law pairs act on <b>different</b> objects.</li></ul>
+  
+  <div class="chk" id="q-f1" data-q="f1">
+  <div class="phead"><h3><span class="qn">Check 1</span>Normal force on an incline</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">Earth pulls on a box with 150 N. The box sits on a frictionless incline tilted 30°. What is the normal force on the box?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">75 N</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">150 N</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">173 N</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">130 N</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>"On an incline": \(mg\sin\theta\) along the slope, \(mg\cos\theta\) into the slope. Nothing moves into the slope, so \(F_N = mg\cos\theta\).<br>\(F_N = 150\cos 30^\circ = 150(0.866) = 130\ \text{N}\).</div></div>
+</div>
+<div class="chk" id="q-f2" data-q="f2">
+  <div class="phead"><h3><span class="qn">Check 2</span>Scale in an elevator</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A 50 kg student stands on a scale in an elevator that <b>speeds up going up</b> at 1.2 m/s². What does the scale read?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">490 N</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">550 N</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">430 N</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">60 N</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>"Scale reading" means the normal force \(F_N\), not \(mg\). Take up as positive: \(F_N - mg = ma\).<br>\(F_N = m(g + a) = 50(9.8 + 1.2) = 550\ \text{N}\).</div></div>
+</div>
+<div class="chk" id="q-f3" data-q="f3">
+  <div class="phead"><h3><span class="qn">Check 3</span>Push with friction</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">You push a 40 kg box across a floor with a 250 N horizontal force. μ<sub>s</sub> = 0.55 and μ<sub>k</sub> = 0.40. What is the box's acceleration?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">0.86 m/s²</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">6.3 m/s²</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">2.3 m/s²</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">10 m/s²</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>First ask: does it slide? \(f_{s,max} = \mu_s mg = 0.55(40)(9.8) = 216\ \text{N} < 250\ \text{N}\), so yes. Now use kinetic friction.<br>\(f_k = \mu_k mg = 0.40(392) = 157\ \text{N}\). \(a = \dfrac{250 - 157}{40} = 2.3\ \text{m/s}^2\).</div></div>
+</div>
+<div class="chk" id="q-f4" data-q="f4">
+  <div class="phead"><h3><span class="qn">Check 4</span>Third-law pair</h3><button class="btn sm watchb">Watch me</button></div>
+  <p class="q">A bat hits a baseball. What is the Newton's third law pair of "the bat pushes on the ball"?</p>
+  <div class="opts2"><button class="opt" data-i="0"><span class="L">A</span><span class="ot">Earth pulls down on the ball</span></button><button class="opt" data-i="1"><span class="L">B</span><span class="ot">The ball pushes on the bat</span></button><button class="opt" data-i="2"><span class="L">C</span><span class="ot">The batter's hands push on the bat</span></button><button class="opt" data-i="3"><span class="L">D</span><span class="ot">Air pushes back on the ball</span></button></div>
+  <p class="lockn">Tap one choice. Your first tap locks it.</p>
+  <div class="cfb" aria-live="polite"></div>
+  <div class="fixslot"><button class="btn sm showfix">I tried it. Show the fix</button><div class="fix" hidden><span class="tag">The fix</span>Third-law pairs follow one rule: "A on B" pairs with "B on A". The bat pushes on the ball, so the ball pushes on the bat.<br>\(\vec F_{\text{bat on ball}} = -\vec F_{\text{ball on bat}}\). They act on different objects, so they never cancel.</div></div>
+</div>
+  <div class="ctrl" style="margin-top:14px"><button class="btn sm clearchk">Clear my answers on this slide</button></div>
+</div></section>
+</main>
+<footer class="bottom">
+  <button class="btn" id="prevBtn">Back</button>
+  <span class="hint-keys">arrow keys work too</span>
+  <button class="btn pri" id="nextBtn">Next</button>
+</footer>
+</div>
+<script>window.FMC={"checks": {"k1": {"unit": "kin", "ans": 2, "fb": ["That is a·t = 10, which is the final <b>speed<\/b> in m/s, not a distance.", "You forgot the ½. Δx = ½at², so half of 2.5 × 16.", "Yes. From rest means v₀ = 0, so Δx = ½at² = ½(2.5)(4.0²) = 20 m.", "You did ½ a t without squaring the time. The time is squared: t² = 16."], "wtitle": "A cart starts from rest and speeds up at 3.0 m/s² for 5.0 s. How far does it go?", "steps": [["Find the trigger words. \"Starts from rest\" tells you the starting speed.", "\\(v_0 = 0\\)"], ["Pick the equation that has distance, a and t, and no final speed.", "\\(\\Delta x = v_0 t + \\tfrac12 a t^2\\)"], ["The first term is zero because it started at rest.", "\\(\\Delta x = \\tfrac12 a t^2\\)"], ["Square the time first, then multiply.", "\\(\\Delta x = \\tfrac12 (3.0)(5.0^2) = \\tfrac12(3.0)(25)\\)"], ["Finish the math.", "\\(\\Delta x = 37.5\\ \\text{m}\\)"]]}, "k2": {"unit": "kin", "ans": 1, "fb": ["At t = 0 the velocity is +6 m/s, its biggest. That is its fastest moment, not a turnaround.", "Yes. It turns around when v crosses zero. The line drops 2 m/s each second from 6 m/s, so it hits 0 at 3 s.", "At 4 s the velocity is −2 m/s. It is already going backward by then. It turned when v was exactly 0.", "Half the time is not the rule. Read where the line crosses v = 0."], "wtitle": "A v-t line starts at +9 m/s and falls in a straight line to −3 m/s at t = 6 s. When does the object turn around?", "steps": [["Turning around means the velocity changes sign. So we look for v = 0, not for the lowest point.", "\\(v = 0\\)"], ["Find how fast the velocity drops. That is the slope of the v-t line.", "\\(a = \\dfrac{-3 - 9}{6} = -2\\ \\text{m/s}^2\\)"], ["Write the velocity at any time.", "\\(v = 9 - 2t\\)"], ["Set it to zero and solve.", "\\(9 - 2t = 0 \\Rightarrow t = 4.5\\ \\text{s}\\)"]]}, "k3": {"unit": "kin", "ans": 3, "fb": ["That is 4 m/s × 5 s, as if it never slowed down. The last 2 s is a triangle, not a rectangle.", "You only counted the rectangle. It still moves while it slows down from 3 s to 5 s.", "That treats the whole thing as one triangle. Split it: rectangle first, then triangle.", "Yes. Rectangle 4 × 3 = 12 m, plus triangle ½ × 2 × 4 = 4 m."], "wtitle": "A runner goes 6 m/s for 2 s, then slows evenly to a stop over the next 3 s. How far does she go?", "steps": [["Distance on a v-t graph is the area under the line. Draw it: flat, then a ramp down to zero.", "\\(\\Delta x = \\text{area}\\)"], ["The flat part is a rectangle: height 6, width 2.", "\\(6 \\times 2 = 12\\ \\text{m}\\)"], ["The slowing part is a triangle: base 3, height 6.", "\\(\\tfrac12 \\times 3 \\times 6 = 9\\ \\text{m}\\)"], ["Add the pieces.", "\\(12 + 9 = 21\\ \\text{m}\\)"]]}, "k4": {"unit": "kin", "ans": 0, "fb": ["Yes. Straight line means constant slope, so constant velocity. The slope is negative: (1 − 11)/5 = −2 m/s.", "Slowing down would make the x-t line curve and get flatter. A straight line never changes its slope.", "Speeding up would make the x-t line curve and get steeper. This line has one slope the whole time.", "At rest means x does not change at all: a flat line. Here x changes 2 m every second."], "wtitle": "An x-t graph is a straight line from x = 2 m at t = 0 to x = 14 m at t = 4 s. Describe the motion.", "steps": [["On an x-t graph, the slope tells you the velocity. The height only tells you where it is.", "\\(v = \\text{slope} = \\dfrac{\\Delta x}{\\Delta t}\\)"], ["The line is straight, so the slope is the same everywhere. Same velocity the whole time means no acceleration.", "\\(a = 0\\)"], ["Find the slope.", "\\(v = \\dfrac{14 - 2}{4} = 3\\ \\text{m/s}\\)"], ["Positive slope means it moves in +x. Answer: constant speed 3 m/s in the +x direction.", "\\(v = +3\\ \\text{m/s},\\ a = 0\\)"]]}, "p1": {"unit": "proj", "ans": 3, "fb": ["You used t = 2h/g = 0.25 s. You forgot the square root.", "You used t = √(h/g). The fall equation is h = ½gt², so t = √(2h/g). Keep the 2.", "That is speed × height (8.0 × 1.225). Height is not a time. Find the fall time first.", "Yes. Fall time t = √(2h/g) = √(2·1.225/9.8) = 0.50 s. Sideways: 8.0 × 0.50 = 4.0 m."], "wtitle": "A ball is thrown horizontally at 5.0 m/s off a 19.6 m cliff. How far out does it land?", "steps": [["\"Horizontally\" means it starts with no up-down speed. Gravity only works on the up-down part.", "\\(v_{y0} = 0,\\ a_x = 0\\)"], ["Get the fall time from the height. The sideways speed does not matter for this.", "\\(19.6 = \\tfrac12 (9.8) t^2\\)"], ["Solve for t.", "\\(t^2 = 4 \\Rightarrow t = 2.0\\ \\text{s}\\)"], ["Sideways it cruises at a constant speed for that same time.", "\\(x = 5.0 \\times 2.0 = 10\\ \\text{m}\\)"]]}, "p2": {"unit": "proj", "ans": 0, "fb": ["Yes. Only the up part counts: v<sub>y0<\/sub> = 14 sin 30° = 7.0 m/s. H = 7.0²/(2·9.8) = 2.5 m.", "You used the full 14 m/s. Only the vertical part, 14 sin 30° = 7.0 m/s, lifts the ball.", "You used the cos part (12.1 m/s). The cos part is the sideways speed. Height needs the sin part.", "You forgot the 2: H = v<sub>y0<\/sub>²/(2g)."], "wtitle": "A ball is launched at 10 m/s at 60° above the horizontal. What is its maximum height?", "steps": [["Split the launch speed. Only the up-down part lifts the ball.", "\\(v_{y0} = 10\\sin 60^\\circ = 8.66\\ \\text{m/s}\\)"], ["\"Maximum height\" is a trigger: at the top the vertical speed is zero.", "\\(v_y = 0\\)"], ["Use the equation with no time in it.", "\\(0 = v_{y0}^2 - 2gH\\)"], ["Solve for H.", "\\(H = \\dfrac{8.66^2}{2(9.8)} = 3.8\\ \\text{m}\\)"]]}, "p3": {"unit": "proj", "ans": 2, "fb": ["Two traps at once. It still moves sideways at v<sub>x<\/sub>, and gravity still pulls the whole time.", "Only the vertical part is zero. The sideways part v<sub>x<\/sub> never changes, so v is not zero.", "Yes. v<sub>y<\/sub> = 0 at the top, but v<sub>x<\/sub> keeps cruising. Gravity never turns off, so a = g down.", "The velocity part is right, but a = g down at every point, including the top. If a were 0 it would never come back down."], "wtitle": "A ball is thrown straight up at 9.8 m/s. What are v and a at the top? Then: what changes if it is thrown at an angle?", "steps": [["Straight up has no sideways part. At the top it stops for an instant.", "\\(v = 0\\)"], ["Gravity did not turn off. It is the reason the ball turns around.", "\\(a = 9.8\\ \\text{m/s}^2\\ \\text{down}\\)"], ["At an angle there is also a sideways part, and nothing pushes sideways, so it stays the same all flight.", "\\(v_x = v_0\\cos\\theta = \\text{constant}\\)"], ["So at the top of an angled throw: only the vertical part is zero. v is horizontal, a is still g down.", "\\(v_y = 0,\\ v = v_x,\\ a = g\\ \\text{down}\\)"]]}, "p4": {"unit": "proj", "ans": 1, "fb": ["You used only the time to the top (1.0 s). It also needs 1.0 s to come back down.", "Yes. Up time: 9.8/9.8 = 1.0 s, same time down, so 2.0 s in the air. Range = 6.0 × 2.0 = 12 m.", "You multiplied the vertical speed by the time. Distance along the ground uses v<sub>x<\/sub> only.", "You used the full speed √(6² + 9.8²). Sideways distance uses only the sideways speed."], "wtitle": "A ball leaves level ground with v<sub>x<\/sub> = 8.0 m/s and v<sub>y<\/sub> = 4.9 m/s. How far does it land?", "steps": [["Two stories, one clock. The vertical story tells us how long it flies.", "\\(t_{up} = \\dfrac{v_{y0}}{g}\\)"], ["Time to the top: the vertical speed drops 9.8 m/s every second.", "\\(t_{up} = \\dfrac{4.9}{9.8} = 0.50\\ \\text{s}\\)"], ["Same ground level, so the trip down takes the same time.", "\\(t = 2 \\times 0.50 = 1.0\\ \\text{s}\\)"], ["The sideways story: constant speed for that whole time.", "\\(x = 8.0 \\times 1.0 = 8.0\\ \\text{m}\\)"]]}, "f1": {"unit": "force", "ans": 3, "fb": ["That is mg sin 30°, the part that pulls the box <b>along<\/b> the incline. The normal force balances the part <b>into<\/b> the incline: mg cos θ.", "F<sub>N<\/sub> = mg only on flat ground. On a tilt the surface only has to hold up the cos part.", "You divided by cos 30°. F<sub>N<\/sub> is smaller than mg on an incline, never bigger (with no extra push).", "Yes. Across the incline nothing moves, so F<sub>N<\/sub> = mg cos 30° = 150 × 0.866 = 130 N."], "wtitle": "Earth pulls on a sled with 80 N. The sled is on a frictionless hill tilted 60°. Find the normal force.", "steps": [["Tilt your head so the hill is the floor. Split gravity into \"along the hill\" and \"into the hill\".", "\\(mg\\sin\\theta,\\ mg\\cos\\theta\\)"], ["The sled does not sink into the hill or jump off it, so the forces across the hill balance.", "\\(F_N = mg\\cos\\theta\\)"], ["Plug in. cos 60° is one half.", "\\(F_N = 80\\cos 60^\\circ = 80(0.5)\\)"], ["Finish.", "\\(F_N = 40\\ \\text{N}\\)"]]}, "f2": {"unit": "force", "ans": 1, "fb": ["That is her weight mg. A scale reads mg only when a = 0. Here it accelerates up, so the floor pushes harder.", "Yes. The floor must hold her up AND speed her up: F<sub>N<\/sub> = m(g + a) = 50(9.8 + 1.2) = 550 N.", "You subtracted. Speeding up going up means a points up, so F<sub>N<\/sub> is bigger than mg.", "That is only ma, the extra push. The floor also has to hold up her weight."], "wtitle": "A 60 kg man rides an elevator that is moving DOWN and slowing down at 2.0 m/s². What does the scale read?", "steps": [["Which way does a point? Moving down and slowing down means the velocity is shrinking, so a points UP.", "\\(a = +2.0\\ \\text{m/s}^2\\ (\\text{up})\\)"], ["The scale reads the normal force. Newton's 2nd law with up positive:", "\\(F_N - mg = ma\\)"], ["Solve for F<sub>N<\/sub>.", "\\(F_N = m(g + a) = 60(9.8 + 2.0)\\)"], ["He feels heavier, even though he is going down.", "\\(F_N = 708\\ \\text{N}\\)"]]}, "f3": {"unit": "force", "ans": 2, "fb": ["You used μ<sub>s<\/sub>. Once the box slides, friction is kinetic: use μ<sub>k<\/sub> = 0.40.", "You left out friction. 250/40 is what happens on ice.", "Yes. Max static friction 0.55 × 392 = 216 N is less than 250 N, so it slides. Kinetic friction 0.40 × 392 = 157 N. a = (250 − 157)/40 = 2.3 m/s².", "You added friction to the push. Friction fights the motion, so subtract it."], "wtitle": "A 20 kg crate is pushed with 120 N on a floor with μ<sub>k<\/sub> = 0.30. It is already sliding. Find a.", "steps": [["It is sliding, so the friction is kinetic. On flat ground with a level push, F<sub>N<\/sub> = mg.", "\\(F_N = 20(9.8) = 196\\ \\text{N}\\)"], ["Kinetic friction is μ<sub>k<\/sub> times the normal force.", "\\(f_k = 0.30(196) = 58.8\\ \\text{N}\\)"], ["Net force: the push minus friction (they point opposite ways).", "\\(\\Sigma F = 120 - 58.8 = 61.2\\ \\text{N}\\)"], ["Newton's 2nd law.", "\\(a = \\dfrac{61.2}{20} = 3.1\\ \\text{m/s}^2\\)"]]}, "f4": {"unit": "force", "ans": 1, "fb": ["Both forces act on the ball, and they are different kinds. A third-law pair is always on two different objects.", "Yes. A third-law pair swaps the two names: A on B becomes B on A. Same size, opposite way, on different objects.", "That is a different pair of objects (hands and bat). Swap the names: ball on bat.", "Air is not in the story \"bat on ball\". Just swap the two names."], "wtitle": "A foot kicks a soccer ball. Find the third-law pair of \"the foot pushes on the ball\".", "steps": [["Write the force as \"WHO on WHOM\".", "\\(\\text{foot on ball}\\)"], ["Swap the two names. That is the whole trick.", "\\(\\text{ball on foot}\\)"], ["Same size, opposite direction. That is why your toe can hurt.", "\\(\\vec F_{\\text{ball on foot}} = -\\vec F_{\\text{foot on ball}}\\)"], ["They act on different objects, so they do not cancel each other. The ball still flies.", "\\(\\text{different objects}\\)"]]}}, "units": {"kin": {"name": "Kinematics and graphs", "slide": "kin-lab"}, "proj": {"name": "Projectiles", "slide": "proj-lab"}, "force": {"name": "Forces", "slide": "force-incline"}, "circ": {"name": "Circular motion and gravity", "slide": "circ-lab"}, "energy": {"name": "Work, energy, power, springs", "slide": "energy-lab"}, "mom": {"name": "Momentum and collisions", "slide": "mom-lab"}}, "mock": [], "nkeys": 30};</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const C={ink:'#ece7dc',mute:'#a9b1bd',faint:'#7a8391',line:'#283140',grid:'#1c232e',lamp:'#f2a93b',cloud:'#7fb2ff',live:'#5fd08a',catch:'#ef5b4b',violet:'#c38bff',raised:'#1b212b',surface:'#151a22',teal:'#6fd3d3'};
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=window.FMC;const G=9.8;const LET='ABCDE';
+function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function T(parent,x,y,str,attrs){const t=E('text',Object.assign({x:x,y:y,fill:C.mute,'font-size':12},attrs||{}),parent);t.textContent=str;return t;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function mkArrow(parent,color,w){w=w||3;const g=E('g',{},parent);const l=E('line',{stroke:color,'stroke-width':w,'stroke-linecap':'round'},g);const p=E('polygon',{fill:color},g);
+  return {g:g,line:l,set:function(x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<3){g.style.display='none';return;}g.style.display='';const ux=dx/L,uy=dy/L,h=Math.min(11,L*0.6),hw=h*0.55;const bx=x2-ux*h,by=y2-uy*h;
+    l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',bx);l.setAttribute('y2',by);p.setAttribute('points',x2+','+y2+' '+(bx-uy*hw)+','+(by+ux*hw)+' '+(bx+uy*hw)+','+(by-ux*hw));}};}
+function arrow(parent,x1,y1,x2,y2,color,w,dash){const a=mkArrow(parent,color,w||3);if(dash)a.line.setAttribute('stroke-dasharray',dash);a.set(x1,y1,x2,y2);return a;}
+function fmt(v,d){d=d==null?2:d;const s=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return (s<0?'−':'')+Math.abs(s).toFixed(d);}
+function svgPt(svg,cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+function rtex(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false});}
+function niceStep(span){const raw=span/5;const p=Math.pow(10,Math.floor(Math.log10(raw)));const m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function axes(svg,o){clear(svg);const g={l:42,r:o.w-12,t:14,b:o.h-26};
+  const xs=q=>g.l+(q-o.xmin)/(o.xmax-o.xmin)*(g.r-g.l),ys=q=>g.b-(q-o.ymin)/(o.ymax-o.ymin)*(g.b-g.t);
+  const sx=o.xstep||niceStep(o.xmax-o.xmin),sy=o.ystep||niceStep(o.ymax-o.ymin);
+  for(let q=Math.ceil(o.xmin/sx)*sx;q<=o.xmax+1e-9;q+=sx){E('line',{x1:xs(q),y1:g.t,x2:xs(q),y2:g.b,stroke:C.grid},svg);T(svg,xs(q),g.b+15,String(+q.toFixed(2)),{'font-size':10,fill:C.faint,'text-anchor':'middle'});}
+  for(let q=Math.ceil(o.ymin/sy)*sy;q<=o.ymax+1e-9;q+=sy){E('line',{x1:g.l,y1:ys(q),x2:g.r,y2:ys(q),stroke:C.grid},svg);T(svg,g.l-5,ys(q)+4,String(+q.toFixed(2)).replace('-','−'),{'font-size':10,fill:C.faint,'text-anchor':'end'});}
+  const z=Math.max(o.ymin,Math.min(o.ymax,0));E('line',{x1:g.l,y1:ys(z),x2:g.r,y2:ys(z),stroke:C.mute,'stroke-width':1.5},svg);E('line',{x1:g.l,y1:g.t,x2:g.l,y2:g.b,stroke:C.mute,'stroke-width':1.5},svg);
+  T(svg,g.l+5,g.t+10,o.ylab,{'font-size':11,fill:C.ink});T(svg,g.r-4,ys(z)-5,o.xlab,{'font-size':10,fill:C.faint,'text-anchor':'end'});return {xs,ys,g};}
+function mkCar(parent,col){const c=E('g',{},parent);E('rect',{x:-18,y:-20,width:36,height:14,rx:4,fill:col||C.lamp},c);E('rect',{x:-8,y:-28,width:18,height:9,rx:3,fill:'#c98a2c'},c);E('circle',{cx:-10,cy:-4,r:4,fill:C.ink},c);E('circle',{cx:10,cy:-4,r:4,fill:C.ink},c);return c;}
+function readout(el,items){el.innerHTML=items.map(it=>'<div'+(it[2]?' class="hl"':'')+'><span>'+it[0]+'</span><b>'+it[1]+'</b></div>').join('');}
+function bindRange(id,fn,fmtFn){const r=$(id),o=$(id+'o')||$(id+'O');const up=()=>{if(o)o.textContent=fmtFn?fmtFn(+r.value):r.value;};r.addEventListener('input',()=>{up();fn(+r.value);});up();return {el:r,set(v){r.value=v;up();}};}
+
+/* ---------------- storage ---------------- */
+const KEY='final-masterclass-v1';
+let ST;try{ST=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){ST=null;}
+if(!ST||ST.v!==1)ST={v:1,ans:{},keys:[],mock:null,last:null};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+
+/* ---------------- deck ---------------- */
+const slides=[...document.querySelectorAll('.slide')];
+const hooks={};let cur=-1;const menu=$('menu');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.title;b.onclick=()=>{go(i);toggleMenu(false);};menu.appendChild(b);});
+function toggleMenu(open){menu.classList.toggle('open',open);$('menuBtn').setAttribute('aria-expanded',open);}
+$('menuBtn').onclick=e=>{e.stopPropagation();toggleMenu(!menu.classList.contains('open'));};
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==$('menuBtn'))toggleMenu(false);});
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  const prev=cur;
+  if(prev>=0){const s=slides[prev];s.classList.remove('on');s.classList.toggle('back',i>prev);const h=hooks[s.id];if(h&&h.leave)h.leave();}
+  const s=slides[i];s.classList.remove('back');s.scrollTop=0;cur=i;
+  requestAnimationFrame(()=>s.classList.add('on'));
+  $('stitle').textContent=s.dataset.title;$('count').textContent=(i+1)+' / '+slides.length;
+  $('prog').style.width=((i+1)/slides.length*100)+'%';
+  $('prevBtn').disabled=i===0;$('nextBtn').disabled=i===slides.length-1;
+  [...menu.children].forEach((b,j)=>b.classList.toggle('cur',j===i));
+  if(location.hash!=='#'+s.id)history.replaceState(null,'','#'+s.id);
+  if(i>0){ST.last=s.id;save();}
+  const h=hooks[s.id];if(h&&h.enter)h.enter();
+}
+const idx=id=>slides.findIndex(s=>s.id===id);
+window.__deck={go:i=>go(typeof i==='string'?idx(i):i),get cur(){return cur;},count:slides.length,ids:slides.map(s=>s.id)};
+$('prevBtn').onclick=()=>go(cur-1);$('nextBtn').onclick=()=>go(cur+1);
+document.querySelectorAll('.gonext').forEach(b=>b.onclick=()=>go(cur+1));
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}else if(e.key==='Escape')toggleMenu(false);});
+function hashIdx(){const h=decodeURIComponent(location.hash.slice(1));const n=parseInt(h,10);if(String(n)===h&&n>=1&&n<=slides.length)return n-1;return idx(h);}
+window.addEventListener('hashchange',()=>{const i=hashIdx();if(i>=0)go(i);});
+const stageEl=$('stage');stageEl.addEventListener('scroll',()=>{if(stageEl.scrollLeft)stageEl.scrollLeft=0;if(stageEl.scrollTop)stageEl.scrollTop=0;});
+slides.forEach(s=>s.addEventListener('scroll',()=>{if(s.scrollLeft)s.scrollLeft=0;}));
+function scrollToEl(el){const s=el.closest('.slide');if(!s)return;const r=el.getBoundingClientRect(),sr=s.getBoundingClientRect();let d=0;if(r.bottom>sr.bottom-12)d=r.bottom-sr.bottom+24;else if(r.top<sr.top+8)d=r.top-sr.top-24;if(d)s.scrollBy({top:d,behavior:reduce?'auto':'smooth'});}
+let lastT=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const s=slides[cur];const h=s&&hooks[s.id];if(h&&h.frame)h.frame(dt);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+/* ---------------- start slide ---------------- */
+const CHK_IDS=Object.keys(D.checks);
+function updProgress(){
+  const n=CHK_IDS.length;const done=CHK_IDS.filter(q=>q in ST.ans).length;const ok=CHK_IDS.filter(q=>ST.ans[q]===D.checks[q].ans).length;
+  $('pgChk').textContent=done+' / '+n;$('pgChkI').style.width=(n?done/n*100:0)+'%';
+  $('pgOk').textContent=ok+' of '+done;$('pgOkI').style.width=(n?ok/n*100:0)+'%';
+  $('pgKey').textContent=ST.keys.length+' / '+D.nkeys;$('pgKeyI').style.width=(ST.keys.length/D.nkeys*100)+'%';
+  const m=ST.mock;$('pgMock').innerHTML=!D.mock.length?'Mock: arrives with Units 4 to 6.':(m&&m.best!=null?'Mock best score: <b>'+m.best+' / '+D.mock.length+'</b>.':(m&&m.start&&!m.done?'Mock: in progress.':'Mock: not taken yet.'));
+  const r=$('goResume');if(ST.last&&idx(ST.last)>0){r.hidden=false;r.textContent='Continue: slide '+(idx(ST.last)+1);}else r.hidden=true;
+}
+$('goKeys').onclick=()=>go(idx('s-keys'));
+$('goResume').onclick=()=>{const i=idx(ST.last);if(i>0)go(i);};
+let resetArm=false;
+$('pgReset').onclick=()=>{const b=$('pgReset');if(!resetArm){resetArm=true;b.textContent='Tap again to erase everything';setTimeout(()=>{resetArm=false;b.textContent='Reset all progress';},4000);return;}
+  ST={v:1,ans:{},keys:[],mock:null,last:null};save();location.hash='#s-start';location.reload();};
+$('decReplay').onclick=()=>{const d=$('decode');d.classList.add('replay');void d.offsetWidth;d.classList.remove('replay');};
+hooks['s-start']={enter:updProgress};
+
+/* ---------------- keyword decoder ---------------- */
+(function(){
+  const cards=[...document.querySelectorAll('.kcard')];
+  function count(){$('kCount').textContent=ST.keys.length+' / '+cards.length+' flipped';}
+  cards.forEach(c=>{const k=+c.dataset.k;if(ST.keys.includes(k))c.classList.add('seen');
+    c.addEventListener('click',()=>{c.classList.toggle('f');if(!ST.keys.includes(k)){ST.keys.push(k);save();}c.classList.add('seen');count();});});
+  $('kTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('kTabs').children].forEach(x=>x.classList.toggle('on',x===b));const u=b.dataset.u;cards.forEach(c=>c.hidden=!(u==='all'||c.dataset.u===u));});
+  $('kUnflip').onclick=()=>cards.forEach(c=>c.classList.remove('f'));
+  count();
+})();
+
+/* ---------------- checks + watch me ---------------- */
+function addWatch(chk,data){
+  const head=chk.querySelector('.phead');const wb=head.querySelector('.watchb');
+  const box=document.createElement('div');box.className='watchbox';box.hidden=true;
+  box.innerHTML='<div class="wtitle">Watch me · a different example <span class="wcount"></span></div><div class="wq"><b>Example:</b> '+data.wtitle+'</div>';
+  const ol=document.createElement('ol');ol.className='wsteps';box.appendChild(ol);
+  const ctl=document.createElement('div');ctl.className='ctrl';ctl.innerHTML='<button class="btn pri sm wnext">Next step</button><button class="btn sm wreset">Start over</button><button class="btn sm wclose">Close</button>';box.appendChild(ctl);
+  head.insertAdjacentElement('afterend',box);
+  const steps=data.steps;let i=0;const nb=ctl.querySelector('.wnext'),cnt=box.querySelector('.wcount');
+  function show(){const s=steps[i];const li=document.createElement('li');li.innerHTML=s[0]+'<span class="wm">'+s[1]+'</span>';ol.appendChild(li);rtex(li);i++;cnt.textContent='step '+i+' of '+steps.length;nb.disabled=i>=steps.length;nb.textContent=i>=steps.length?'Done':'Next step';scrollToEl(li);}
+  function restart(){ol.innerHTML='';i=0;show();}
+  wb.onclick=()=>{if(box.hidden){box.hidden=false;restart();}else scrollToEl(box);};
+  nb.onclick=()=>{if(i<steps.length)show();};
+  ctl.querySelector('.wreset').onclick=restart;
+  ctl.querySelector('.wclose').onclick=()=>{box.hidden=true;};
+  rtex(box.querySelector('.wq'));
+}
+function paintCheck(chk){
+  const q=chk.dataset.q,d=D.checks[q];const btns=[...chk.querySelectorAll('.opt')];const fb=chk.querySelector('.cfb');const fix=chk.querySelector('.fix');const sf=chk.querySelector('.showfix');const ln=chk.querySelector('.lockn');
+  btns.forEach(b=>{b.classList.remove('good','bad','right');b.disabled=false;});
+  if(!(q in ST.ans)){fb.className='cfb';fb.innerHTML='';fix.hidden=true;sf.textContent='I tried it. Show the fix';ln.textContent='Tap one choice. Your first tap locks it.';return;}
+  const pick=ST.ans[q];btns.forEach(b=>b.disabled=true);
+  if(pick===-1){btns[d.ans].classList.add('right');fb.className='cfb bad';fb.innerHTML='<b>You opened the fix first.</b> The answer is '+LET[d.ans]+'. This one does not count as right. Use "Clear my answers" to try it again later.';}
+  else{const ok=pick===d.ans;btns[pick].classList.add(ok?'good':'bad');if(!ok)btns[d.ans].classList.add('right');
+    fb.className='cfb '+(ok?'good':'bad');fb.innerHTML=(ok?'<b>Correct.</b> ':'<b>Not quite. That is a trap.</b> ')+d.fb[pick]+(ok?'':' The right answer is <b>'+LET[d.ans]+'</b>.');}
+  ln.textContent='Locked.';fix.hidden=false;sf.textContent='Hide the fix';
+}
+document.querySelectorAll('.chk').forEach(chk=>{
+  const q=chk.dataset.q,d=D.checks[q];if(!d)return;
+  addWatch(chk,d);
+  chk.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(q in ST.ans)return;ST.ans[q]=+b.dataset.i;save();paintCheck(chk);}));
+  chk.querySelector('.showfix').onclick=()=>{const fix=chk.querySelector('.fix');if(!(q in ST.ans)){ST.ans[q]=-1;save();paintCheck(chk);return;}
+    fix.hidden=!fix.hidden;chk.querySelector('.showfix').textContent=fix.hidden?'Show the fix':'Hide the fix';};
+  paintCheck(chk);
+});
+document.querySelectorAll('.clearchk').forEach(b=>b.onclick=()=>{const s=b.closest('.slide');s.querySelectorAll('.chk').forEach(c=>{delete ST.ans[c.dataset.q];paintCheck(c);});save();});
+
+/* ================= LAB: kinematics ================= */
+(function(){
+  if(!$('kinTrack'))return;
+  let v0=4,a=-2,t=0,playing=false;const TM=6;
+  const X=q=>v0*q+0.5*a*q*q,V=q=>v0+a*q;
+  const rv=bindRange('kinV0',v=>{v0=v;pre(null);draw();},v=>fmt(v,1)+' m/s');
+  const ra=bindRange('kinA',v=>{a=v;pre(null);draw();},v=>(v>0?'+':'')+fmt(v,1)+' m/s²');
+  const rt=$('kinT');rt.addEventListener('input',()=>{t=+rt.value;stop();draw();});
+  function pre(b){[...$('kinPre').children].forEach(x=>x.classList.toggle('on',x===b));}
+  $('kinPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v0=+b.dataset.v;a=+b.dataset.a;rv.set(v0);ra.set(a);t=0;pre(b);draw();});
+  function stop(){playing=false;$('kinPlay').textContent='Play';}
+  $('kinPlay').onclick=()=>{if(playing){stop();return;}if(t>=TM-0.01)t=0;playing=true;$('kinPlay').textContent='Pause';};
+  function draw(){
+    rt.value=t;$('kinTo').textContent=t.toFixed(2)+' s';
+    let lo=0,hi=0,vlo=0,vhi=0;for(let i=0;i<=60;i++){const q=i/60*TM;lo=Math.min(lo,X(q));hi=Math.max(hi,X(q));vlo=Math.min(vlo,V(q));vhi=Math.max(vhi,V(q));}
+    lo=Math.floor(lo/5)*5;hi=Math.ceil(hi/5)*5;if(hi-lo<10)hi=lo+10;vlo=Math.floor(vlo/2)*2;vhi=Math.ceil(vhi/2)*2;if(vhi-vlo<4)vhi=vlo+4;
+    const x=X(t),v=V(t);
+    // track
+    const tr=$('kinTrack');clear(tr);const M=q=>30+(q-lo)/(hi-lo)*540;const st=niceStep(hi-lo);
+    E('line',{x1:20,y1:66,x2:580,y2:66,stroke:C.mute,'stroke-width':2},tr);
+    for(let q=Math.ceil(lo/st)*st;q<=hi+1e-9;q+=st){E('line',{x1:M(q),y1:66,x2:M(q),y2:72,stroke:C.faint},tr);T(tr,M(q),86,String(q).replace('-','−'),{fill:C.faint,'font-size':10,'text-anchor':'middle'});}
+    const car=mkCar(tr);car.setAttribute('transform','translate('+M(x)+',66)'+(v<0?' scale(-1,1)':''));
+    const cl=q=>Math.max(14,Math.min(586,q));if(Math.abs(v)>0.05){arrow(tr,M(x),30,cl(M(x)+v*9),30,C.live,3);T(tr,cl(M(x)+v*9)+(v>0?-10:10),44,'v',{fill:C.live,'font-weight':600,'text-anchor':v>0?'start':'end'});}
+    if(Math.abs(a)>0.05){arrow(tr,M(x),16,cl(M(x)+a*18),16,C.lamp,3);T(tr,cl(M(x)+a*18)+(a>0?6:-6)*(cl(M(x)+a*18)>580||cl(M(x)+a*18)<20?-1:1),20,'a',{fill:C.lamp,'font-weight':600,'text-anchor':a>0?'start':'end'});}
+    // x-t
+    const gx=axes($('kinX'),{w:320,h:200,xmin:0,xmax:TM,ymin:lo,ymax:hi,xstep:1,xlab:'t (s)',ylab:'x (m)'});
+    let pts='';for(let i=0;i<=60;i++){const q=i/60*TM;pts+=gx.xs(q)+','+gx.ys(X(q))+' ';}
+    E('polyline',{points:pts,fill:'none',stroke:C.ink,'stroke-width':2.5},$('kinX'));
+    const t1=Math.max(0,t-0.9),t2=Math.min(TM,t+0.9);E('line',{x1:gx.xs(t1),y1:gx.ys(x+v*(t1-t)),x2:gx.xs(t2),y2:gx.ys(x+v*(t2-t)),stroke:C.live,'stroke-width':2,'stroke-dasharray':'5 4'},$('kinX'));
+    E('circle',{cx:gx.xs(t),cy:gx.ys(x),r:5,fill:C.lamp},$('kinX'));
+    // v-t
+    const sv=$('kinVt');const gv=axes(sv,{w:320,h:200,xmin:0,xmax:TM,ymin:vlo,ymax:vhi,xstep:1,xlab:'t (s)',ylab:'v (m/s)'});
+    let pp=gv.xs(0)+','+gv.ys(0)+' ',pn=pp;const n=Math.max(2,Math.round(t*20));
+    for(let i=0;i<=n;i++){const q=i/n*t;pp+=gv.xs(q)+','+gv.ys(Math.max(0,V(q)))+' ';pn+=gv.xs(q)+','+gv.ys(Math.min(0,V(q)))+' ';}
+    pp+=gv.xs(t)+','+gv.ys(0);pn+=gv.xs(t)+','+gv.ys(0);
+    E('polygon',{points:pp,fill:'rgba(95,208,138,.35)'},sv);E('polygon',{points:pn,fill:'rgba(239,91,75,.35)'},sv);
+    E('line',{x1:gv.xs(0),y1:gv.ys(V(0)),x2:gv.xs(TM),y2:gv.ys(V(TM)),stroke:C.ink,'stroke-width':2.5},sv);
+    E('circle',{cx:gv.xs(t),cy:gv.ys(v),r:5,fill:C.lamp},sv);
+    readout($('kinRead'),[['position x',fmt(x,1)+' m'],['velocity = x-t slope',fmt(v,1)+' m/s',true],['accel. = v-t slope',fmt(a,1)+' m/s²'],['area so far = Δx',fmt(x,1)+' m']]);
+    let s;
+    if(Math.abs(v)<0.05)s='<b>v = 0 right now</b>'+(Math.abs(a)>0.05?', but a = '+fmt(a,1)+' m/s², not zero. It is turning around. The x-t graph is flat for an instant (top or bottom of the curve), and the v-t line crosses zero.':' and a = 0: at rest.');
+    else if(Math.abs(a)<0.05)s='<b>Constant velocity:</b> a = 0. The x-t graph is a straight line, the v-t graph is flat.';
+    else if(v*a>0)s='<b>Speeding up:</b> v and a point the same way ('+(v>0?'both +':'both −')+'). The x-t curve gets steeper.';
+    else s='<b>Slowing down:</b> v and a point opposite ways. The x-t curve gets flatter.';
+    s+=' Green area counts as + distance, red area as −.';
+    $('kinMsg').innerHTML=s;$('kinMsg').className='msg '+(Math.abs(v)<0.05&&Math.abs(a)>0.05?'warn':'');
+  }
+  hooks['kin-lab']={enter:draw,leave:stop,frame(dt){if(!playing)return;t=Math.min(TM,t+dt);if(t>=TM)stop();draw();}};
+  draw();
+})();
+
+/* ================= LAB: projectiles ================= */
+(function(){
+  const svg=$('projSvg');if(!svg)return;
+  let ang=40,spd=15,h=0,t=0,playing=false,launched=false,dragging=false,S=8;const X0=70,GY=312,AS=4.2;
+  const rA=bindRange('projAng',v=>{ang=v;reset();},v=>v+'°');
+  const rS=bindRange('projSpd',v=>{spd=v;reset();},v=>fmt(v,1)+' m/s');
+  bindRange('projH',v=>{h=v;reset();},v=>v+' m');
+  function fl(){const th=ang*Math.PI/180,vx=spd*Math.cos(th),vy=spd*Math.sin(th);const T=(vy+Math.sqrt(vy*vy+2*G*h))/G;return {vx,vy,T,R:vx*T,H:h+(vy>0?vy*vy/(2*G):0),tTop:vy>0?vy/G:0};}
+  function fit(){const f=fl();S=Math.min(14,(620-X0)/Math.max(f.R,8),(GY-34)/Math.max(f.H,4));}
+  function reset(){t=0;playing=false;launched=false;if(!dragging)fit();draw();}
+  $('projGo').onclick=()=>{t=0;launched=true;playing=true;if(reduce){t=fl().T;playing=false;}draw();};
+  function P(q){const f=fl();return {x:X0+f.vx*q*S,y:GY-(h+f.vy*q-0.5*G*q*q)*S};}
+  function draw(){
+    clear(svg);const f=fl();
+    for(let i=1;i<6;i++)E('line',{x1:0,y1:GY-i*50,x2:640,y2:GY-i*50,stroke:C.grid},svg);
+    E('rect',{x:0,y:GY,width:640,height:28,fill:'#141922'},svg);E('line',{x1:0,y1:GY,x2:640,y2:GY,stroke:C.mute,'stroke-width':2},svg);
+    const ly=GY-h*S;if(h>0){E('rect',{x:0,y:ly,width:X0,height:GY-ly,fill:'#1d2430',stroke:C.line},svg);T(svg,8,ly+16,h+' m cliff',{fill:C.faint,'font-size':11});}
+    let d='';for(let i=0;i<=80;i++){const p=P(i/80*f.T);d+=(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1);}
+    E('path',{d:d,fill:'none',stroke:C.faint,'stroke-width':1.5,'stroke-dasharray':'5 5'},svg);
+    const tt=launched?t:0;
+    if(launched)for(let q=0.25;q<tt;q+=0.25){const p=P(q);E('circle',{cx:p.x,cy:p.y,r:3,fill:C.cloud,opacity:.5},svg);}
+    if(f.vy>0){const p=P(f.tTop);E('circle',{cx:p.x,cy:p.y,r:7,fill:'none',stroke:C.lamp,'stroke-dasharray':'3 3'},svg);T(svg,p.x,p.y-12,'top: vy = 0, v = vx',{fill:C.lamp,'font-size':11,'text-anchor':'middle'});}
+    const pl=P(f.T);E('line',{x1:pl.x,y1:GY-6,x2:pl.x,y2:GY+6,stroke:C.live,'stroke-width':2},svg);T(svg,Math.min(600,pl.x),GY+22,'lands '+fmt(f.R,1)+' m out',{fill:C.live,'font-size':11,'text-anchor':'middle'});
+    // ball + arrows
+    const b=P(tt),vyN=f.vy-G*tt;
+    E('circle',{cx:b.x,cy:b.y,r:7,fill:'#fff'},svg);
+    if(launched){arrow(svg,b.x,b.y,b.x+f.vx*3.2,b.y,C.cloud,3);arrow(svg,b.x,b.y,b.x,b.y-vyN*3.2,C.lamp,3);arrow(svg,b.x-16,b.y,b.x-16,b.y+26,C.catch,2.5);
+      T(svg,b.x+f.vx*3.2+4,b.y+4,'vx',{fill:C.cloud,'font-size':11});T(svg,b.x+5,b.y-vyN*3.2+(vyN>0?-4:12),'vy',{fill:C.lamp,'font-size':11});T(svg,b.x-30,b.y+36,'a = g',{fill:C.catch,'font-size':11});}
+    // aim handle
+    const th=ang*Math.PI/180,L=spd*AS,lp={x:X0,y:ly};const hx=lp.x+L*Math.cos(th),hy=lp.y-L*Math.sin(th);
+    if(!launched||!playing){arrow(svg,lp.x,lp.y,hx,hy,C.lamp,3,'6 4');E('circle',{cx:hx,cy:hy,r:11,fill:C.lamp,stroke:'#17120a','stroke-width':2,id:'projHandle',style:'cursor:grab'},svg);}
+    readout($('projRead'),[['vx (never changes)',fmt(f.vx,1)+' m/s'],['vy at launch',fmt(f.vy,1)+' m/s'],['time to top',f.vy>0?fmt(f.tTop,2)+' s':'no rise'],['max height',fmt(f.H,1)+' m'],['time in air',fmt(f.T,2)+' s',true],['range',fmt(f.R,1)+' m',true]]);
+    let m;
+    if(ang===0)m='<b>Horizontal throw:</b> v<sub>y0</sub> = 0. '+(h>0?'The fall time √(2h/g) = '+fmt(f.T,2)+' s depends only on the height. Change the speed: the time does not move.':'Raise the cliff to give it room to fall.');
+    else if(ang<0)m='<b>Thrown downward:</b> it already has a downward v<sub>y</sub>, so it lands sooner than a horizontal throw from the same cliff.';
+    else m='<b>Blue (v<sub>x</sub>) never changes:</b> no sideways force. <b>Orange (v<sub>y</sub>)</b> shrinks by 9.8 m/s every second, is zero at the top, then grows downward. <b>Red (a = g)</b> is the same the whole time, even at the top.';
+    $('projMsg').innerHTML=m;
+  }
+  svg.addEventListener('pointerdown',e=>{const p=svgPt(svg,e.clientX,e.clientY);const th=ang*Math.PI/180,L=spd*AS,ly=GY-h*S;const hx=X0+L*Math.cos(th),hy=ly-L*Math.sin(th);
+    if(Math.hypot(p.x-hx,p.y-hy)<30){dragging=true;launched=false;playing=false;svg.setPointerCapture(e.pointerId);e.preventDefault();}});
+  svg.addEventListener('pointermove',e=>{if(!dragging)return;const p=svgPt(svg,e.clientX,e.clientY);const ly=GY-h*S;const dx=p.x-X0,dy=ly-p.y;
+    ang=Math.max(-30,Math.min(80,Math.round(Math.atan2(dy,dx)*180/Math.PI)));spd=Math.max(5,Math.min(25,Math.round(Math.hypot(dx,dy)/AS*2)/2));rA.set(ang);rS.set(spd);draw();});
+  const end=()=>{if(dragging){dragging=false;fit();draw();}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  hooks['proj-lab']={enter(){fit();draw();},leave(){playing=false;},frame(dt){if(!playing)return;const T=fl().T;t=Math.min(T,t+dt*0.9);if(t>=T)playing=false;draw();}};
+  fit();draw();
+})();
+
+/* ================= LAB: incline ================= */
+(function(){
+  const svg=$('incSvg');if(!svg)return;
+  let th=30,mu=0.3,s=-1,vs=0,playing=false;const m=5,B={x:450,y:296},FS=1.5;
+  bindRange('incTh',v=>{th=v;put();},v=>v+'°');bindRange('incMu',v=>{mu=v;put();},v=>v.toFixed(2));
+  function put(){s=-1;vs=0;playing=false;draw();}
+  function st(){const r=th*Math.PI/180,mg=m*G,par=mg*Math.sin(r),perp=mg*Math.cos(r),fmax=mu*perp,slides=par>fmax+1e-9;const f=slides?mu*perp:par;return {r,mg,par,perp,fmax,slides,f,a:slides?(par-f)/m:0};}
+  $('incGo').onclick=()=>{const q=st();if(!q.slides){$('incMsg').className='msg warn';$('incMsg').innerHTML='<b>It does not move.</b> Gravity’s pull along the ramp ('+fmt(q.par,1)+' N) is not more than the most static friction can give ('+fmt(q.fmax,1)+' N). Tilt it more or lower μ.';return;}vs=0;playing=true;};
+  $('incReset').onclick=put;
+  function draw(){
+    clear(svg);const q=st();const r=q.r,d={x:Math.cos(r),y:Math.sin(r)},n={x:Math.sin(r),y:-Math.cos(r)};
+    const Lp=Math.min(400,r>0?250/Math.sin(r):400);const A={x:B.x-Lp*d.x,y:B.y-Lp*d.y};
+    E('polygon',{points:A.x+','+A.y+' '+B.x+','+B.y+' '+A.x+','+B.y,fill:'#1b212b',stroke:C.line},svg);
+    E('line',{x1:20,y1:B.y,x2:590,y2:B.y,stroke:C.mute,'stroke-width':2},svg);
+    if(th>0){E('path',{d:'M'+(B.x-50)+','+B.y+' A50,50 0 0,0 '+(B.x-50*d.x)+','+(B.y-50*d.y),fill:'none',stroke:C.faint},svg);T(svg,B.x-60,B.y+22,'θ = '+th+'°',{fill:C.faint,'font-size':11});}
+    if(s<0)s=Lp*0.55;const ss=Math.min(s,Lp-30);const P={x:B.x-ss*d.x,y:B.y-ss*d.y},c={x:P.x+n.x*18,y:P.y+n.y*18};
+    E('rect',{x:-22,y:-18,width:44,height:36,rx:4,fill:'#3a2f1f',stroke:C.lamp,'stroke-width':1.5,transform:'translate('+c.x+','+c.y+') rotate('+th+')'},svg);
+    E('circle',{cx:c.x,cy:c.y,r:3.5,fill:C.ink},svg);
+    const L=v=>v*FS;
+    arrow(svg,c.x,c.y,c.x+d.x*L(q.par),c.y+d.y*L(q.par),C.cloud,2,'4 4');arrow(svg,c.x,c.y,c.x-n.x*L(q.perp),c.y-n.y*L(q.perp),C.cloud,2,'4 4');
+    arrow(svg,c.x,c.y,c.x,c.y+L(q.mg),C.cloud,3.5);T(svg,c.x+6,c.y+L(q.mg)+12,'mg = '+fmt(q.mg,0)+' N',{fill:C.cloud,'font-size':11,'font-weight':600});
+    arrow(svg,c.x,c.y,c.x+n.x*L(q.perp),c.y+n.y*L(q.perp),C.live,3.5);T(svg,c.x+n.x*L(q.perp)+6,c.y+n.y*L(q.perp)-4,'FN = '+fmt(q.perp,0)+' N',{fill:C.live,'font-size':11,'font-weight':600});
+    if(q.f>0.05){arrow(svg,c.x,c.y,c.x-d.x*L(q.f),c.y-d.y*L(q.f),C.catch,3.5);T(svg,c.x-d.x*L(q.f)-8,c.y-d.y*L(q.f)-8,(q.slides?'fk':'fs')+' = '+fmt(q.f,1)+' N',{fill:C.catch,'font-size':11,'font-weight':600,'text-anchor':'end'});}
+    if(th>0)T(svg,c.x+d.x*L(q.par)+4,c.y+d.y*L(q.par)+14,'mg sinθ',{fill:C.cloud,'font-size':10});
+    readout($('incRead'),[['mg sin θ (along)',fmt(q.par,1)+' N'],['mg cos θ (into)',fmt(q.perp,1)+' N'],['F<sub>N</sub>',fmt(q.perp,1)+' N',true],['max friction μF<sub>N</sub>',fmt(q.fmax,1)+' N'],['friction now',fmt(q.f,1)+' N'],['a',fmt(q.a,2)+' m/s²',true]]);
+    const msg=$('incMsg');
+    if(q.slides){msg.className='msg bad';msg.innerHTML='<b>It slides.</b> Pull along the ramp '+fmt(q.par,1)+' N beats the friction limit '+fmt(q.fmax,1)+' N. Kinetic friction = μF<sub>N</sub>. a = g(sin θ − μ cos θ) = <b>'+fmt(q.a,2)+' m/s²</b> down the ramp. Press Let go.';}
+    else{msg.className='msg good';msg.innerHTML='<b>It stays put.</b> Static friction is only '+fmt(q.f,1)+' N, just enough to match mg sin θ. Its limit is '+fmt(q.fmax,1)+' N. Notice F<sub>N</sub> = mg cos θ = '+fmt(q.perp,1)+' N, less than mg = '+fmt(q.mg,0)+' N.';}
+  }
+  hooks['force-incline']={enter:draw,leave(){playing=false;},frame(dt){if(!playing)return;const q=st();vs+=q.a*dt*40;s-=vs*dt;if(s<=30){s=30;playing=false;}draw();}};
+  draw();
+})();
+
+/* ================= LAB: elevator ================= */
+(function(){
+  const svg=$('elvSvg');if(!svg)return;
+  let a=2,dir=1,off=0;const m=50;
+  bindRange('elvA',v=>{a=v;draw();},v=>(v>0?'+':'')+fmt(v,1)+' m/s²');
+  $('elvDir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dir=+b.dataset.d;[...$('elvDir').children].forEach(x=>x.classList.toggle('on',x===b));draw();});
+  function draw(){
+    clear(svg);const FN=Math.max(0,m*(G+a)),mg=m*G,sc=0.13;
+    for(let y=((off%40)+40)%40-40;y<340;y+=40){E('line',{x1:20,y1:y,x2:90,y2:y,stroke:C.grid,'stroke-width':3},svg);E('line',{x1:330,y1:y,x2:400,y2:y,stroke:C.grid,'stroke-width':3},svg);}
+    E('rect',{x:100,y:30,width:220,height:284,rx:8,fill:'#121821',stroke:C.mute,'stroke-width':2},svg);
+    E('line',{x1:210,y1:0,x2:210,y2:30,stroke:C.faint,'stroke-width':2},svg);
+    E('rect',{x:160,y:286,width:100,height:14,rx:3,fill:'#2a3240',stroke:C.mute},svg);
+    E('rect',{x:186,y:300,width:48,height:12,rx:2,fill:'#0b0e14',stroke:C.line},svg);T(svg,210,310,fmt(FN,0)+' N',{fill:C.live,'font-size':10,'text-anchor':'middle','font-weight':600});
+    E('circle',{cx:210,cy:132,r:16,fill:'#c9a27a'},svg);E('rect',{x:194,y:150,width:32,height:74,rx:8,fill:'#3e6fb8'},svg);
+    E('line',{x1:202,y1:224,x2:198,y2:286,stroke:'#2b3b55','stroke-width':9,'stroke-linecap':'round'},svg);E('line',{x1:218,y1:224,x2:222,y2:286,stroke:'#2b3b55','stroke-width':9,'stroke-linecap':'round'},svg);
+    arrow(svg,170,190,170,190+mg*sc,C.cloud,4);T(svg,164,190+mg*sc+14,'mg = '+fmt(mg,0)+' N',{fill:C.cloud,'font-size':11,'text-anchor':'end'});
+    if(FN>1){arrow(svg,252,284,252,284-FN*sc,C.live,4);T(svg,258,284-FN*sc+12,'FN',{fill:C.live,'font-size':12,'font-weight':600});}
+    if(Math.abs(a)>0.05){arrow(svg,372,170,372,170-a*9,C.lamp,4);T(svg,372,(a>0?170-a*9-8:170-a*9+16),'a',{fill:C.lamp,'font-size':13,'text-anchor':'middle','font-weight':600});}
+    T(svg,60,20,dir>0?'moving up':'moving down',{fill:C.faint,'font-size':11,'text-anchor':'middle'});
+    readout($('elvRead'),[['scale reads F<sub>N</sub>',fmt(FN,0)+' N',true],['true weight mg',fmt(mg,0)+' N'],['feels like',fmt(FN/G,0)+' kg']]);
+    let s;const mv=dir>0?'moving up':'moving down';
+    if(a<=-9.79)s='<b>Free fall:</b> a = −g. The floor does not need to push at all. The scale reads 0 N: "weightless".';
+    else if(Math.abs(a)<0.05)s='<b>a = 0:</b> moving at constant velocity ('+mv+') feels exactly like standing still. F<sub>N</sub> = mg = 490 N.';
+    else{const spd=(a>0)===(dir>0);s='<b>'+(spd?'Speeding up':'Slowing down')+' while '+mv+'.</b> a points <b>'+(a>0?'up':'down')+'</b>, so F<sub>N</sub> '+(a>0?'>':'<')+' mg. F<sub>N</sub> = m(g + a) = 50(9.8 '+(a>0?'+ ':'− ')+fmt(Math.abs(a),1)+') = <b>'+fmt(FN,0)+' N</b>. Flip "moving up / down": the scale does not change. Only a matters.';}
+    $('elvMsg').innerHTML=s;$('elvMsg').className='msg '+(a>0.05?'warn':a<-0.05?'good':'');
+  }
+  hooks['force-elevator']={enter:draw,frame(dt){off+=dir*dt*70;draw();}};
+  draw();
+})();
+
+/* ================= LAB: circular ================= */
+(function(){
+  const svg=$('circSvg');if(!svg)return;
+  let mode='curve',v=10,phi=-Math.PI/2,skid=null;
+  const R={curve:{min:0,max:25,def:10},top:{min:0,max:10,def:6},bot:{min:0,max:25,def:12}};
+  const rv=bindRange('circV',x=>{v=x;skid=null;draw();},x=>fmt(x,1)+' m/s');
+  $('circMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('circMode').children].forEach(x=>x.classList.toggle('on',x===b));const r=R[mode];rv.el.min=r.min;rv.el.max=r.max;v=r.def;rv.set(v);skid=null;phi=-Math.PI/2;draw();});
+  function phys(){if(mode==='curve'){const m=1000,r=40,need=m*v*v/r,fmax=0.6*m*G;return {m,r,need,fmax,ok:need<=fmax,vlim:Math.sqrt(0.6*G*r)};}
+    if(mode==='top'){const m=1,r=2.5,need=m*v*v/r,mg=m*G,FN=need-mg;return {m,r,need,mg,FN,ok:FN>=-1e-9,vlim:Math.sqrt(G*r)};}
+    const m=1000,r=20,need=m*v*v/r,mg=m*G;return {m,r,need,mg,FN:mg+need,ok:true};}
+  function bars(items,max){const b=$('circBars');clear(b);items.forEach((it,i)=>{const y=14+i*48;T(b,8,y+8,it[0],{fill:it[2],'font-size':11});E('rect',{x:8,y:y+14,width:340,height:18,rx:4,fill:C.raised},b);E('rect',{x:8,y:y+14,width:Math.max(0,Math.min(340,it[1]/max*340)),height:18,rx:4,fill:it[2]},b);T(b,346,y+27,fmt(it[1],0)+' N',{fill:'#0e1117','font-size':11,'text-anchor':'end','font-weight':700});});}
+  function draw(){
+    clear(svg);const q=phys();const cx=260,cy=180;let msg='',cls='msg';
+    if(mode==='curve'){
+      const Rp=130;E('circle',{cx,cy,r:Rp,fill:'none',stroke:'#1d2430','stroke-width':40},svg);E('circle',{cx,cy,r:Rp,fill:'none',stroke:C.faint,'stroke-dasharray':'8 8'},svg);E('circle',{cx,cy,r:3,fill:C.faint},svg);T(svg,cx+6,cy-6,'center',{fill:C.faint,'font-size':10});
+      let px,py,ang;
+      if(skid){px=skid.x+skid.ux*skid.d;py=skid.y+skid.uy*skid.d;ang=Math.atan2(skid.uy,skid.ux);E('line',{x1:skid.x,y1:skid.y,x2:skid.x+skid.ux*600,y2:skid.y+skid.uy*600,stroke:C.catch,'stroke-dasharray':'6 5'},svg);}
+      else{px=cx+Rp*Math.cos(phi);py=cy+Rp*Math.sin(phi);ang=phi+Math.PI/2;}
+      const g=E('g',{transform:'translate('+px+','+py+') rotate('+(ang*180/Math.PI)+')'},svg);E('rect',{x:-16,y:-9,width:32,height:18,rx:4,fill:q.ok?C.lamp:C.catch},g);
+      const tx=Math.cos(ang),ty=Math.sin(ang);arrow(svg,px,py,px+tx*v*4,py+ty*v*4,C.live,3);
+      if(!skid){const L=Math.min(110,q.need/120);arrow(svg,px,py,px+(cx-px)/Rp*L,py+(cy-py)/Rp*L,C.lamp,3);}
+      T(svg,14,22,'top view · r = 40 m · 1000 kg · μs = 0.6',{fill:C.faint,'font-size':11});
+      bars([['needed: mv²/r',q.need,C.lamp],['friction can give at most: μs·mg',q.fmax,C.live]],Math.max(q.need,q.fmax)*1.1);
+      readout($('circRead'),[['needed mv²/r',fmt(q.need,0)+' N',true],['max friction',fmt(q.fmax,0)+' N'],['top safe speed √(μgr)',fmt(q.vlim,1)+' m/s']]);
+      msg=q.ok?'<b>Friction does the centripetal job.</b> It needs to give mv²/r = '+fmt(q.need,0)+' N toward the center, and it can give up to '+fmt(q.fmax,0)+' N. Green arrow: v along the road. Orange arrow: a toward the center.':'<b>Too fast.</b> The road would need '+fmt(q.need,0)+' N of friction but can only give '+fmt(q.fmax,0)+' N. The car slides off in a <b>straight line along the tangent</b>, not outward. There is no "centrifugal force" throwing it out.';cls+=q.ok?' good':' bad';
+    } else if(mode==='top'){
+      const Rp=125,cy2=200,top={x:cx,y:cy2-Rp};E('circle',{cx,cy:cy2,r:Rp,fill:'none',stroke:'#3a4556','stroke-width':10},svg);E('circle',{cx,cy:cy2,r:3,fill:C.faint},svg);
+      if(!q.ok){let d='M'+top.x+','+(top.y+12);const S=Rp/q.r;for(let i=1;i<=30;i++){const t=i*0.03;d+=' L'+(top.x+v*t*S)+','+(top.y+12+0.5*G*t*t*S);}E('path',{d,fill:'none',stroke:C.catch,'stroke-dasharray':'5 4','stroke-width':2},svg);T(svg,top.x+40,top.y+80,'falls off the track',{fill:C.catch,'font-size':12});}
+      E('rect',{x:top.x-15,y:top.y+5,width:30,height:16,rx:4,fill:q.ok?C.lamp:C.catch},svg);
+      const sc=4;arrow(svg,top.x-8,top.y+13,top.x-8,top.y+13+q.mg*sc,C.cloud,3);T(svg,top.x-14,top.y+13+q.mg*sc+4,'mg',{fill:C.cloud,'font-size':12,'text-anchor':'end'});
+      if(q.FN>0.05){arrow(svg,top.x+8,top.y+13,top.x+8,top.y+13+q.FN*sc,C.live,3);T(svg,top.x+14,top.y+13+q.FN*sc+4,'FN',{fill:C.live,'font-size':12});}
+      if(v>0)arrow(svg,top.x,top.y-6,top.x+v*9,top.y-6,C.live,2.5,'5 3');
+      T(svg,14,22,'side view · loop r = 2.5 m · 1.0 kg',{fill:C.faint,'font-size':11});
+      bars([['needed: mv²/r',q.need,C.lamp],['gravity mg (always there)',q.mg,C.cloud],['track push FN = mv²/r − mg',Math.max(0,q.FN),C.live]],Math.max(q.need,q.mg,20)*1.1);
+      readout($('circRead'),[['needed mv²/r',fmt(q.need,1)+' N',true],['FN at the top',q.ok?fmt(q.FN,1)+' N':'would be < 0'],['minimum √(gr)',fmt(q.vlim,2)+' m/s']]);
+      if(!q.ok){msg='<b>Too slow.</b> Gravity alone ('+fmt(q.mg,1)+' N) is more than the '+fmt(q.need,1)+' N needed to follow the loop. The track cannot pull, so the car drops off the track.';cls+=' bad';}
+      else if(Math.abs(v-q.vlim)<0.3){msg='<b>Minimum speed:</b> F<sub>N</sub> is about 0. Gravity alone does the centripetal job: mg = mv²/r, so v = √(gr) = '+fmt(q.vlim,2)+' m/s.';cls+=' warn';}
+      else{msg='At the top, center is <b>down</b>. Both mg and F<sub>N</sub> point down: F<sub>N</sub> + mg = mv²/r. Slide down toward '+fmt(q.vlim,2)+' m/s and watch F<sub>N</sub> shrink to zero.';cls+=' good';}
+    } else {
+      const Rp=150,cy2=110;E('path',{d:'M'+(cx-150)+','+cy2+' A'+Rp+','+Rp+' 0 0,0 '+(cx+150)+','+cy2,fill:'none',stroke:'#3a4556','stroke-width':10},svg);E('circle',{cx,cy:cy2,r:3,fill:C.faint},svg);T(svg,cx+6,cy2-6,'center (above)',{fill:C.faint,'font-size':10});
+      const b={x:cx,y:cy2+Rp-5};const g=mkCar(svg,C.lamp);g.setAttribute('transform','translate('+b.x+','+b.y+')');
+      const sc=0.004;arrow(svg,b.x-30,b.y-14,b.x-30,b.y-14+q.mg*sc,C.cloud,3);T(svg,b.x-36,b.y-14+q.mg*sc+4,'mg',{fill:C.cloud,'font-size':12,'text-anchor':'end'});
+      arrow(svg,b.x+30,b.y-14,b.x+30,b.y-14-Math.min(170,q.FN*sc),C.live,3);T(svg,b.x+36,b.y-14-Math.min(170,q.FN*sc)+10,'FN',{fill:C.live,'font-size':12});
+      T(svg,14,22,'side view · dip r = 20 m · 1000 kg car',{fill:C.faint,'font-size':11});
+      bars([['needed: mv²/r',q.need,C.lamp],['gravity mg',q.mg,C.cloud],['road push FN = mg + mv²/r',q.FN,C.live]],Math.max(q.FN,1)*1.1);
+      readout($('circRead'),[['needed mv²/r',fmt(q.need,0)+' N'],['FN (seat feel)',fmt(q.FN,0)+' N',true],['mg',fmt(q.mg,0)+' N']]);
+      msg='At the bottom, center is <b>up</b>. F<sub>N</sub> − mg = mv²/r, so F<sub>N</sub> = mg + mv²/r = <b>'+fmt(q.FN,0)+' N</b>. Faster means a bigger push: you feel heavy at the bottom of a dip.';cls+=' good';
+    }
+    $('circMsg').innerHTML=msg;$('circMsg').className=cls;
+  }
+  hooks['circ-lab']={enter:draw,frame(dt){
+    if(mode==='curve'){const q=phys();if(skid){skid.d+=v*4*dt*3;if(skid.d>420){skid=null;phi=-Math.PI/2;}}
+      else{phi+=v/40*dt*2.2;if(!q.ok&&Math.sin(phi)>0.3&&Math.cos(phi)>0){const Rp=130;skid={x:260+Rp*Math.cos(phi),y:180+Rp*Math.sin(phi),ux:-Math.sin(phi),uy:Math.cos(phi),d:0};}}
+      draw();}}};
+  draw();
+})();
+
+/* ================= LAB: gravity scaling ================= */
+(function(){
+  if(!$('gSvg'))return;let a=1,b=1,r=1;
+  bindRange('gM1',v=>{a=v;draw();},v=>v+'×');bindRange('gM2',v=>{b=v;draw();},v=>v+'×');bindRange('gR',v=>{r=v;draw();},v=>v+'×');
+  function draw(){const s=$('gSvg');clear(s);const F=a*b/(r*r);const r1=10+6*Math.sqrt(a),r2=10+6*Math.sqrt(b),d=60*r;const x1=40,x2=Math.min(330,x1+d+20);
+    E('circle',{cx:x1,cy:60,r:r1,fill:C.lamp},s);E('circle',{cx:x2,cy:60,r:r2,fill:C.cloud},s);E('line',{x1:x1,y1:104,x2:x2,y2:104,stroke:C.faint},s);T(s,(x1+x2)/2,116,'distance '+r+'r',{fill:C.faint,'font-size':11,'text-anchor':'middle'});
+    const L=Math.min(60,10+F*12);arrow(s,x1+r1,60,x1+r1+L,60,C.live,3);arrow(s,x2-r2,60,x2-r2-L,60,C.live,3);
+    $('gBarI').style.width=Math.min(100,F/16*100)+'%';const txt=F>=1?(Number.isInteger(F)?F+'F':fmt(F,2)+'F'):('F/'+(+(1/F).toFixed(2)));$('gBarB').textContent=txt;
+    $('gTxt').innerHTML='F<sub>new</sub> = ('+a+' × '+b+') / '+r+'² × F = '+(a*b)+'/'+(r*r)+' F = <b>'+txt+'</b>. Both objects feel the same size force (third law).';}
+  draw();
+})();
+
+/* ================= LAB: energy ================= */
+(function(){
+  const svg=$('enSvg');if(!svg)return;
+  let h=4,mu=0.3,xp=30,playing=false,drag=false;const m=2,k=800,GY=262,RX0=30,RX1=190,RO0=230,RO1=430,SP=544,WALL=660;
+  bindRange('enH',v=>{h=v;xp=RX0;playing=false;draw();},v=>fmt(v,1)+' m');bindRange('enMu',v=>{mu=v;xp=RX0;playing=false;draw();},v=>v.toFixed(2));
+  const rp=$('enPos');rp.addEventListener('input',()=>{xp=RX0+(+rp.value)*(xStop()-RX0);playing=false;draw();});
+  const E0=()=>m*G*h,fr=()=>mu*m*G;
+  function xStop(){const e=E0(),f=fr();if(f>0&&e<=f*2)return RO0+100*e/f;return SP+100*Math.sqrt(2*(e-f*2)/k);}
+  function st(x){const e=E0(),f=fr();let Ug=0,Us=0,Eth=0,y=GY,rot=0;
+    if(x<=RX1){const fr2=(x-RX0)/(RX1-RX0);const hh=h*(1-fr2);Ug=m*G*hh;y=GY-hh*40;rot=Math.atan2(h*40,RX1-RX0)*180/Math.PI;}
+    else{if(x>RO0)Eth=f*Math.min(2,(x-RO0)/100);if(x>SP){const c=(x-SP)/100;Us=0.5*k*c*c;}}
+    const K=Math.max(0,e-Ug-Us-Eth);return {Ug,Us,Eth,K,y,rot,v:Math.sqrt(2*K/m)};}
+  function draw(){
+    const xs=xStop();xp=Math.max(RX0,Math.min(xs,xp));rp.value=(xp-RX0)/(xs-RX0);$('enPosO').textContent=Math.round((xp-RX0)/(xs-RX0)*100)+'%';
+    clear(svg);const q=st(xp);
+    E('polygon',{points:RX0+','+(GY-h*40)+' '+RX1+','+GY+' '+RX0+','+GY,fill:'#1b212b',stroke:C.line},svg);
+    E('line',{x1:0,y1:GY,x2:680,y2:GY,stroke:C.mute,'stroke-width':2},svg);
+    E('rect',{x:RO0,y:GY,width:RO1-RO0,height:10,fill:'rgba(239,91,75,.45)'},svg);for(let x=RO0;x<RO1;x+=10)E('line',{x1:x,y1:GY+10,x2:x+8,y2:GY,stroke:C.catch,'stroke-width':1},svg);
+    T(svg,(RO0+RO1)/2,GY+26,'rough 2.0 m · μk = '+mu.toFixed(2),{fill:C.catch,'font-size':11,'text-anchor':'middle'});
+    T(svg,RX0+4,GY-h*40-8,'h = '+fmt(h,1)+' m · frictionless ramp',{fill:C.faint,'font-size':11});
+    E('rect',{x:WALL,y:GY-70,width:14,height:70,fill:'#2a3240'},svg);
+    const se=Math.max(SP+16,xp+16);let d='M'+WALL+','+(GY-14);const n=10;for(let i=1;i<=n;i++){d+=' L'+(WALL-(WALL-se)*i/n)+','+(GY-14+(i%2?-9:9)*(i<n?1:0));}
+    E('path',{d,fill:'none',stroke:C.violet,'stroke-width':2.5},svg);T(svg,610,GY-34,'spring k = 800 N/m',{fill:C.violet,'font-size':10,'text-anchor':'middle'});
+    E('rect',{x:-16,y:-24,width:32,height:24,rx:3,fill:C.lamp,stroke:'#17120a',transform:'translate('+xp+','+q.y+') rotate('+q.rot+')',id:'enBlock',style:'cursor:grab'},svg);
+    if(q.v>0.05)arrow(svg,xp,q.y-34,xp+Math.min(90,q.v*9),q.y-34,C.live,3);
+    const bs=[...$('enBars').querySelectorAll('i')],mx=m*G*5;[q.K,q.Ug,q.Us,q.Eth,E0()].forEach((v,i)=>bs[i].style.height=(v/mx*100)+'%');
+    readout($('enRead'),[['speed',fmt(q.v,2)+' m/s',true],['K',fmt(q.K,1)+' J'],['U<sub>g</sub>',fmt(q.Ug,1)+' J'],['U<sub>s</sub>',fmt(q.Us,1)+' J'],['heat (friction)',fmt(q.Eth,1)+' J'],['total',fmt(E0(),1)+' J']]);
+    let s;const atStop=xp>=xs-0.5;
+    if(xp<=RX1)s='<b>Frictionless ramp:</b> height tank drains into the motion tank. U<sub>g</sub> + K stays '+fmt(E0(),1)+' J.';
+    else if(xp<RO0)s='<b>Flat and smooth:</b> all '+fmt(E0(),1)+' J is K. v = √(2gh) = '+fmt(Math.sqrt(2*G*h),2)+' m/s, whatever the mass.';
+    else if(xp<=RO1&&!(atStop&&xs<=RO1))s='<b>Rough patch:</b> friction does W = −μ<sub>k</sub>mg·d. So far: −'+fmt(q.Eth,1)+' J. That energy leaks out as heat.';
+    else if(atStop&&xs<=RO1)s='<b>Stopped on the rough patch.</b> Friction ate all '+fmt(E0(),1)+' J after '+fmt((xs-RO0)/100,2)+' m: μ<sub>k</sub>mg·d = mgh.';
+    else if(xp<SP)s='<b>Past the rough patch:</b> K = '+fmt(q.K,1)+' J. The heat ('+fmt(q.Eth,1)+' J) never comes back.';
+    else if(!atStop)s='<b>Into the spring:</b> K turns into U<sub>s</sub> = ½kx². Compression x = '+fmt((xp-SP)/100,3)+' m.';
+    else s='<b>Maximum compression:</b> v = 0 for an instant. All the K left is in the spring: ½kx² = '+fmt(q.Us,1)+' J, x = '+fmt((xs-SP)/100,3)+' m.';
+    $('enMsg').innerHTML=s;
+  }
+  $('enPlay').onclick=()=>{if(playing){playing=false;$('enPlay').textContent='Play';return;}if(xp>=xStop()-0.5)xp=RX0;playing=true;$('enPlay').textContent='Pause';};
+  svg.addEventListener('pointerdown',e=>{const p=svgPt(svg,e.clientX,e.clientY);const q=st(xp);if(Math.hypot(p.x-xp,p.y-(q.y-12))<40){drag=true;playing=false;$('enPlay').textContent='Play';svg.setPointerCapture(e.pointerId);e.preventDefault();}});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(svg,e.clientX,e.clientY);xp=p.x;draw();});
+  const end=()=>{drag=false;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  hooks['energy-lab']={enter:draw,leave(){playing=false;$('enPlay').textContent='Play';},frame(dt){if(!playing)return;const q=st(xp);xp+=(50+q.v*28)*dt;if(xp>=xStop()){xp=xStop();playing=false;$('enPlay').textContent='Play';}draw();}};
+  draw();
+})();
+
+/* ================= LAB: momentum ================= */
+(function(){
+  const svg=$('momSvg');if(!svg)return;
+  let mode='stick',m1=2,v1=3,m2=1,v2=0,t=0,playing=false;const XC=340,S=40;
+  bindRange('momM1',v=>{m1=v;draw();},v=>fmt(v,1)+' kg');bindRange('momV1',v=>{v1=v;draw();},v=>fmt(v,1)+' m/s');
+  bindRange('momM2',v=>{m2=v;draw();},v=>fmt(v,1)+' kg');bindRange('momV2',v=>{v2=v;draw();},v=>fmt(v,1)+' m/s');
+  $('momMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('momMode').children].forEach(x=>x.classList.toggle('on',x===b));draw();});
+  const rt=$('momT');rt.addEventListener('input',()=>{t=+rt.value;playing=false;$('momPlay').textContent='Play';draw();});
+  $('momPlay').onclick=()=>{if(playing){playing=false;$('momPlay').textContent='Play';return;}if(t>=0.999)t=0;playing=true;$('momPlay').textContent='Pause';};
+  function after(){if(v1<=v2)return null;if(mode==='stick'){const v=(m1*v1+m2*v2)/(m1+m2);return [v,v];}return [((m1-m2)*v1+2*m2*v2)/(m1+m2),((m2-m1)*v2+2*m1*v1)/(m1+m2)];}
+  function cart(x,y,w,col,lab){const g=E('g',{},svg);E('rect',{x:x,y:y-30,width:w,height:26,rx:5,fill:col},g);E('circle',{cx:x+10,cy:y-2,r:5,fill:C.ink},g);E('circle',{cx:x+w-10,cy:y-2,r:5,fill:C.ink},g);T(g,x+w/2,y-12,lab,{fill:'#0e1117','font-size':12,'text-anchor':'middle','font-weight':700});}
+  function draw(){
+    rt.value=t;$('momTo').textContent=t<0.5?'before':'after';
+    clear(svg);const Y=110,w1=28+12*m1,w2=28+12*m2,aft=after(),tau=t-0.5;
+    E('line',{x1:0,y1:Y+4,x2:680,y2:Y+4,stroke:C.mute,'stroke-width':2},svg);
+    let x1r,x2l,u1=v1,u2=v2;
+    if(!aft){x1r=260+v1*tau*S;x2l=420+v2*tau*S;}
+    else if(tau<0){x1r=XC+v1*tau*S;x2l=XC+v2*tau*S;}
+    else{u1=aft[0];u2=aft[1];x1r=XC+u1*tau*S;x2l=XC+u2*tau*S;}
+    cart(x1r-w1,Y,w1,C.lamp,'A '+m1+' kg');cart(x2l,Y,w2,C.cloud,'B '+m2+' kg');
+    if(Math.abs(u1)>0.05)arrow(svg,x1r-w1/2,Y-44,x1r-w1/2+u1*12,Y-44,C.live,3);if(Math.abs(u2)>0.05)arrow(svg,x2l+w2/2,Y-44,x2l+w2/2+u2*12,Y-44,C.live,3);
+    T(svg,x1r-w1/2,Y-56,fmt(u1,2)+' m/s',{fill:C.live,'font-size':11,'text-anchor':'middle'});T(svg,x2l+w2/2,Y-60,fmt(u2,2)+' m/s',{fill:C.live,'font-size':11,'text-anchor':'middle'});
+    // bars
+    const b=$('momBars');clear(b);const PX=6,cx=380;
+    const pb=[m1*v1,m2*v2],pa=aft?[m1*aft[0],m2*aft[1]]:pb;const Kb=0.5*m1*v1*v1+0.5*m2*v2*v2,Ka=aft?0.5*m1*aft[0]*aft[0]+0.5*m2*aft[1]*aft[1]:Kb;
+    E('line',{x1:cx,y1:6,x2:cx,y2:150,stroke:C.faint},b);
+    const row=(y,lab,val,col)=>{T(b,10,y+11,lab,{fill:C.mute,'font-size':11});E('rect',{x:val>=0?cx:cx+val*PX,y:y,width:Math.abs(val*PX),height:14,rx:3,fill:col},b);T(b,val>=0?cx+val*PX+6:cx+val*PX-6,y+11,fmt(val,1),{fill:C.ink,'font-size':11,'text-anchor':val>=0?'start':'end'});};
+    row(8,'before: p_A',pb[0],C.lamp);row(26,'before: p_B',pb[1],C.cloud);row(44,'before: total',pb[0]+pb[1],C.ink);
+    row(78,'after: p_A',pa[0],C.lamp);row(96,'after: p_B',pa[1],C.cloud);row(114,'after: total',pa[0]+pa[1],C.ink);
+    const KX=150,KS=3;T(b,10,176,'KE before',{fill:C.mute,'font-size':11});E('rect',{x:KX,y:165,width:Kb*KS,height:14,rx:3,fill:C.violet},b);T(b,KX+Kb*KS+6,176,fmt(Kb,1)+' J',{fill:C.ink,'font-size':11});
+    T(b,10,200,'KE after',{fill:C.mute,'font-size':11});E('rect',{x:KX,y:189,width:Ka*KS,height:14,rx:3,fill:C.violet},b);
+    if(Kb-Ka>0.01){E('rect',{x:KX+Ka*KS,y:189,width:(Kb-Ka)*KS,height:14,rx:3,fill:'none',stroke:C.catch,'stroke-dasharray':'4 3'},b);}
+    T(b,KX+Kb*KS+6,200,fmt(Ka,1)+' J'+(Kb-Ka>0.01?' (lost '+fmt(Kb-Ka,1)+' J)':''),{fill:Kb-Ka>0.01?C.catch:C.ink,'font-size':11});
+    let s;
+    if(!aft)s='<b>No collision:</b> cart A is not faster than cart B, so it never catches up. Make v<sub>A</sub> bigger than v<sub>B</sub>.';
+    else if(mode==='stick')s='<b>Sticky:</b> p before = '+fmt(pb[0]+pb[1],1)+' = p after = '+fmt(pa[0]+pa[1],1)+' kg·m/s. v = (m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub>)/(m<sub>A</sub> + m<sub>B</sub>) = '+fmt(aft[0],2)+' m/s. KE drops from '+fmt(Kb,1)+' J to '+fmt(Ka,1)+' J: '+fmt((Kb-Ka)/Kb*100,0)+'% turned into heat, sound and dents.';
+    else s='<b>Elastic:</b> momentum ('+fmt(pb[0]+pb[1],1)+' kg·m/s) AND kinetic energy ('+fmt(Kb,1)+' J) are both the same after.'+(m1===m2&&v2===0?' Equal masses, B at rest: they swap velocities.':'');
+    $('momMsg').innerHTML=s;
+  }
+  hooks['mom-lab']={enter:draw,leave(){playing=false;$('momPlay').textContent='Play';},frame(dt){if(!playing)return;t=Math.min(1,t+dt*0.35);if(t>=1){playing=false;$('momPlay').textContent='Play';}draw();}};
+  draw();
+})();
+
+/* ================= MOCK ================= */
+(function(){
+  const root=$('mockRoot');if(!root||!D.mock.length)return;
+  const N=D.mock.length,LIMIT=N*90;let qi=0,iv=null,armed=false;
+  function M(){return ST.mock||(ST.mock={start:null,ans:{},done:false,score:null,best:null,used:null});}
+  function left(){const m=M();return Math.max(0,LIMIT-Math.floor((Date.now()-m.start)/1000));}
+  function mmss(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  function intro(){const m=M();root.innerHTML='<div class="mockbox"><p class="lead" style="margin-top:0">Mixed units, in the same mix as your final: energy 5, momentum 5, kinematics and projectiles 4, circular motion and gravity 3, forces 3. You get <b>30 minutes</b> (1.5 min per question). You can change answers until you press Submit. The timer keeps running if you leave this slide.</p>'+(m.best!=null?'<p class="small">Best so far: <b>'+m.best+' / '+N+'</b></p>':'')+'<button class="btn pri solvego" id="mkStart">Start the 30-minute mock</button></div>';
+    $('mkStart').onclick=()=>{const m=M();m.start=Date.now();m.ans={};m.done=false;m.score=null;save();qi=0;run();};}
+  function run(){root.innerHTML='<div class="mockbox"><div class="mockbar"><span class="timer" id="mkTime"></span><div class="mdots" id="mkDots"></div><button class="btn sm" id="mkSubmit">Submit</button></div><div id="mkQ" class="mq"></div><div class="mnav"><button class="btn" id="mkPrev">Back</button><button class="btn pri" id="mkNext">Next question</button><span class="small" id="mkNote"></span></div></div>';
+    const dots=$('mkDots');for(let i=0;i<N;i++){const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{qi=i;showQ();};dots.appendChild(b);}
+    $('mkPrev').onclick=()=>{if(qi>0){qi--;showQ();}};$('mkNext').onclick=()=>{if(qi<N-1){qi++;showQ();}};
+    $('mkSubmit').onclick=()=>{const blank=N-Object.keys(M().ans).length;if(blank>0&&!armed){armed=true;$('mkSubmit').textContent='Submit with '+blank+' blank?';$('mkNote').textContent='You have '+blank+' blank. Press Submit again to finish anyway.';setTimeout(()=>{armed=false;const b=$('mkSubmit');if(b)b.textContent='Submit';},5000);return;}finish();};
+    showQ();tick();clearInterval(iv);iv=setInterval(tick,500);}
+  function tick(){const s=left();const el=$('mkTime');if(el){el.textContent=mmss(s);el.classList.toggle('low',s<=300);}if(s<=0)finish();}
+  function showQ(){const m=M(),q=D.mock[qi];const box=$('mkQ');
+    box.innerHTML='<span class="unitt">Question '+(qi+1)+' of '+N+'</span><p class="q">'+q.stem+'</p><div class="opts2">'+q.opts.map((o,i)=>'<button class="opt'+(m.ans[qi]===i?' sel':'')+'" data-i="'+i+'"><span class="L">'+LET[i]+'</span><span class="ot">'+o+'</span></button>').join('')+'</div>';
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{m.ans[qi]=+b.dataset.i;save();box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));paintDots();});
+    rtex(box);paintDots();$('mkPrev').disabled=qi===0;$('mkNext').disabled=qi===N-1;}
+  function paintDots(){const m=M();[...$('mkDots').children].forEach((b,i)=>{b.classList.toggle('ans',i in m.ans);b.classList.toggle('cur',i===qi);});}
+  function finish(){clearInterval(iv);const m=M();if(!m.start)return;let sc=0;D.mock.forEach((q,i)=>{if(m.ans[i]===q.ans)sc++;});
+    m.done=true;m.score=sc;m.used=Math.min(LIMIT,Math.floor((Date.now()-m.start)/1000));m.best=Math.max(m.best==null?0:m.best,sc);save();result();}
+  function result(){const m=M();const by={};D.mock.forEach((q,i)=>{const u=by[q.unit]||(by[q.unit]={n:0,ok:0});u.n++;if(m.ans[i]===q.ans)u.ok++;});
+    const order=['kin','proj','force','circ','energy','mom'].filter(u=>by[u]);
+    const weak=order.filter(u=>by[u].ok<by[u].n).sort((a,b)=>(by[a].ok/by[a].n)-(by[b].ok/by[b].n));
+    const pct=Math.round(m.score/N*100);
+    let h='<div class="mockbox"><span class="kicker">Your score</span><div class="bigscore">'+m.score+'<small> / '+N+' · '+pct+'%</small></div><p class="small">Time used: '+mmss(m.used||0)+' of 30:00. Best: '+m.best+' / '+N+'.</p>';
+    h+=weak.length?'<p style="margin:10px 0 0"><b>Go back first to:</b> '+weak.map(u=>D.units[u].name+' (slide '+(idx(D.units[u].slide)+1)+')').join(', then ')+'.</p>':'<p style="margin:10px 0 0"><b>Perfect.</b> Read the night-before checklist and go to sleep.</p>';
+    h+='<div class="ubrk">'+order.map(u=>{const r=by[u],miss=r.ok<r.n;return '<div class="ur'+(miss?' weak':'')+'"><span>'+D.units[u].name+'</span><b class="mono">'+r.ok+' / '+r.n+'</b><div class="meter"><i style="width:'+(r.ok/r.n*100)+'%"></i></div>'+(miss?'<button class="btn sm pri" data-go="'+D.units[u].slide+'">Go to slide '+(idx(D.units[u].slide)+1)+'</button>':'<span class="small">solid</span>')+'</div>';}).join('')+'</div>';
+    h+='<div class="ctrl"><button class="btn" id="mkRetake">Retake the mock</button><button class="btn" id="mkNight">Night before checklist</button></div><h3 style="margin-top:14px">Review every question</h3><div class="rev">';
+    D.mock.forEach((q,i)=>{const p=m.ans[i],ok=p===q.ans;h+='<div class="ri'+(ok?'':' x')+'"><span class="k">Q'+(i+1)+' · '+D.units[q.unit].name+' · '+(ok?'right':'missed')+'</span><div>'+q.stem+'</div><div class="small" style="margin-top:4px">Your answer: <b>'+(p==null?'blank':LET[p]+'. '+q.opts[p])+'</b>. Correct: <b>'+LET[q.ans]+'. '+q.opts[q.ans]+'</b></div><div style="margin-top:4px">'+q.ex+'</div></div>';});
+    h+='</div></div>';root.innerHTML=h;rtex(root);
+    root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(idx(b.dataset.go)));
+    $('mkRetake').onclick=()=>{const m=M();m.start=null;m.done=false;m.ans={};save();intro();};$('mkNight').onclick=()=>go(idx('s-night'));}
+  function render(){const m=M();if(m.done)result();else if(m.start){if(left()<=0)finish();else run();}else intro();}
+  window.__mock={finish,render};
+  render();
+})();
+
+/* ---------------- KaTeX + start ---------------- */
+function renderTex(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});return true;}return false;}
+window.addEventListener('load',()=>{if(!renderTex()){let n=0;const iv=setInterval(()=>{if(renderTex()||++n>40)clearInterval(iv);},150);}});
+updProgress();
+const i0=hashIdx();go(i0>=0?i0:0);
+})();
+
+</script>
+</body>
+</html>
