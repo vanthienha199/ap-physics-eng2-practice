@@ -325,6 +325,10 @@ html.v3no .v3fb{display:block}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
 
+.btn.wjump{background:#dff3e7;color:#0f5a38;border:1.5px solid #2e9d68;font-weight:700}
+.btn.wjump:hover{background:#c9ebd7}
+.lockrow .wjump{margin-left:auto}
+
 </style>
 </head>
 <body>
@@ -467,13 +471,13 @@ function renderQuestion(q){const rp=$('rpane');const s=SC[q.scenario];const stud
     return `<button class="${cls}" data-i="${i}" ${locked?'disabled':''} aria-pressed="${sel===i}"><span class="bub">${L[i]}</span><span class="ct">${c}</span></button>`;}).join('');
   let fb='';
   if(locked){const ok=pick===q.answer;fb=`<div class="fb ${ok?'good':'bad'}"><span class="fh">${ok?'Right':'Not this time'}</span>${ok?`${L[q.answer]} is correct. ${q.how&&q.how.length?'Press How? to see every step.':''}`:`You picked <b>${L[pick]}</b>. ${q.why[pick]||''} The answer is <b>${L[q.answer]}</b>.`}
-    <div class="row"><button class="btn sm ink" id="howBtn" aria-expanded="false">How?</button><button class="btn sm pap" id="retryBtn">Try it again</button></div><ol class="how" id="howList" hidden></ol></div>`;}
+    <div class="row"><button class="btn sm ink" id="howBtn" aria-expanded="false">How?</button><button class="btn sm pap" id="retryBtn">Try it again</button><button class="btn sm wjump" id="watchJump">Watch me</button></div><ol class="how" id="howList" hidden></ol></div>`;}
   rp.innerHTML=`<article class="paper qsheet">
     <div class="sbar"><span>Questions ${a}–${b}: ${esc(s.title)}</span><i>Refer to Scenario ${s.id}</i></div>
     ${!study&&st.exam.flags[q.id]?'<span class="qflag">FLAGGED</span>':''}
     <div class="qrow"><span class="qn">${q.num}.</span><div class="qt"><span class="lt">[${esc(q.lt)}]</span>${q.q}</div></div>
     <div class="choices" role="group" aria-label="Choices">${ch}</div>
-    ${study&&!locked?`<div class="lockrow"><button class="btn ink" id="lockBtn" ${sel==null?'disabled':''}>Lock it in</button><span class="ln">${sel==null?'Pick a bubble first.':'Locking shows right or wrong.'}</span></div>`:''}
+    ${study&&!locked?`<div class="lockrow"><button class="btn ink" id="lockBtn" ${sel==null?'disabled':''}>Lock it in</button><span class="ln">${sel==null?'Pick a bubble first.':'Locking shows right or wrong.'}</span><button class="btn sm wjump" id="watchJump">Watch me</button></div>`:''}
     ${fb}
   </article>
   ${study?helps(q):''}`;
@@ -502,6 +506,7 @@ $('rpane').addEventListener('click',e=>{const q=curQ();const S=sess();const t=e.
   if(t.closest('#howBtn')){const h=$('howList');const b=t.closest('#howBtn');if(!h.hidden){h.hidden=true;b.setAttribute('aria-expanded','false');return;}
     h.innerHTML=q.how.map((x,i)=>`<li style="--i:${i}"><span>${x.say}</span>${x.math?`<div class="m">${tex(x.math,true)}</div>`:''}</li>`).join('');h.hidden=false;b.setAttribute('aria-expanded','true');typeset(h);return;}
   if(t.closest('#retryBtn')){delete S.ans[q.id];renderQuestion(q);renderNav();save();return;}
+  if(t.closest('#watchJump')){if(W.qid!==q.id){W={qid:q.id,step:0};wrender(q);}const p=$('wpanel');if(p)p.scrollIntoView({block:'center',behavior:'smooth'});return;}
   if(t.closest('#watchBtn')){if(W.qid===q.id){W.qid=null;}else{W={qid:q.id,step:0};}wrender(q);if(W.qid){const p=$('wpanel');p.scrollIntoView({block:'nearest',behavior:'smooth'});}return;}
   if(t.closest('#wNext')){W.step++;wrender(q);const p=$('wpanel');const last=p.querySelector('.wsteps li:last-child,.wans');if(last)last.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
   if(t.closest('#wRe')){W.step=0;wrender(q);return;}
